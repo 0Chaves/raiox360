@@ -71,9 +71,10 @@ Decidido:
 
 ## 4. Política de produtos
 
-Hoje: restrito ou zona cinzenta no título, na atividade do CNPJ ou na descrição soma 15 de risco e vai para C; em
-categorias e produtos soma 10; palavra só no texto da página vira aviso, sem peso. Ticket mediano de R$ 5.000 ou mais
-conta como restrito (hipótese nossa). São 7 alertas: 2 em C (48, 83), 2 em R (49, 70) e 3 em A só como aviso (40, 41, 100).
+Hoje: proibido no título ou na atividade do CNPJ vira D; restrito ou zona cinzenta ali, ou na descrição, soma 15 de
+risco e vai para C; em categorias e produtos soma 10; palavra só no texto da página vira aviso, sem peso (termos sem
+duplo sentido, como "cassino on-line", contam em qualquer lugar). Ticket mediano de R$ 5.000 ou mais conta como restrito
+(hipótese nossa). São 7 alertas: 2 em C (48, 83), 2 em R (49, 70) e 3 em A só como aviso (40, 41, 100).
 
 Sugestão: manter e uma pessoa ler os 7 alertas antes do pitch.
 
