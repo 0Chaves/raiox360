@@ -44,7 +44,7 @@
 ## Etapa 4 · Entregar (13:45 a 14:30)
 
 - [ ] **A4.1** Nada de funcionalidade nova: só corrigir erro que apareça no lote final.
-- [ ] **A4.2** Conferir 10 linhas da planilha final contra os sites e avisar o C.
+- [ ] **A4.2** (fazendo) Conferir 10 linhas da planilha final contra os sites e avisar o C.
 
 ## Etapa 5 · Pitch (depois das 14:30, sem mexer no código)
 

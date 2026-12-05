@@ -2,6 +2,24 @@
 
 Atualizado: 05/12, etapa 1 concluída (A1.1 a A1.5)
 
+## A4.2 (prévia, 12:45): conferi a `saida/raiox.xlsx` das 12:13 contra uma coleta nova
+
+Ainda não há lote final (sem tag `entrega`). Refaço a conferência quando ele subir. Na planilha das 12:13:
+
+- **Estrutura ok:** 100 linhas, ids 1 a 100, 42 colunas, `url_bruta` igual à entrada (só o id 86 sai `"@sallve"`
+  entre aspas; se for proteção contra fórmula do Excel, ok).
+- **Coluna sempre vazia:** "CS: oferecer depois" está vazia nas 100. É sua ou do Daniel: confira se é esperado.
+- **Já corrigido na coleta, falta rodar de novo:** Lupo (21) VTEX → Shopify; Colcci (6) e Mundo Verde (59) agora
+  Linx Commerce; Elgato (64) Shopify → Nuvemshop (941 marcas "tiendanube" contra 7 "cdn.shopify", então o certo é
+  Nuvemshop); Procon-SP nos ids 91 a 96 e o Safe Browsing não aparecem porque a planilha é anterior.
+- **Atenção para o lote das 13:45: o Cloudflare passou a recusar o nosso IP.** 7 lojas que saíram "ok" às 12:13
+  hoje respondem 403 a qualquer pedido automatizado: Melissa (18), Max Titanium (32), Probiótica (35), Leroy Merlin (38),
+  Petlove (41), Terabyte (44) e CVC (60). Não é bug: é o IP repetindo as 100 muitas vezes. Sugestões: não rodar o lote
+  várias vezes antes das 13:45; rodar o lote final de outra rede (4G, por exemplo) ou da máquina que menos rodou.
+  O cache do pipeline ajuda: o que já saiu "ok" e está em cache não volta ao site.
+- id 96 (gelniche) às 12:13 era "erro" (certificado); agora "quebrada" (o servidor derruba a conexão). Os dois
+  estão certos: o site não abre.
+
 ## Recado para o Alexandre (C)
 
 1. **Rodar o lote de novo.** A v1 em `saida/` saiu antes das correções da coleta. Nela estão errados:

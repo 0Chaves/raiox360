@@ -83,6 +83,13 @@ Levantado pelo Claude B a partir do `status/A.md` em 05/12; o Claude A confirma 
 - **Solução:** palavra inteira para esses três, com teste. Sobra caso fraco, agora visível no trecho: na Insider,
   PayPal vem da lista de cookies e Cielo do "Antifraude Cielo" (A3.1 confere).
 
+### Rodar as 100 muitas vezes queimou o IP no Cloudflare
+- **Problema:** na conferência da planilha (A4.2, 12:45), 7 lojas que saíram "ok" às 12:13 (Melissa, Max Titanium,
+  Probiótica, Leroy Merlin, Petlove, Terabyte, CVC) passaram a responder 403 do Cloudflare a qualquer pedido
+  automatizado do mesmo IP. O resultado do lote depende de quantas vezes a rede já rodou.
+- **Solução:** não contornamos. Recomendação ao C: lote final de uma rede que rodou pouco e com o cache ligado,
+  para que o que já saiu "ok" não volte ao site.
+
 ## Claude B · Inteligência e desafios (Daniel)
 
 ### "Não encontrado" virava risco alto
