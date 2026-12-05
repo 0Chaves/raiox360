@@ -1,5 +1,15 @@
 # Status B · Daniel
 
+## 05/12 14h04: aba FAQ na tela (pedido do Daniel, depois do congelamento)
+
+- Nova aba **FAQ** em `python -m streamlit run ui/painel.py`, com as respostas dos dois desafios calculadas do lote final
+  (`saida/raiox.json`). Arquivos: `ui/faq.py` (novo), 4 linhas em `ui/painel.py`, 1 em `tests/test_fluxo.py` e
+  `tests/test_faq.py`. Nada mudou em `app/` nem em `conhecimento/`: o cache e o lote final continuam valendo.
+- **Alexandre:** são arquivos seus; dê `git pull` antes de apresentar. A tag `entrega` não inclui a aba.
+- Resposta ao "Daniel, para olhar": Cacau Show (46) e Rommanel (49) mostram como fonte do número uma reclamação só.
+  Arezzo (17) aponta uma lista de reclamações; o resumo da busca atribui os 0% ao perfil da empresa. Não abri as páginas
+  e não mudei a regra depois do congelamento: conferir à mão antes de abordar essas lojas.
+
 Atualizado: 05/12 12h10, regra de golpe/não entrega ajustada e lote salvo reavaliado pela sessão na nuvem
 Feito:
 - B0.1: git configurado, `.venv` criado com o Python do Anaconda (3.14.6), testes passando.

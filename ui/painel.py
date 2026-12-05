@@ -13,7 +13,7 @@ from app.entrada import ler_linhas
 from app.modelos import NOMES_SEGMENTO, RaioX
 from app.relatorio import PRIORIDADES, alerta_de_risco, evidencias, lente_comercial, linha, lugar_na_fila, nome_da_loja, ordenar
 from scripts.lote import rodar
-from ui import criterios
+from ui import criterios, faq
 
 st.set_page_config(page_title="RaioX360", layout="wide")
 st.title("RaioX360: raio-x de leads")
@@ -228,7 +228,9 @@ def lugar_texto(lugar: dict) -> str:
     return texto
 
 
-ao_vivo, varias = st.tabs(["Ao vivo", "Lote"])
+ao_vivo, varias, perguntas = st.tabs(["Ao vivo", "Lote", "FAQ"])
+with perguntas:
+    faq.mostrar()
 with ao_vivo:
     base = fila_das_100()
     st.caption(f"Cole até 10 entradas, uma por linha. Cada uma é comparada com a fila do último lote ({len(base)} linhas)."

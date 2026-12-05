@@ -222,7 +222,7 @@ def test_aba_de_criterios_espelha_a_pontuacao():
         r.avaliacao.sinais = [Sinal(eixo="potencial", descricao="Plataforma de grande operação (VTEX)", peso=25, evidencia="código")]
     assert criterios.no_lote([a, b]) == [{"eixo": "potencial", "sinal": "Plataforma de grande operação", "pontos": "+25", "lojas": 1}]
     tela = AppTest.from_file("../ui/painel.py", default_timeout=30).run()
-    assert not tela.exception and [t.label for t in tela.tabs] == ["Ao vivo", "Lote"]
+    assert not tela.exception and [t.label for t in tela.tabs] == ["Ao vivo", "Lote", "FAQ"]
 
 
 def test_glossario_explica_toda_coluna(loja):
