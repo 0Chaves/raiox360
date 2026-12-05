@@ -11,10 +11,9 @@ import streamlit as st
 from app import config
 from app.entrada import ler_linhas
 from app.modelos import NOMES_SEGMENTO, RaioX
-from app.pipeline import analisar
 from app.relatorio import PRIORIDADES, alerta_de_risco, evidencias, lente_comercial, linha, lugar_na_fila, nome_da_loja, ordenar
 from scripts.lote import rodar
-from ui import criterios, glossario
+from ui import criterios
 
 st.set_page_config(page_title="RaioX360", layout="wide")
 st.title("RaioX360: raio-x de leads")
@@ -229,7 +228,7 @@ def lugar_texto(lugar: dict) -> str:
     return texto
 
 
-ao_vivo, uma, varias, regras, termos = st.tabs(["Ao vivo", "Uma loja", "Lote", "Critérios", "Glossário"])
+ao_vivo, varias = st.tabs(["Ao vivo", "Lote"])
 with ao_vivo:
     base = fila_das_100()
     st.caption(f"Cole até 10 entradas, uma por linha. Cada uma é comparada com a fila do último lote ({len(base)} linhas)."
@@ -271,16 +270,6 @@ with ao_vivo:
             with st.expander("Raio-x completo"):
                 mostrar(r)
 
-with uma:
-    with st.form("uma"):
-        entrada = st.text_input("Cole a URL, o @ ou o texto sujo da planilha")
-        enviar = st.form_submit_button("Analisar", type="primary")
-    if enviar and entrada.strip():
-        with st.spinner("Tirando o raio-x..."):
-            st.session_state["raio"] = analisar(entrada, usar_cache)
-    if raio := st.session_state.get("raio"):
-        mostrar(raio)
-
 with varias:
     arquivo = st.file_uploader("CSV, TXT ou XLSX com as URLs", type=["csv", "txt", "xlsx"])
     colado = st.text_area("ou cole uma por linha")
@@ -312,34 +301,3 @@ with varias:
         escolha = st.selectbox("Abrir uma loja", range(len(resultados)), format_func=lambda i: nome_da_loja(resultados[i])[:80])
         if st.toggle("Mostrar o raio-x completo"):
             mostrar(resultados[escolha])
-
-with regras:
-    st.markdown(f"**Como a nota é calculada.** O código soma os pontos (sem IA): o potencial começa em "
-                f"{criterios.BASE['potencial']} e o risco em {criterios.BASE['risco']}, e cada nota fica entre 0 e 100.")
-    st.subheader("Potencial")
-    st.dataframe(pd.DataFrame(criterios.tabela("potencial")), hide_index=True)
-    st.subheader("Risco")
-    st.dataframe(pd.DataFrame(criterios.tabela("risco")), hide_index=True)
-    st.caption(criterios.NAO_ACHADO)
-    st.subheader("Prioridade (nesta ordem)")
-    st.dataframe(pd.DataFrame(criterios.PRIORIDADE, columns=["prioridade", "quando"]), hide_index=True)
-    st.subheader("Verificado %")
-    st.dataframe(pd.DataFrame(criterios.VERIFICADO, columns=["o que foi conferido", "pontos"]), hide_index=True)
-    st.subheader("No último lote das 100")
-    if base_regras := fila_das_100():
-        st.caption("Quantas lojas tiveram cada sinal, com os pontos que ele somou. Sai dos sinais gravados em cada raio-x.")
-        st.dataframe(pd.DataFrame(criterios.no_lote(base_regras)), hide_index=True)
-    else:
-        st.caption("Sem lote das 100 em saida/: rode o lote para ver quantas lojas tiveram cada sinal.")
-
-with termos:
-    st.markdown("**Glossário.** O que é cada métrica e cada dado da tela e da planilha, e de onde ele vem.")
-    procura = st.text_input("Procurar um termo", placeholder="por exemplo: verificado, CNPJ, fit")
-    for grupo in glossario.GRUPOS:
-        if verbetes := glossario.tabela(grupo, procura):
-            with st.expander(f"{grupo} ({len(verbetes)})", expanded=bool(procura.strip())):
-                for v in verbetes:
-                    st.markdown(f"**{seguro(v['termo'])}**: {seguro(v['o que é'])}  \n"
-                                f"<small>De onde vem: {seguro(v['de onde vem'])}</small>", unsafe_allow_html=True)
-    if not glossario.tabela(busca=procura):
-        st.caption("Nenhum termo encontrado.")

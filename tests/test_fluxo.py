@@ -134,7 +134,7 @@ def test_tela_mostra_lentes_alertas_e_fit():
     r.avaliacao.fit = [Fit(produto="Antifraude Appmax", nota=80, porque="risco", sinais=["domínio novo"])]
     r.enriquecimento.reputacao = Reputacao(verificada=True, nota=6.0, canais=[Canal(nome="Reclame Aqui", url="https://reclameaqui.com.br/x")])
     tela = AppTest.from_file("../ui/painel.py", default_timeout=30)
-    tela.session_state["raio"] = r
+    tela.session_state["vivo"] = [r]
     tela.run()
     assert not tela.exception
     textos = " ".join(m.value for m in tela.markdown)
@@ -222,11 +222,10 @@ def test_aba_de_criterios_espelha_a_pontuacao():
         r.avaliacao.sinais = [Sinal(eixo="potencial", descricao="Plataforma de grande operação (VTEX)", peso=25, evidencia="código")]
     assert criterios.no_lote([a, b]) == [{"eixo": "potencial", "sinal": "Plataforma de grande operação", "pontos": "+25", "lojas": 1}]
     tela = AppTest.from_file("../ui/painel.py", default_timeout=30).run()
-    assert not tela.exception and "Critérios" in {t.label for t in tela.tabs}
+    assert not tela.exception and [t.label for t in tela.tabs] == ["Ao vivo", "Lote"]
 
 
 def test_glossario_explica_toda_coluna(loja):
-    from streamlit.testing.v1 import AppTest
     from ui import glossario
 
     a = _raio("1", "A", 90)
@@ -234,8 +233,6 @@ def test_glossario_explica_toda_coluna(loja):
     colunas = set(linha(a)) | {k for x in fit_por_produto([a]) for k in x} | {k for x in percepcao([a]) for k in x}
     assert not colunas - glossario.TERMOS, f"colunas sem verbete no glossário: {colunas - glossario.TERMOS}"
     assert glossario.tabela(busca="BrasilAPI") and not glossario.tabela(busca="xyz-nada")
-    tela = AppTest.from_file("../ui/painel.py", default_timeout=30).run()
-    assert not tela.exception and "Glossário" in {t.label for t in tela.tabs}
 
 
 def test_raio_x_mostra_a_conta_da_nota():
@@ -249,7 +246,7 @@ def test_raio_x_mostra_a_conta_da_nota():
                           Sinal(eixo="risco", descricao="Empresa ativa há mais de 5 anos", peso=-10, evidencia="abertura")]
     assert criterios.conta(r, "potencial")["soma"] == 45 and criterios.conta(r, "risco")["soma"] == 20
     tela = AppTest.from_file("../ui/painel.py", default_timeout=30)
-    tela.session_state["raio"] = r
+    tela.session_state["vivo"] = [r]
     tela.run()
     textos = " ".join(m.value for m in tela.markdown)
     assert not tela.exception
