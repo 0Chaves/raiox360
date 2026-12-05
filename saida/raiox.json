@@ -486,7 +486,7 @@
   "gerado_em": "2026-12-05T11:42:34",
   "id": "2",
   "mesmo_parceiro_que": "",
-  "posicao_na_fila": 18
+  "posicao_na_fila": 19
  },
  {
   "entrada": "https://www.kabum.com.br/",
@@ -1169,7 +1169,7 @@
   "gerado_em": "2026-12-05T11:41:19",
   "id": "4",
   "mesmo_parceiro_que": "",
-  "posicao_na_fila": 19
+  "posicao_na_fila": 20
  },
  {
   "entrada": "HTTPS://WWW.MARISA.COM.BR",
@@ -1707,14 +1707,16 @@
      ]
     }
    ],
-   "divergencias": []
+   "divergencias": [
+    "Idade: o site diz existir desde 1986, em https://www.colcci.com.br; o CNPJ foi aberto em 2006-08-09, em https://brasilapi.com.br/api/cnpj/v1/75364570000755. Pode ser marca antiga que mudou de CNPJ: conferir."
+   ]
   },
   "erros": [],
   "segundos": 29.9,
   "gerado_em": "2026-12-05T11:41:29",
   "id": "6",
   "mesmo_parceiro_que": "",
-  "posicao_na_fila": 21
+  "posicao_na_fila": 22
  },
  {
   "entrada": "https://www.electrolux.com.br/feminino/novidades",
@@ -2061,8 +2063,8 @@
    "origem": "anthropic",
    "comercial": {
     "o_que_vende": "Eletrodomésticos, Eletroportáteis, Utilidades domésticas, Peças e Acessórios, Linhas especiais, Inspira (ex.: Filtro/Refil Original de Água Acqua Pure para Purificador Electrolux PC01B, PC01X, PC02X,, Geladeira Electrolux Frost Free Inverter 490L Experience Inverse Branca (IB51), Kit Caixas Organizadoras Electrolux Experience 14,4 Litros Modular)",
-    "para_quem": "consumidor final de compra planejada (inferido do preço típico, não verificado com a loja)",
-    "faixa_de_preco": "R$ 69,90 a R$ 2.801,55; típico R$ 322,48 (ticket médio)",
+    "para_quem": "consumidor final que compara e pesquisa antes de comprar (inferido do preço típico, não verificado com a loja)",
+    "faixa_de_preco": "R$ 69,90 a R$ 2.801,55; típico R$ 322,48 (ticket alto)",
     "tamanho_estimado": "cerca de 2651 produtos (estimado por catálogo e CNPJ)",
     "presenca_digital": "redes: facebook, instagram, x, linkedin, youtube, pinterest; WhatsApp no site; pixels e ferramentas: Google Ads, Google Analytics, Google Tag Manager, TikTok Pixel; loja em VTEX"
    },
@@ -2071,7 +2073,7 @@
    "pontos_de_atencao": [
     "Integração: VTEX pede time especializado e prazo maior.",
     "Volume de pedidos: estimado alto (catálogo grande ou porte grande); esperar fila de conciliação e contestação.",
-    "Cliente final: consumidor final de ticket médio; dúvidas de forma de pagamento, entrega e troca."
+    "Cliente final: ticket alto; dúvidas de segurança do pagamento, parcelamento e prazo de entrega."
    ],
    "alertas_politica": [],
    "fit": [
@@ -3029,14 +3031,16 @@
      ]
     }
    ],
-   "divergencias": []
+   "divergencias": [
+    "Idade: o site diz existir desde 1906, em https://www.hering.com.br; o CNPJ foi aberto em 1985-08-22, em https://brasilapi.com.br/api/cnpj/v1/78876950000171. Pode ser marca antiga que mudou de CNPJ: conferir."
+   ]
   },
   "erros": [],
   "segundos": 55.0,
   "gerado_em": "2026-12-05T11:39:21",
   "id": "9",
   "mesmo_parceiro_que": "",
-  "posicao_na_fila": 1
+  "posicao_na_fila": 3
  },
  {
   "entrada": "https://www.zattini.com.br/",
@@ -4655,14 +4659,16 @@
      ]
     }
    ],
-   "divergencias": []
+   "divergencias": [
+    "Nome: o site se apresenta como \"FARM Rio: roupas femininas, vestidos e acessórios\", em https://www.farmrio.com.br; o CNPJ é de \"CIDADE MARAVILHOSA INDUSTRIA E COMERCIO DE ROUPAS SA\" (CIDADE MARAVILHOSA INDUSTRIA E COMERCIO DE ROUPAS SA), em https://brasilapi.com.br/api/cnpj/v1/09611669000518. Pode ser só nome de marca diferente da razão social: conferir."
+   ]
   },
   "erros": [],
   "segundos": 43.3,
   "gerado_em": "2026-12-05T11:37:17",
   "id": "14",
   "mesmo_parceiro_que": "",
-  "posicao_na_fila": 2
+  "posicao_na_fila": 4
  },
  {
   "entrada": "https://www.insiderstore.com.br/",
@@ -5144,7 +5150,7 @@
   "gerado_em": "2026-12-05T11:40:57",
   "id": "15",
   "mesmo_parceiro_que": "",
-  "posicao_na_fila": 15
+  "posicao_na_fila": 16
  },
  {
   "entrada": "usereserva.com",
@@ -5673,14 +5679,16 @@
      ]
     }
    ],
-   "divergencias": []
+   "divergencias": [
+    "Nome: o site se apresenta como \"Sapatos Femininos, Bolsas, Acessórios e mais | Loja Oficial\", em https://www.arezzo.com.br; o CNPJ é de \"ZZAB WEBCOMMERCE\" (ZZAB COMERCIO DE CALCADOS LTDA.), em https://brasilapi.com.br/api/cnpj/v1/07900208007704. Pode ser só nome de marca diferente da razão social: conferir."
+   ]
   },
   "erros": [],
   "segundos": 10.4,
   "gerado_em": "2026-12-05T11:42:24",
   "id": "17",
   "mesmo_parceiro_que": "",
-  "posicao_na_fila": 13
+  "posicao_na_fila": 15
  },
  {
   "entrada": "https://melissa.com.br/#home",
@@ -6179,14 +6187,16 @@
      ]
     }
    ],
-   "divergencias": []
+   "divergencias": [
+    "Nome: o site se apresenta como \"Melissa - Loja Oficial\", em https://www.melissa.com.br; o CNPJ é de \"FILIAL N. 1\" (GRENDENE S A), em https://brasilapi.com.br/api/cnpj/v1/89850341001212. Pode ser só nome de marca diferente da razão social: conferir."
+   ]
   },
   "erros": [],
   "segundos": 42.6,
   "gerado_em": "2026-12-05T11:38:55",
   "id": "18",
   "mesmo_parceiro_que": "",
-  "posicao_na_fila": 6
+  "posicao_na_fila": 10
  },
  {
   "entrada": "centauro.com.br",
@@ -7069,7 +7079,7 @@
      "eixo": "risco",
      "descricao": "Relatos de golpe ou de não entrega",
      "peso": 20,
-     "evidencia": "https://www.reclameaqui.com.br/lupo/lupo-sport_GymMWctSuIczUnQF/",
+     "evidencia": "\"Pedido não entregue ou atrasado, com dificuldade para reembolso\" · https://www.reclameaqui.com.br/lupo/lupo-sport_GymMWctSuIczUnQF/",
      "critico": false,
      "fonte": "https://www.reclameaqui.com.br/lupo/lupo-sport_GymMWctSuIczUnQF/"
     },
@@ -7085,8 +7095,8 @@
    "origem": "anthropic",
    "comercial": {
     "o_que_vende": "Calcinhas, Fio, Tanga, Biquíni, Básica, Caleçon (ex.: Meia Natalina Adulta Lupo, Meia Natalina Infantil Lupo, Pijama Curto AM Gola V Modal Natal)",
-    "para_quem": "consumidor final de compra planejada (inferido do preço típico, não verificado com a loja)",
-    "faixa_de_preco": "R$ 29,90 a R$ 194,90; típico R$ 82,90 (ticket médio)",
+    "para_quem": "compra por impulso e de repetição (inferido do preço típico, não verificado com a loja)",
+    "faixa_de_preco": "R$ 29,90 a R$ 194,90; típico R$ 82,90 (ticket baixo)",
     "tamanho_estimado": "cerca de 2961 produtos, porte médio ou grande, capital social R$ 1.168.150.700,00, CNPJ aberto em 1966 (estimado por catálogo e CNPJ)",
     "presenca_digital": "redes: facebook, instagram, pinterest, youtube, tiktok, linkedin; WhatsApp no site; loja em VTEX"
    },
@@ -7095,7 +7105,7 @@
    "pontos_de_atencao": [
     "Integração: VTEX pede time especializado e prazo maior.",
     "Volume de pedidos: estimado alto (catálogo grande ou porte grande); esperar fila de conciliação e contestação.",
-    "Cliente final: consumidor final de ticket médio; dúvidas de forma de pagamento, entrega e troca.",
+    "Cliente final: ticket baixo e compra recorrente; dúvidas de Pix, boleto e status do pedido.",
     "Clientes da loja reclamam de Pedido não entregue ou atrasado, com dificuldade para reembolso, SAC e telefones sem atendimento ou de difícil acesso, Trocas e devoluções difíceis, inclusive pelo site: o mesmo tema chegará ao nosso suporte."
    ],
    "alertas_politica": [],
@@ -7207,7 +7217,7 @@
   "gerado_em": "2026-12-05T11:37:24",
   "id": "21",
   "mesmo_parceiro_que": "",
-  "posicao_na_fila": 25
+  "posicao_na_fila": 26
  },
  {
   "entrada": "www.insectashoes.com",
@@ -7629,17 +7639,17 @@
   },
   "avaliacao": {
    "potencial": 98,
-   "risco": 25,
+   "risco": 5,
    "confianca": 90,
    "prioridade": "A",
    "segmento": "E",
    "segmento_motivo": "Operação grande e de catálogo amplo, com várias marcas e categorias, em plataforma enterprise (Salesforce Commerce Cloud) e capital social alto. Volume de pedidos e ticket médio: não verificados.",
    "resumo": "A Sephora vende maquiagem, perfumes, skincare, cabelos e marcas exclusivas, com venda on-line e frete grátis anunciado. O site anuncia desconto de até 60%. Tamanho aparente: empresa de porte 'DEMAIS' (BrasilAPI), capital social de R$ 308 milhões, ativa desde 2012, com 2.727 avaliações no Reclame Aqui. Número de produtos e ticket médio: não verificado.",
    "voz_do_cliente": "Nota 7,5/10 no Reclame Aqui, com 80,3% das reclamações resolvidas, 81,9% respondidas e 72,9% de clientes que voltariam a comprar. As queixas recorrentes são entregas não recebidas ou atrasadas, estorno e reembolso demorados, compras ou notas fiscais não reconhecidas, item diferente do pedido e demora nas respostas.",
-   "vale_a_pena": "Sim, priorizar. Potencial 98 e risco 25, com prioridade A já calculada: porte grande, operação on-line madura e volume alto de avaliações. As queixas de estorno e de compras não reconhecidas exigem cuidado na proposta, mas não mudam a prioridade.",
+   "vale_a_pena": "Sim, priorizar. Potencial 98/100 e risco 5/100. A favor: plataforma de grande operação (salesforce commerce cloud), empresa de médio ou grande porte, muitos clientes avaliando.",
    "quem_cuida": "Atendimento da loja por telefone (11) 3004-7500, de seg. a sáb., e por WhatsApp, com Beauty Advisors. Quem na Sephora decide sobre pagamentos e estornos: não verificado. Do lado Appmax, por se tratar de volume alto, recomenda-se um responsável de contas dedicado.",
    "trabalho": "Integração com Salesforce Commerce Cloud, volume de transações e de contestações, e reconciliação com cinco meios de pagamento já ativos (Mercado Pago, Pagar.me, Boleto, PayPal e Pix). Também exige time com experiência em operação de grande porte e em resposta a reclamações.",
-   "confiavel": "Sim, pelo que foi verificado. Empresa ativa desde 2012, com capital alto, CNPJ e telefone verificados, além de nota 7,5 com alta taxa de resolução. Porém, as reclamações recorrentes sobre entrega, estorno e compras não reconhecidas pedem cautela, e não há e-mail de contato verificado.",
+   "confiavel": "Sim, pelo que foi verificado.",
    "produtos": [
     {
      "produto": "Store Credits (cashback)",
@@ -7708,9 +7718,9 @@
     },
     {
      "eixo": "risco",
-     "descricao": "Relatos de golpe ou de não entrega",
-     "peso": 20,
-     "evidencia": "https://www.reclameaqui.com.br/sephora/sephora-do-barra-shopping-desrespeitou-esses-direitos-de-maneira-grave-emp_OrctPPwVnoVYBJSb/",
+     "descricao": "Relatos de golpe ou de não entrega (não pesam: nota boa e reclamações respondidas)",
+     "peso": 0,
+     "evidencia": "\"entregas não recebidas ou atrasadas\" · https://www.reclameaqui.com.br/sephora/sephora-do-barra-shopping-desrespeitou-esses-direitos-de-maneira-grave-emp_OrctPPwVnoVYBJSb/",
      "critico": false,
      "fonte": "https://www.reclameaqui.com.br/sephora/sephora-do-barra-shopping-desrespeitou-esses-direitos-de-maneira-grave-emp_OrctPPwVnoVYBJSb/"
     },
@@ -7723,7 +7733,7 @@
      "fonte": "https://www.reclameaqui.com.br/sephora/sephora-do-barra-shopping-desrespeitou-esses-direitos-de-maneira-grave-emp_OrctPPwVnoVYBJSb/"
     }
    ],
-   "origem": "anthropic",
+   "origem": "anthropic (vale a pena e confiança refeitos pela regra)",
    "comercial": {
     "o_que_vende": "Maquiagem, Face, Primer, Base, Corretivo, Pó Compacto",
     "para_quem": "",
@@ -7840,14 +7850,16 @@
      ]
     }
    ],
-   "divergencias": []
+   "divergencias": [
+    "Nome: o site se apresenta como \"Sephora | Loja Online de Cosméticos e Beleza com Frete Gráti\", em https://www.sephora.com.br; o CNPJ é de \"AVENUE HOCHE COMERCIO VAREJISTA DE PRODUTOS LTDA\" (AVENUE HOCHE COMERCIO VAREJISTA DE PRODUTOS LTDA), em https://brasilapi.com.br/api/cnpj/v1/15048124000114. Pode ser só nome de marca diferente da razão social: conferir."
+   ]
   },
   "erros": [],
   "segundos": 52.3,
   "gerado_em": "2026-12-05T11:40:06",
   "id": "23",
   "mesmo_parceiro_que": "",
-  "posicao_na_fila": 14
+  "posicao_na_fila": 8
  },
  {
   "entrada": "https://www.belezanaweb.com.br/",
@@ -8624,17 +8636,17 @@
   },
   "avaliacao": {
    "potencial": 92,
-   "risco": 15,
+   "risco": 0,
    "confianca": 90,
    "prioridade": "A",
    "segmento": "E",
    "segmento_motivo": "Segmento sugerido pelo cálculo e coerente com os fatos: catálogo grande organizado por necessidade e tipo de pele, marca que promete resultado na pele e um volume de reclamações sobre reação e efeito que exige acompanhamento próximo.",
    "resumo": "A Sallve vende cosméticos para a pele (limpeza, séruns, hidratantes, protetores solares e tratamentos) pelo site, com cerca de 220 produtos e preço mediano de R$ 140,43. O público é o consumidor de cuidados com a pele, guiado por necessidade e tipo de pele. Tamanho aparente: empresa ativa desde 2018, capital social de R$ 133,6 milhões e 454 avaliações no Reclame Aqui. Faturamento não verificado.",
    "voz_do_cliente": "Reclame Aqui: nota 8,8, com 99% das reclamações respondidas e 93,2% resolvidas. Os temas negativos são reação na pele, atraso ou não entrega, produto danificado, ausência de resultado e atendimento padronizado. Os positivos são bons resultados, bom custo-benefício e elogios ao atendimento em alguns casos. Não há avaliação no Google nem no consumidor.gov.br. As 57 mil resenhas do site não foram analisadas em detalhe.",
-   "vale_a_pena": "Sim, priorizar. Potencial 92 e risco 15, com prioridade A já calculada. A loja já vende on-line em Shopify, usa Pix, boleto e cartão e tem porte e capital altos.",
+   "vale_a_pena": "Sim, priorizar. Potencial 92/100 e risco 0/100. A favor: empresa de médio ou grande porte, catálogo médio, já vende em plataforma de e-commerce (shopify).",
    "quem_cuida": "Time comercial com contato direto via WhatsApp e e-mail, já que a loja expõe esses dois canais. Volume de pedidos não verificado. Vale mapear quem atende reclamações de pele, porque o tema é recorrente.",
    "trabalho": "Catálogo de cerca de 220 produtos, integração com Shopify e Klaviyo já instalada, e dúvidas de pele que exigem resposta técnica. O risco operacional maior é de reação de cliente e de entrega, que pede processo claro de atendimento.",
-   "confiavel": "Sim, pelo que foi verificado. Empresa ativa há mais de 5 anos, com selo RA1000 e alta taxa de respostas no Reclame Aqui. Ao mesmo tempo, há relatos recorrentes de alergia, atraso e produto danificado, que pedem cuidado no contato.",
+   "confiavel": "Sim, pelo que foi verificado.",
    "produtos": [
     {
      "produto": "Store Credits (cashback)",
@@ -8719,9 +8731,9 @@
     },
     {
      "eixo": "risco",
-     "descricao": "Relatos de golpe ou de não entrega",
-     "peso": 20,
-     "evidencia": "https://www.reclameaqui.com.br/sallve/produto-com-aspecto-alterado_QvG-QhyW5DhccocC/",
+     "descricao": "Relatos de golpe ou de não entrega (não pesam: nota boa e reclamações respondidas)",
+     "peso": 0,
+     "evidencia": "\"atraso ou não entrega de pedidos\" · https://www.reclameaqui.com.br/sallve/produto-com-aspecto-alterado_QvG-QhyW5DhccocC/",
      "critico": false,
      "fonte": "https://www.reclameaqui.com.br/sallve/produto-com-aspecto-alterado_QvG-QhyW5DhccocC/"
     },
@@ -8734,7 +8746,7 @@
      "fonte": "https://www.reclameaqui.com.br/sallve/produto-com-aspecto-alterado_QvG-QhyW5DhccocC/"
     }
    ],
-   "origem": "anthropic",
+   "origem": "anthropic (vale a pena e confiança refeitos pela regra)",
    "comercial": {
     "o_que_vende": "limpeza, tônicos e esfoliação, séruns, super concentrados, hidratação, cremes (ex.: Creme Retexturizador Noturno, protetor solar bastão fps 60 muito resistente, protetor solar toque seco fps 50)",
     "para_quem": "consumidor final de compra planejada (inferido do preço típico, não verificado com a loja)",
@@ -8866,7 +8878,7 @@
   "gerado_em": "2026-12-05T11:40:07",
   "id": "28",
   "mesmo_parceiro_que": "",
-  "posicao_na_fila": 11
+  "posicao_na_fila": 9
  },
  {
   "entrada": "https://www.granado.com.br/",
@@ -10159,7 +10171,9 @@
      ]
     }
    ],
-   "divergencias": []
+   "divergencias": [
+    "Nome: o site se apresenta como \"Suplementos: comprar suplementos alimentares é na Growth!\", em https://www.gsuplementos.com.br; o CNPJ é de \"GROWTH SUPPLEMENTS\" (GROWTH SUPPLEMENTS - PRODUTOS ALIMENTICIOS LTDA), em https://brasilapi.com.br/api/cnpj/v1/10832644000108. Pode ser só nome de marca diferente da razão social: conferir."
+   ]
   },
   "erros": [],
   "segundos": 15.9,
@@ -10685,7 +10699,7 @@
   "gerado_em": "2026-12-05T11:37:33",
   "id": "32",
   "mesmo_parceiro_que": "",
-  "posicao_na_fila": 3
+  "posicao_na_fila": 5
  },
  {
   "entrada": "https://www.integralmedica.com.br/lancamentos",
@@ -11145,7 +11159,9 @@
      ]
     }
    ],
-   "divergencias": []
+   "divergencias": [
+    "Nome: o site se apresenta como \"Novidades e Lançamentos Exclusivos\", em https://www.integralmedica.com.br/lancamentos; o CNPJ é de \"AFTERCLICK\" (AFTERCLICK SERVICOS INTEGRADOS LTDA), em https://brasilapi.com.br/api/cnpj/v1/58450630000148. Pode ser só nome de marca diferente da razão social: conferir."
+   ]
   },
   "erros": [],
   "segundos": 14.2,
@@ -11651,7 +11667,7 @@
   "gerado_em": "2026-12-05T11:41:09",
   "id": "34",
   "mesmo_parceiro_que": "",
-  "posicao_na_fila": 22
+  "posicao_na_fila": 23
  },
  {
   "entrada": "https://www.probiotica.com.br/",
@@ -12154,7 +12170,7 @@
      "eixo": "risco",
      "descricao": "Relatos de golpe ou de não entrega",
      "peso": 20,
-     "evidencia": "https://www.reclameaqui.com.br/probiotica-laboratorios/produto-nao-entregue-e-atendimento-ao-cliente_rtrlaVrN9ci0FDEw/",
+     "evidencia": "\"pedido não recebido ou sem rastreio\" · https://www.reclameaqui.com.br/probiotica-laboratorios/produto-nao-entregue-e-atendimento-ao-cliente_rtrlaVrN9ci0FDEw/",
      "critico": false,
      "fonte": "https://www.reclameaqui.com.br/probiotica-laboratorios/produto-nao-entregue-e-atendimento-ao-cliente_rtrlaVrN9ci0FDEw/"
     }
@@ -12289,7 +12305,9 @@
      ]
     }
    ],
-   "divergencias": []
+   "divergencias": [
+    "Nome: o site se apresenta como \"Probiótica - Suplementos de Qualidade para Conquistas Reais\", em https://www.probiotica.com.br; o CNPJ é de \"SUPLEY LABORATORIO DE ALIMENTOS E SUPLEMENTOS NUTRICIONAIS LTDA\" (SUPLEY LABORATORIO DE ALIMENTOS E SUPLEMENTOS NUTRICIONAIS LTDA), em https://brasilapi.com.br/api/cnpj/v1/07578713000429. Pode ser só nome de marca diferente da razão social: conferir."
+   ]
   },
   "erros": [],
   "segundos": 58.4,
@@ -12677,7 +12695,7 @@
      "eixo": "risco",
      "descricao": "Relatos de golpe ou de não entrega",
      "peso": 20,
-     "evidencia": "https://www.reclameaqui.com.br/empresa/tokestok/",
+     "evidencia": "\"atraso ou não entrega de produtos\" · https://www.reclameaqui.com.br/empresa/tokestok/",
      "critico": false,
      "fonte": "https://www.reclameaqui.com.br/empresa/tokestok/"
     },
@@ -12812,7 +12830,7 @@
   "gerado_em": "2026-12-05T11:39:49",
   "id": "36",
   "mesmo_parceiro_que": "",
-  "posicao_na_fila": 26
+  "posicao_na_fila": 27
  },
  {
   "entrada": "http://mobly.com.br",
@@ -14127,7 +14145,7 @@
   "gerado_em": "2026-12-05T11:37:30",
   "id": "40",
   "mesmo_parceiro_que": "",
-  "posicao_na_fila": 4
+  "posicao_na_fila": 6
  },
  {
   "entrada": "https://www.petlove.com.br/feminino/novidades",
@@ -14425,8 +14443,8 @@
    "origem": "anthropic",
    "comercial": {
     "o_que_vende": "Compras recorrentes, Endereços, Avaliar produtos, Cachorro, Gatos, Banho",
-    "para_quem": "consumidor final de compra planejada (inferido do preço típico, não verificado com a loja)",
-    "faixa_de_preco": "R$ 14,90 a R$ 414,90; típico R$ 94,90 (ticket médio)",
+    "para_quem": "compra por impulso e de repetição (inferido do preço típico, não verificado com a loja)",
+    "faixa_de_preco": "R$ 14,90 a R$ 414,90; típico R$ 94,90 (ticket baixo)",
     "tamanho_estimado": "porte médio ou grande, capital social R$ 396.407.260,00, CNPJ aberto em 2009 (estimado por catálogo e CNPJ)",
     "presenca_digital": "redes: facebook, instagram, x, youtube; WhatsApp no site; pixels e ferramentas: Google Tag Manager"
    },
@@ -14435,7 +14453,7 @@
    "pontos_de_atencao": [
     "Integração: plataforma não identificada; pode exigir integração por API e acompanhamento técnico.",
     "Volume de pedidos: estimado alto (catálogo grande ou porte grande); esperar fila de conciliação e contestação.",
-    "Cliente final: consumidor final de ticket médio; dúvidas de forma de pagamento, entrega e troca."
+    "Cliente final: ticket baixo e compra recorrente; dúvidas de Pix, boleto e status do pedido."
    ],
    "alertas_politica": [
     {
@@ -14865,8 +14883,8 @@
    "origem": "anthropic",
    "comercial": {
     "o_que_vende": "Cartuchos, Impressoras, Notebooks, Escolar, Ir para Escolar, Papéis (ex.: Cesta de Natal P, 2026, com 15 itens, Bauducco - CX 1 UN)",
-    "para_quem": "consumidor final de compra planejada (inferido do preço típico, não verificado com a loja)",
-    "faixa_de_preco": "R$ 4,50 a R$ 4.500,00; típico R$ 95,00 (ticket médio)",
+    "para_quem": "compra por impulso e de repetição (inferido do preço típico, não verificado com a loja)",
+    "faixa_de_preco": "R$ 4,50 a R$ 4.500,00; típico R$ 95,00 (ticket baixo)",
     "tamanho_estimado": "porte médio ou grande, capital social R$ 56.127.256,00, CNPJ aberto em 1972 (estimado por catálogo e CNPJ)",
     "presenca_digital": "redes: instagram, facebook, tiktok, youtube, linkedin; pixels e ferramentas: Google Tag Manager"
    },
@@ -14875,7 +14893,7 @@
    "pontos_de_atencao": [
     "Integração: plataforma não identificada; pode exigir integração por API e acompanhamento técnico.",
     "Volume de pedidos: estimado alto (catálogo grande ou porte grande); esperar fila de conciliação e contestação.",
-    "Cliente final: consumidor final de ticket médio; dúvidas de forma de pagamento, entrega e troca."
+    "Cliente final: ticket baixo e compra recorrente; dúvidas de Pix, boleto e status do pedido."
    ],
    "alertas_politica": [],
    "fit": [
@@ -15568,7 +15586,7 @@
      "eixo": "risco",
      "descricao": "Relatos de golpe ou de não entrega",
      "peso": 20,
-     "evidencia": "https://www.reclameaqui.com.br/terabyte-shop/terabyte-shop_M7m4MMSz_0m6bMKY/",
+     "evidencia": "\"atraso ou não entrega de pedidos\" · https://www.reclameaqui.com.br/terabyte-shop/terabyte-shop_M7m4MMSz_0m6bMKY/",
      "critico": false,
      "fonte": "https://www.reclameaqui.com.br/terabyte-shop/terabyte-shop_M7m4MMSz_0m6bMKY/"
     },
@@ -15712,7 +15730,7 @@
   "gerado_em": "2026-12-05T11:38:07",
   "id": "44",
   "mesmo_parceiro_que": "",
-  "posicao_na_fila": 27
+  "posicao_na_fila": 28
  },
  {
   "entrada": "https://www.wine.com.br/",
@@ -16557,7 +16575,7 @@
   "gerado_em": "2026-12-05T11:40:49",
   "id": "46",
   "mesmo_parceiro_que": "",
-  "posicao_na_fila": 16
+  "posicao_na_fila": 17
  },
  {
   "entrada": "https://www.chillibeans.com.br/categoria/ofertas",
@@ -16923,8 +16941,8 @@
    "origem": "anthropic",
    "comercial": {
     "o_que_vende": "Chilli Beans, Óculos de Sol, Quadrado, Aviador, Redondo, Gatinho (ex.: Óculos de Sol Feminino Alok 10 Anos Quadrado Preto, Óculos de Sol Unissex Alok 10 Anos Aviador Marrom, Óculos de Sol Masculino Alok 10 Anos Quadrado Espelhado)",
-    "para_quem": "consumidor final de compra planejada (inferido do preço típico, não verificado com a loja)",
-    "faixa_de_preco": "R$ 59,99 a R$ 549,98; típico R$ 395,98 (ticket médio)",
+    "para_quem": "consumidor final que compara e pesquisa antes de comprar (inferido do preço típico, não verificado com a loja)",
+    "faixa_de_preco": "R$ 59,99 a R$ 549,98; típico R$ 395,98 (ticket alto)",
     "tamanho_estimado": "cerca de 3834 produtos, porte médio ou grande, capital social R$ 28.422.152,00, CNPJ aberto em 2011 (estimado por catálogo e CNPJ)",
     "presenca_digital": "redes: facebook, instagram, x; pixels e ferramentas: Google Analytics, Google Tag Manager; loja em VTEX"
    },
@@ -16933,7 +16951,7 @@
    "pontos_de_atencao": [
     "Integração: VTEX pede time especializado e prazo maior.",
     "Volume de pedidos: estimado alto (catálogo grande ou porte grande); esperar fila de conciliação e contestação.",
-    "Cliente final: consumidor final de ticket médio; dúvidas de forma de pagamento, entrega e troca."
+    "Cliente final: ticket alto; dúvidas de segurança do pagamento, parcelamento e prazo de entrega."
    ],
    "alertas_politica": [],
    "fit": [
@@ -17036,14 +17054,16 @@
      ]
     }
    ],
-   "divergencias": []
+   "divergencias": [
+    "Nome: o site se apresenta como \"Óculos de Sol: Feminino, Masculino e Infantil | Chilli Beans\", em https://loja.chillibeans.com.br; o CNPJ é de \"SUPER 25 COMERCIO ELETRONICO DE OCULOS E ACESSORIOS LTDA\" (SUPER 25 COMERCIO ELETRONICO DE OCULOS E ACESSORIOS LTDA), em https://brasilapi.com.br/api/cnpj/v1/14439371000260. Pode ser só nome de marca diferente da razão social: conferir."
+   ]
   },
   "erros": [],
   "segundos": 48.3,
   "gerado_em": "2026-12-05T11:38:12",
   "id": "47",
   "mesmo_parceiro_que": "",
-  "posicao_na_fila": 5
+  "posicao_na_fila": 7
  },
  {
   "entrada": "vivara.com.br",
@@ -18287,17 +18307,17 @@
   },
   "avaliacao": {
    "potencial": 100,
-   "risco": 15,
+   "risco": 0,
    "confianca": 90,
    "prioridade": "A",
    "segmento": "E",
    "segmento_motivo": "Catálogo grande (cerca de 5.000 produtos), ticket típico alto e operação com lojas físicas, site e redes sociais. Esse perfil pede solução sob medida e é mais difícil de manter.",
    "resumo": "A Ri Happy vende brinquedos para crianças, separados por faixa etária, além de produtos para bebês, esportes, jogos, geek e moda infantil. O site lista cerca de 5.000 produtos, com preço mediano de R$ 699,99 nas páginas lidas, e a empresa opera lojas físicas e entrega para todo o Brasil. O porte aparente é grande: CNPJ ativo desde 1988 e capital social de R$ 625,5 milhões.",
    "voz_do_cliente": "No Reclame Aqui, a loja tem nota 8,3, 402 avaliações, 99,9% de respostas e 88,4% de resolução. Os temas negativos são atraso ou não entrega, cancelamento com demora no estorno, atendimento lento no SAC, WhatsApp e loja física, e produto anunciado indisponível na Black Friday. Os relatos recentes de 2025 e 2026 são majoritariamente negativos. Há elogios antigos (2020, Ebit) e um snapshot do Reclame Aqui que cita atendimento ótimo, sem data.",
-   "vale_a_pena": "Sim, priorizar. Potencial 100 e risco 15 mantêm a prioridade A: ticket alto, catálogo grande e empresa consolidada. O risco é baixo porque as reclamações são respondidas, mas há relatos recentes de não entrega e de demora no estorno.",
+   "vale_a_pena": "Sim, priorizar. Potencial 100/100 e risco 0/100. A favor: plataforma de grande operação (vtex), catálogo grande, empresa de médio ou grande porte.",
    "quem_cuida": "Recomenda-se conta enterprise com gerente dedicado, dada a escala de pedidos e de contestações. Não verificado: quem atende a loja hoje e qual é o volume mensal de pedidos.",
    "trabalho": "Integração com a plataforma VTEX e com o catálogo de cerca de 5.000 itens. Atenção a picos sazonais (Natal e Black Friday, que aparecem na página) e ao fluxo de estorno e contestação. A descrição fala em até 6x sem juros, enquanto a página mostra 10x; vale confirmar a condição de parcelamento antes da proposta.",
-   "confiavel": "Sim, pelo que foi verificado. A empresa tem CNPJ ativo, capital alto e reputação com boa taxa de resposta, mas os relatos recentes mostram atrasos, cancelamentos e estornos lentos. Fontes externas citam pedido de recuperação extrajudicial de cerca de R$ 827,4 milhões em 2026, o que pede cautela na análise.",
+   "confiavel": "Sim, pelo que foi verificado.",
    "produtos": [
     {
      "produto": "Store Credits (cashback)",
@@ -18382,9 +18402,9 @@
     },
     {
      "eixo": "risco",
-     "descricao": "Relatos de golpe ou de não entrega",
-     "peso": 20,
-     "evidencia": "https://www.reclameaqui.com.br/empresa/ri-happy-brinquedos/",
+     "descricao": "Relatos de golpe ou de não entrega (não pesam: nota boa e reclamações respondidas)",
+     "peso": 0,
+     "evidencia": "\"atraso ou não entrega de pedidos\" · https://www.reclameaqui.com.br/empresa/ri-happy-brinquedos/",
      "critico": false,
      "fonte": "https://www.reclameaqui.com.br/empresa/ri-happy-brinquedos/"
     },
@@ -18397,7 +18417,7 @@
      "fonte": "https://www.reclameaqui.com.br/empresa/ri-happy-brinquedos/"
     }
    ],
-   "origem": "anthropic",
+   "origem": "anthropic (vale a pena e confiança refeitos pela regra)",
    "comercial": {
     "o_que_vende": "Até 1 ano, 1 a 2 anos, 3 a 5 anos, 6 a 8 anos, +9 anos, Brinquedos (ex.: mascara mergulho infantil azul, touca de natacao poliamida azul, smashers ovo dino ice surpresa grande)",
     "para_quem": "consumidor final que compara e pesquisa antes de comprar (inferido do preço típico, não verificado com a loja)",
@@ -18528,7 +18548,7 @@
   "gerado_em": "2026-12-05T11:38:17",
   "id": "51",
   "mesmo_parceiro_que": "",
-  "posicao_na_fila": 8
+  "posicao_na_fila": 1
  },
  {
   "entrada": "https://www.pbkids.com.br/",
@@ -20510,7 +20530,7 @@
   "gerado_em": "2026-12-05T11:40:59",
   "id": "58",
   "mesmo_parceiro_que": "",
-  "posicao_na_fila": 20
+  "posicao_na_fila": 21
  },
  {
   "entrada": "https://www.mundoverde.com.br/",
@@ -20848,8 +20868,8 @@
    "origem": "anthropic",
    "comercial": {
     "o_que_vende": "Alimentos, Snacks, Snacks Doces, Snacks Salgados, Pipocas, Biscoitos",
-    "para_quem": "consumidor final de compra planejada (inferido do preço típico, não verificado com a loja)",
-    "faixa_de_preco": "R$ 7,90 a R$ 299,90; típico R$ 86,55 (ticket médio)",
+    "para_quem": "compra por impulso e de repetição (inferido do preço típico, não verificado com a loja)",
+    "faixa_de_preco": "R$ 7,90 a R$ 299,90; típico R$ 86,55 (ticket baixo)",
     "tamanho_estimado": "porte médio ou grande, capital social R$ 430.000,00, CNPJ aberto em 2010 (estimado por catálogo e CNPJ)",
     "presenca_digital": "redes: facebook, instagram, youtube, tiktok, linkedin; WhatsApp no site; pixels e ferramentas: Google Tag Manager"
    },
@@ -20858,7 +20878,7 @@
    "pontos_de_atencao": [
     "Integração: plataforma não identificada; pode exigir integração por API e acompanhamento técnico.",
     "Volume de pedidos: estimado alto (catálogo grande ou porte grande); esperar fila de conciliação e contestação.",
-    "Cliente final: consumidor final de ticket médio; dúvidas de forma de pagamento, entrega e troca."
+    "Cliente final: ticket baixo e compra recorrente; dúvidas de Pix, boleto e status do pedido."
    ],
    "alertas_politica": [],
    "fit": [
@@ -21337,7 +21357,9 @@
      ]
     }
    ],
-   "divergencias": []
+   "divergencias": [
+    "Idade: o site diz existir desde 1972, em https://www.cvc.com.br; o CNPJ foi aberto em 2009-04-09, em https://brasilapi.com.br/api/cnpj/v1/10760260000119. Pode ser marca antiga que mudou de CNPJ: conferir."
+   ]
   },
   "erros": [],
   "segundos": 11.9,
@@ -21644,17 +21666,17 @@
   },
   "avaliacao": {
    "potencial": 100,
-   "risco": 15,
+   "risco": 0,
    "confianca": 90,
    "prioridade": "A",
    "segmento": "E",
    "segmento_motivo": "Catálogo grande, operação em plataforma de grande porte (VTEX), capital social alto e marca com presença em várias redes. O perfil se encaixa em Enterprise, com volume e necessidade de tratamento personalizado.",
    "resumo": "A FILA vende tênis, roupas e acessórios esportivos on-line, com foco em corrida, treino e casual, e também lojas físicas. O site tem cerca de 3.490 produtos no sitemap e usa VTEX. O porte aparente é grande: empresa ativa desde 2021, com capital social de R$ 232 milhões.",
    "voz_do_cliente": "No Reclame Aqui, a marca tem nota 8,4/10, com 2.657 avaliações, 98% respondidas e 90,4% resolvidas. Os elogios são para qualidade, variedade, entrega rápida, site fácil e atendimento após reclamação. As queixas recorrentes são pedidos não entregues ou atrasados, cancelamento de pedidos pagos, estorno demorado, dificuldade de contato com o SAC e cobrança com desconto menor que o anunciado. Na Zattini (marketplace), a nota é 4,44 com 144 avaliações. Tendência: sem dados.",
-   "vale_a_pena": "Sim, priorizar. Prioridade A, com potencial 100 e risco 15: escala de catálogo e de plataforma alta, e reputação sólida, com reclamações concentradas em entrega e estorno.",
+   "vale_a_pena": "Sim, priorizar. Potencial 100/100 e risco 0/100. A favor: plataforma de grande operação (vtex), catálogo grande, empresa de médio ou grande porte.",
    "quem_cuida": "Time comercial de contas Enterprise, com atendimento consultivo e acompanhamento próximo. O tamanho do time e o volume de pedidos mensais não foram verificados.",
    "trabalho": "Integração com a VTEX, volume de transações, conciliação de estornos e cancelamentos e alinhamento com o SAC, que já recebe queixas de difícil contato. Ticket médio e volume de contestações: não verificados.",
-   "confiavel": "Sim, pelo que foi verificado. A reputação no Reclame Aqui é boa e a maioria das reclamações é respondida e resolvida. Porém, queixas recorrentes sobre entrega, cancelamento e estorno pedem cuidado antes de avançar com produtos que mexem no dinheiro do pedido.",
+   "confiavel": "Sim, pelo que foi verificado.",
    "produtos": [
     {
      "produto": "Pagamentos (cartão, Pix e boleto)",
@@ -21731,9 +21753,9 @@
     },
     {
      "eixo": "risco",
-     "descricao": "Relatos de golpe ou de não entrega",
-     "peso": 20,
-     "evidencia": "https://www.reclameaqui.com.br/fila/sac-fila_uK-eaBpcNtsEZn7f/",
+     "descricao": "Relatos de golpe ou de não entrega (não pesam: nota boa e reclamações respondidas)",
+     "peso": 0,
+     "evidencia": "\"Pedidos não entregues ou atrasados\" · https://www.reclameaqui.com.br/fila/sac-fila_uK-eaBpcNtsEZn7f/",
      "critico": false,
      "fonte": "https://www.reclameaqui.com.br/fila/sac-fila_uK-eaBpcNtsEZn7f/"
     },
@@ -21746,7 +21768,7 @@
      "fonte": "https://www.reclameaqui.com.br/fila/sac-fila_uK-eaBpcNtsEZn7f/"
     }
    ],
-   "origem": "anthropic",
+   "origem": "anthropic (vale a pena e confiança refeitos pela regra)",
    "comercial": {
     "o_que_vende": "Feminino, Masculino, Infantil, Camisetas, Moletons e casacos, Tops (ex.: casaco com capuz fila letter feminino, kit de meias fila cano medio unisex, tripack fila cano curto unisex)",
     "para_quem": "",
@@ -21864,7 +21886,7 @@
   "gerado_em": "2026-12-05T11:38:26",
   "id": "61",
   "mesmo_parceiro_que": "",
-  "posicao_na_fila": 9
+  "posicao_na_fila": 2
  },
  {
   "entrada": "HTTPS://WWW.TAGLIVROS.COM",
@@ -22953,7 +22975,7 @@
   "gerado_em": "2026-12-05T11:41:10",
   "id": "64",
   "mesmo_parceiro_que": "",
-  "posicao_na_fila": 23
+  "posicao_na_fila": 24
  },
  {
   "entrada": "https://www.beide.com.br/produto/12345",
@@ -23415,7 +23437,7 @@
   "gerado_em": "2026-12-05T11:39:13",
   "id": "65",
   "mesmo_parceiro_que": "",
-  "posicao_na_fila": 7
+  "posicao_na_fila": 11
  },
  {
   "entrada": "https://www.not-me.com.br/",
@@ -24007,7 +24029,7 @@
   "gerado_em": "2026-12-05T11:40:55",
   "id": "66",
   "mesmo_parceiro_que": "",
-  "posicao_na_fila": 17
+  "posicao_na_fila": 18
  },
  {
   "entrada": "https://www.cbskateshop.com.br/",
@@ -24918,7 +24940,7 @@
   "gerado_em": "2026-12-05T11:40:43",
   "id": "68",
   "mesmo_parceiro_que": "",
-  "posicao_na_fila": 12
+  "posicao_na_fila": 14
  },
  {
   "entrada": "HTTPS://WWW.BLACKLISTLOJA.COM.BR",
@@ -25777,17 +25799,17 @@
   },
   "avaliacao": {
    "potencial": 95,
-   "risco": 35,
+   "risco": 15,
    "confianca": 90,
    "prioridade": "A",
    "segmento": "E",
    "segmento_motivo": "O segmento sugerido pelo cálculo é E. O catálogo é amplo (cerca de 137 produtos), com ticket acima de R$ 80 e porte declarado como 'DEMAIS' na BrasilAPI, o que combina com operação de maior volume e mais complexidade.",
    "resumo": "A Mais Mu vende suplementos online pela Nuvemshop: wheys, creatinas, pré-treinos, snacks e barras proteicas. O sitemap indica cerca de 137 produtos, com preço mediano de R$ 142,09 e desconto máximo de 29%. A empresa está ativa desde 2014, com capital social de R$ 55,1 milhões (BrasilAPI).",
    "voz_do_cliente": "Elogios à qualidade dos produtos e a entregas dentro do prazo em alguns relatos. As reclamações mais frequentes são atraso ou não entrega sem rastreamento, demora ou falta de resposta a e-mails e compras em sites falsos que imitam a loja. O Reclame Aqui registra 64,4% de positivas (proxy de quem voltaria a comprar).",
-   "vale_a_pena": "Sim, priorizar. Potencial alto (95) com risco moderado (35), e 90% dos dados foram verificados. A loja já vende online, tem catálogo grande e investe em anúncios.",
+   "vale_a_pena": "Sim, priorizar. Potencial 95/100 e risco 15/100. A favor: empresa de médio ou grande porte, investe em anúncios, já vende em plataforma de e-commerce (nuvemshop).",
    "quem_cuida": "Não verificado: a coleta não identificou time comercial nem horário de atendimento. O canal visível é um e-mail de atendimento, sem telefone e sem WhatsApp. Com 137 produtos e volume de pedidos ainda não medido, vale definir um responsável pela conta.",
    "trabalho": "O maior esforço deve ser a integração com a Nuvemshop e a gestão de um catálogo de 137 produtos com preços entre R$ 83,88 e R$ 236,55. Também é preciso acompanhar prazo de entrega e rastreamento, já que é a principal queixa pública. A política de troca não aparece de forma visível no site.",
-   "confiavel": "Com ressalvas. Reputação no Reclame Aqui é boa (nota 7,8, 98,9% respondidas e 82,2% resolvidas), e a empresa tem CNPJ ativo e razão social verificada. Atrasos, não entrega e sites falsos com nome parecido abalam a confiança e precisam ser tratados no atendimento.",
+   "confiavel": "Sim, pelo que foi verificado. Pesa: sem política de troca ou devolução visível.",
    "produtos": [
     {
      "produto": "Pagamentos (cartão, Pix e boleto)",
@@ -25880,14 +25902,14 @@
     },
     {
      "eixo": "risco",
-     "descricao": "Relatos de golpe ou de não entrega",
-     "peso": 20,
-     "evidencia": "https://www.reclameaqui.com.br/empresa/mais-mu-loja/",
+     "descricao": "Relatos de golpe ou de não entrega (não pesam: nota boa e reclamações respondidas)",
+     "peso": 0,
+     "evidencia": "\"Atraso ou não entrega de pedidos, com falta de rastreamento\" · https://www.reclameaqui.com.br/empresa/mais-mu-loja/",
      "critico": false,
      "fonte": "https://www.reclameaqui.com.br/empresa/mais-mu-loja/"
     }
    ],
-   "origem": "anthropic",
+   "origem": "anthropic (vale a pena e confiança refeitos pela regra)",
    "comercial": {
     "o_que_vende": "Whey, Exquentas, Creatina, Snacks, Barras de Proteínas, Combos (ex.: Whey Protein Concentrado Mais Mu Paçoquita 450g, Creatina 100% Pura Mais Mu Performance Sabor Melancia - Refil 500g, Whey Protein Concentrado Mais Mu Brownie do Luiz 420g)",
     "para_quem": "consumidor final de compra planejada (inferido do preço típico, não verificado com a loja)",
@@ -26020,7 +26042,7 @@
   "gerado_em": "2026-12-05T11:40:35",
   "id": "71",
   "mesmo_parceiro_que": "",
-  "posicao_na_fila": 28
+  "posicao_na_fila": 13
  },
  {
   "entrada": "https://www.olicafes.com.br/",
@@ -26320,8 +26342,8 @@
    "origem": "anthropic",
    "comercial": {
     "o_que_vende": "Cafés, Tees, Acessórios (ex.: Amanhã eu cuido disso aí! Café especial exótico, torra média, 250g., Dois no Precinho: 2 cafés especiais de 250g com desconto e frete grátis!, Nesse feriado a gente emenda. Café especial exótico, torra média/clara, 250g.)",
-    "para_quem": "consumidor final de compra planejada (inferido do preço típico, não verificado com a loja)",
-    "faixa_de_preco": "R$ 20,00 a R$ 179,90; típico R$ 88,90 (ticket médio)",
+    "para_quem": "compra por impulso e de repetição (inferido do preço típico, não verificado com a loja)",
+    "faixa_de_preco": "R$ 20,00 a R$ 179,90; típico R$ 88,90 (ticket baixo)",
     "tamanho_estimado": "cerca de 24 produtos (estimado por catálogo e CNPJ)",
     "presenca_digital": "redes: instagram, tiktok; pixels e ferramentas: Meta Pixel, Google Ads, Google Tag Manager, TikTok Pixel; loja em Nuvemshop"
    },
@@ -26330,7 +26352,7 @@
    "pontos_de_atencao": [
     "Integração: Nuvemshop tem integração pronta; dúvidas de configuração do checkout.",
     "Volume de pedidos: estimado baixo a médio (cerca de 24 produtos); sem dado real de pedidos.",
-    "Cliente final: consumidor final de ticket médio; dúvidas de forma de pagamento, entrega e troca."
+    "Cliente final: ticket baixo e compra recorrente; dúvidas de Pix, boleto e status do pedido."
    ],
    "alertas_politica": [],
    "fit": [
@@ -27209,8 +27231,8 @@
    "origem": "anthropic",
    "comercial": {
     "o_que_vende": "Hidroméis, Kits e Fardos, Cervejas, Funko Pop!, Copos, taças e canecas, Frigg Honey Wine (ex.: Novo Kit Degustação (5 garrafas e 2 latas de cerveja c/ hidromel), Hidromel Philip Mead Traditional - 500 ml, Trio de Clássicos - Hidromel Philip Mead)",
-    "para_quem": "consumidor final de compra planejada (inferido do preço típico, não verificado com a loja)",
-    "faixa_de_preco": "R$ 58,40 a R$ 389,60; típico R$ 99,90 (ticket médio)",
+    "para_quem": "compra por impulso e de repetição (inferido do preço típico, não verificado com a loja)",
+    "faixa_de_preco": "R$ 58,40 a R$ 389,60; típico R$ 99,90 (ticket baixo)",
     "tamanho_estimado": "cerca de 104 produtos (estimado por catálogo e CNPJ)",
     "presenca_digital": "redes: youtube, instagram, facebook, tiktok, x, pinterest; WhatsApp no site; pixels e ferramentas: Meta Pixel, Google Analytics, Google Tag Manager, TikTok Pixel; loja em Nuvemshop"
    },
@@ -27219,7 +27241,7 @@
    "pontos_de_atencao": [
     "Integração: Nuvemshop tem integração pronta; dúvidas de configuração do checkout.",
     "Volume de pedidos: estimado baixo a médio (cerca de 104 produtos); sem dado real de pedidos.",
-    "Cliente final: consumidor final de ticket médio; dúvidas de forma de pagamento, entrega e troca."
+    "Cliente final: ticket baixo e compra recorrente; dúvidas de Pix, boleto e status do pedido."
    ],
    "alertas_politica": [],
    "fit": [
@@ -28834,7 +28856,7 @@
   "gerado_em": "2026-12-05T11:41:09",
   "id": "78",
   "mesmo_parceiro_que": "",
-  "posicao_na_fila": 24
+  "posicao_na_fila": 25
  },
  {
   "entrada": "https://www.issonaoeumjogo.com/",
@@ -29188,8 +29210,8 @@
    "origem": "anthropic",
    "comercial": {
     "o_que_vende": "por ocasião, aniversário, namoro e casamento, amigo secreto, por valor, combos (ex.: ISSO NÃO É (SÓ) UM DATE, ENTRELAÇAR, EXPANSÃO ENTRELAÇAR - CONSTRUÇÃO)",
-    "para_quem": "consumidor final de compra planejada (inferido do preço típico, não verificado com a loja)",
-    "faixa_de_preco": "R$ 97,00 a R$ 1.999,90; típico R$ 314,00 (ticket médio)",
+    "para_quem": "consumidor final que compara e pesquisa antes de comprar (inferido do preço típico, não verificado com a loja)",
+    "faixa_de_preco": "R$ 97,00 a R$ 1.999,90; típico R$ 314,00 (ticket alto)",
     "tamanho_estimado": "cerca de 62 produtos (estimado por catálogo e CNPJ)",
     "presenca_digital": "redes: instagram, tiktok, pinterest, youtube; WhatsApp no site; pixels e ferramentas: Meta Pixel, Google Analytics, Google Tag Manager, TikTok Pixel; loja em Nuvemshop"
    },
@@ -29198,7 +29220,7 @@
    "pontos_de_atencao": [
     "Integração: Nuvemshop tem integração pronta; dúvidas de configuração do checkout.",
     "Volume de pedidos: estimado baixo a médio (cerca de 62 produtos); sem dado real de pedidos.",
-    "Cliente final: consumidor final de ticket médio; dúvidas de forma de pagamento, entrega e troca."
+    "Cliente final: ticket alto; dúvidas de segurança do pagamento, parcelamento e prazo de entrega."
    ],
    "alertas_politica": [],
    "fit": [
@@ -30094,8 +30116,8 @@
    "origem": "anthropic",
    "comercial": {
     "o_que_vende": "Happy Pi, Leiva de Reposição, Happy Cat, Dicas, Como usar sua Happy Pi, História (ex.: Happy Pi (M), Happy Pi (G), Happy Pi (XG))",
-    "para_quem": "consumidor final de compra planejada (inferido do preço típico, não verificado com a loja)",
-    "faixa_de_preco": "R$ 97,00 a R$ 569,00; típico R$ 344,00 (ticket médio)",
+    "para_quem": "consumidor final que compara e pesquisa antes de comprar (inferido do preço típico, não verificado com a loja)",
+    "faixa_de_preco": "R$ 97,00 a R$ 569,00; típico R$ 344,00 (ticket alto)",
     "tamanho_estimado": "cerca de 6 produtos (estimado por catálogo e CNPJ)",
     "presenca_digital": "redes: instagram, youtube; WhatsApp no site; pixels e ferramentas: Google Ads, Google Tag Manager, TikTok Pixel; loja em Nuvemshop"
    },
@@ -30104,7 +30126,7 @@
    "pontos_de_atencao": [
     "Integração: Nuvemshop tem integração pronta; dúvidas de configuração do checkout.",
     "Volume de pedidos: estimado baixo a médio (cerca de 6 produtos); sem dado real de pedidos.",
-    "Cliente final: consumidor final de ticket médio; dúvidas de forma de pagamento, entrega e troca."
+    "Cliente final: ticket alto; dúvidas de segurança do pagamento, parcelamento e prazo de entrega."
    ],
    "alertas_politica": [],
    "fit": [
@@ -30750,14 +30772,16 @@
      ]
     }
    ],
-   "divergencias": []
+   "divergencias": [
+    "Nome: o site se apresenta como \"Rennova Oficial\", em https://www.rennovaoficial.com; o CNPJ é de \"INNOVAPHARMA\" (INNOVAPHARMA BRASIL FARMACEUTICA LTDA), em https://brasilapi.com.br/api/cnpj/v1/34771518000140. Pode ser só nome de marca diferente da razão social: conferir."
+   ]
   },
   "erros": [],
   "segundos": 51.2,
   "gerado_em": "2026-12-05T11:38:58",
   "id": "82",
   "mesmo_parceiro_que": "",
-  "posicao_na_fila": 10
+  "posicao_na_fila": 12
  },
  {
   "entrada": "loja.goodvibres.com.br",
@@ -31714,17 +31738,17 @@
   },
   "avaliacao": {
    "potencial": 92,
-   "risco": 15,
+   "risco": 0,
    "confianca": 90,
    "prioridade": "A",
    "segmento": "E",
    "segmento_motivo": "Catálogo grande e fórmulas com promessa de resultado, ticket mediano acima de R$ 140 e reclamações recorrentes sobre reação na pele. Esse conjunto pede atendimento mais cuidadoso do que um produto de compra rápida.",
    "resumo": "Loja de skincare on-line (Shopify) com cerca de 220 produtos no sitemap, de limpeza a protetor solar, séruns e hidratantes. Preço mediano de R$ 140,43, na faixa de R$ 55,92 a R$ 269,70, com desconto máximo de 20%. O volume de vendas não foi verificado.",
    "voz_do_cliente": "Reclame Aqui (8,8, 454 avaliações): elogios à resolução de problemas e ao custo-benefício. As queixas mais citadas são irritação ou alergia após o uso, atraso ou não entrega, produto chegou danificado, falta de resultado e atendimento padronizado. Resenhas no site (57 mil) e no Yourviews (34 mil) foram encontradas, mas o conteúdo delas não foi lido.",
-   "vale_a_pena": "Sim, priorizar. Potencial alto (92) e risco baixo (15): marca com catálogo médio, já vende on-line e tem empresa com mais de 5 anos e capital social relevante. A reputação no Reclame Aqui é boa, com reclamações respondidas.",
+   "vale_a_pena": "Sim, priorizar. Potencial 92/100 e risco 0/100. A favor: empresa de médio ou grande porte, catálogo médio, já vende em plataforma de e-commerce (shopify).",
    "quem_cuida": "Volume de pedidos não verificado. O site oferece WhatsApp e e-mail, com atendimento de segunda a sexta. Como há reclamação de atendimento padronizado, vale designar um responsável de pós-venda e de casos de pele, separado do time de vendas.",
    "trabalho": "Porte da empresa (demais, com capital social de R$ 133 milhões) e integração com Shopify, que já usa Klaviyo e Google Tag Manager. Também exige atenção a trocas por reação na pele e a atrasos de entrega, que dependem da logística da loja, não da Appmax.",
-   "confiavel": "Sim, pelo que foi verificado. A reputação no Reclame Aqui (selo RA1000, 99% respondidas e 93,2% resolvidas) sustenta a confiança. As queixas repetidas sobre irritação na pele e entrega pedem acompanhamento, e a ligação entre o CNPJ e o site não foi confirmada pelas fontes lidas.",
+   "confiavel": "Sim, pelo que foi verificado.",
    "produtos": [
     {
      "produto": "Store Credits (cashback)",
@@ -31809,9 +31833,9 @@
     },
     {
      "eixo": "risco",
-     "descricao": "Relatos de golpe ou de não entrega",
-     "peso": 20,
-     "evidencia": "https://www.reclameaqui.com.br/sallve/produto-com-aspecto-alterado_QvG-QhyW5DhccocC/",
+     "descricao": "Relatos de golpe ou de não entrega (não pesam: nota boa e reclamações respondidas)",
+     "peso": 0,
+     "evidencia": "\"atraso ou não entrega de pedidos\" · https://www.reclameaqui.com.br/sallve/produto-com-aspecto-alterado_QvG-QhyW5DhccocC/",
      "critico": false,
      "fonte": "https://www.reclameaqui.com.br/sallve/produto-com-aspecto-alterado_QvG-QhyW5DhccocC/"
     },
@@ -31824,7 +31848,7 @@
      "fonte": "https://www.reclameaqui.com.br/sallve/produto-com-aspecto-alterado_QvG-QhyW5DhccocC/"
     }
    ],
-   "origem": "anthropic",
+   "origem": "anthropic (vale a pena e confiança refeitos pela regra)",
    "comercial": {
     "o_que_vende": "limpeza, tônicos e esfoliação, séruns, super concentrados, hidratação, cremes (ex.: Creme Retexturizador Noturno, protetor solar bastão fps 60 muito resistente, protetor solar toque seco fps 50)",
     "para_quem": "consumidor final de compra planejada (inferido do preço típico, não verificado com a loja)",
@@ -31956,7 +31980,7 @@
   "gerado_em": "2026-12-05T11:40:08",
   "id": "86",
   "mesmo_parceiro_que": "28",
-  "posicao_na_fila": 11
+  "posicao_na_fila": 9
  },
  {
   "entrada": "atendimento@insiderstore.com.br",
@@ -32438,7 +32462,7 @@
   "gerado_em": "2026-12-05T11:40:57",
   "id": "87",
   "mesmo_parceiro_que": "15",
-  "posicao_na_fila": 15
+  "posicao_na_fila": 16
  },
  {
   "entrada": "KABUM.COM.BR/?utm_source=google&utm_medium=cpc",
@@ -34383,7 +34407,7 @@
      "eixo": "risco",
      "descricao": "Relatos de golpe ou de não entrega",
      "peso": 20,
-     "evidencia": "https://www.reclameaqui.com.br/empresa/lojas-colombo-loja-online/",
+     "evidencia": "\"produto não recebido ou entregue com defeito/avaria\" · https://www.reclameaqui.com.br/empresa/lojas-colombo-loja-online/",
      "critico": false,
      "fonte": "https://www.reclameaqui.com.br/empresa/lojas-colombo-loja-online/"
     },

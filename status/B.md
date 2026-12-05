@@ -1,6 +1,6 @@
 # Status B · Daniel
 
-Atualizado: 05/12, B1.4 (política de risco) feito pela sessão na nuvem; o produto usa só a Anthropic
+Atualizado: 05/12 12h10, regra de golpe/não entrega ajustada e lote salvo reavaliado pela sessão na nuvem
 Feito:
 - B0.1: git configurado, `.venv` criado com o Python do Anaconda (3.14.6), testes passando.
 - B0.2: a chave do time é da Anthropic, não da OpenAI (erro nosso). A OpenAI saiu do produto (config, código, `.env.example`,
@@ -52,6 +52,10 @@ Feito:
   vazias. O julgamento é do time e não pode vir da solução. `python -m scripts.avaliar dados/gabarito.csv --lote
   saida/raiox.json` compara sem rede e sem gastar a chave (modo novo). Visto no lote com IA (c01af82): das 64 lojas lidas, 44 saem
   com prioridade A e 42 em Enterprise; é isso que o gabarito deve calibrar.
+- Sessão na nuvem, a pedido do Daniel: queixa de golpe ou não entrega só pesa quando a reputação não segura. O lote salvo
+  (`saida/`, do C) foi reavaliado sem rede com as regras atuais: coleta, fontes e textos da IA intactos; prioridades
+  iguais (A 46, B 3, C 4, R 47); risco menor em 6 lojas A, com "vale a pena" e "confiança" dessas 6 reescritas pela
+  regra (o texto da IA citava o número antigo); divergências do B2.7 passam de 1 para 13 linhas.
 Fazendo: B3.1 parado esperando o julgamento do time. B2.2 fica com a sessão na nuvem. O B1.2 (medir 5 leads)
 espera o limite da chave.
 Recebi do C: 44 de 70 lojas viraram Enterprise e muitas saem com potencial 100 e risco 5. A regra de squad é o B2.2 (sessão
@@ -60,6 +64,11 @@ Sessão na nuvem, fora do checklist: item não encontrado, sozinho, não leva ma
 mão" (4ed431c). Criada a regra de descobertas (`docs/descobertas.md`).
 Sessão na nuvem: próximo B2.2. A outra sessão pula esse.
 Preciso de (de quem):
+- Alexandre (C): dar `git pull` antes de rodar o lote de novo, porque mexi em `saida/`. Se der conflito nesses arquivos,
+  fique com os seus e rode de novo.
+- Marks (A): nenhuma das 62 lojas .br lidas tem idade de domínio no lote das 11:43; `consultar_dominio` devolve vazio sem
+  aviso. Conferir a resposta de `https://rdap.registro.br/domain/kabum.com.br`.
+- Daniel, Marks e Alexandre: decidir os itens de `docs/DECISOES.md`.
 - Alexandre (C): rodar o lote de novo, já com fonte em todo sinal, consulta de matriz, `fit` (10 produtos oficiais) e a
   regra nova de risco. 12 linhas saem de C ou D para R, e hoje a fila põe R depois de D: avaliar se continua assim. Com o
   teto de 20 buscas, só as 20 primeiras lojas terão reputação; para mais, `RAIOX_BUSCA_MAX` no `.env`, mas combine antes

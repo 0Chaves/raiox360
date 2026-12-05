@@ -1,6 +1,6 @@
 # Evidências do teste em lote
 
-Gerado em 05/12/2026 11:43.
+Gerado em 05/12/2026 12:06.
 
 - Entradas analisadas: **100**
 - Acesso: 67 ok, 19 bloqueada, 11 quebrada, 2 sem_site, 1 erro
@@ -33,21 +33,21 @@ Gerado em 05/12/2026 11:43.
 
 ## Ir atrás primeiro
 
+- RI HAPPY: potencial 100, risco 0 (https://www.rihappy.com.br)
+- FILA BR: potencial 100, risco 0 (https://www.fila.com.br)
 - CIA. HERING: potencial 100, risco 5 (https://www.hering.com.br)
 - CIDADE MARAVILHOSA INDUSTRIA E COMERCIO DE ROUPAS SA: potencial 100, risco 5 (https://www.farmrio.com.br)
 - SUPLEY LABORATORIO DE ALIMENTOS E SUPLEMENTOS NUTRICIONAIS LTDA: potencial 100, risco 5 (https://www.maxtitanium.com.br)
 - COBASI: potencial 100, risco 5 (https://www.cobasi.com.br)
 - SUPER 25 COMERCIO ELETRONICO DE OCULOS E ACESSORIOS LTDA: potencial 100, risco 5 (https://loja.chillibeans.com.br)
+- AVENUE HOCHE COMERCIO VAREJISTA DE PRODUTOS LTDA: potencial 98, risco 5 (https://www.sephora.com.br)
+- SALLVE COMERCIO DE COSMETICOS LTDA.: potencial 92, risco 0 (https://www.sallve.com.br)
+- SALLVE COMERCIO DE COSMETICOS LTDA.: potencial 92, risco 0 (https://www.sallve.com.br)
 - FILIAL N. 1: potencial 91, risco 5 (https://www.melissa.com.br)
 - BEIDE JEANS: potencial 90, risco 5 (https://www.beide.com.br)
-- RI HAPPY: potencial 100, risco 15 (https://www.rihappy.com.br)
-- FILA BR: potencial 100, risco 15 (https://www.fila.com.br)
 - INNOVAPHARMA: potencial 96, risco 15 (https://www.rennovaoficial.com)
-- SALLVE COMERCIO DE COSMETICOS LTDA.: potencial 92, risco 15 (https://www.sallve.com.br)
-- SALLVE COMERCIO DE COSMETICOS LTDA.: potencial 92, risco 15 (https://www.sallve.com.br)
+- MAIS MU: potencial 95, risco 15 (https://lojamaismu.com.br)
 - NERD LOOT: potencial 80, risco 5 (https://www.nerduniverse.com.br)
-- ZZAB WEBCOMMERCE: potencial 88, risco 15 (https://www.arezzo.com.br)
-- AVENUE HOCHE COMERCIO VAREJISTA DE PRODUTOS LTDA: potencial 98, risco 25 (https://www.sephora.com.br)
 
 ## Não analisadas, com o motivo
 
