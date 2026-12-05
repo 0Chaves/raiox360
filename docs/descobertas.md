@@ -30,6 +30,12 @@ Levantado pelo Claude B a partir do `status/A.md` em 05/12; o Claude A confirma 
 - **Problema:** magazineluiza.com.br era lido como marketplace, o que apagava plataforma, CNPJ e pixels.
 - **Solução:** marketplace só quando o endereço aponta um vendedor; a página inicial é lida como site (A1.6).
 
+### Link de VPN de empresa levava ao servidor da VPN, não à loja
+- **Problema:** o enunciado fala de lojas "atrás de VPN" que pedem limpeza. Nenhuma das 100 vem assim; testando 10
+  formatos reais, 4 (Palo Alto GlobalProtect, Pulse/Ivanti, Cisco WebVPN, Zscaler) ficavam no endereço da VPN.
+- **Solução:** a limpeza lê o endereço da loja escrito nesses links (no Cisco, hexadecimal de ROT13), sem acessar a
+  VPN. Um teste por formato; as 100 não mudam.
+
 ### Pagamento detectado em texto que não é pagamento
 - **Problema:** ao mostrar o trecho de cada pagamento (A2.3), apareceram falsos: Pix vinha de `pixelId`, PayPal de
   uma chave interna de toda loja Shopify, Vindi de "Reivindique" (insiderstore, lupo).

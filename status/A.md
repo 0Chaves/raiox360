@@ -95,6 +95,18 @@ e de "fonte (endereço) nos sinais" que o C pediu. Lojas reais dão de 18 a 24 e
 - Pix, PayPal e Vindi agora só contam como palavra inteira: o falso "Pix" de `pixelId` (o B viu 54 lojas com Pix e
   só 21 com a palavra) deve cair no próximo lote. Atualizei a "Solução" desse item em `docs/descobertas.md`.
 
+## Links "atrás de VPN" (o enunciado pede limpeza; nenhuma das 100 vem assim)
+
+Testei 10 formatos reais de link copiado de dentro da VPN ou do proxy de empresa. Antes, 4 ficavam no endereço da
+VPN (abriria o servidor da empresa, não a loja). Agora os 10 viram a loja, com teste:
+proxy com URL dentro, Fortinet (`/proxy/http/loja...`), Palo Alto GlobalProtect (`/https-443/loja...`),
+Pulse/Ivanti (`,DanaInfo=loja...`), Cisco WebVPN (`/+CSCO+...`, endereço em hexadecimal de ROT13), Zscaler
+(`?origurl=`), Safe Links do Outlook, Proofpoint, Google Tradutor. Só lemos o endereço escrito no link: não acessamos
+a VPN. As 100 não mudam. Bom exemplo para o pitch (Alexandre): "link sujo de VPN" na demo ao vivo.
+
+**Daniel:** `test_busca_de_reputacao_com_resposta_simulada` e `test_validade_zero_renova_a_busca` falham às vezes
+(1 em 2 rodadas aqui, mesmo sem mudança minha). Parece depender de cache ou de ordem.
+
 ## Fazendo
 
 Nada; próximo é A2.4 (nota exibida pela loja).

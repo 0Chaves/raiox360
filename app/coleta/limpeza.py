@@ -1,5 +1,6 @@
 """Transforma o que veio na planilha em um endereço acessível. (Dono: Claude A)"""
 import base64
+import codecs
 import re
 from urllib.parse import parse_qsl, unquote, urlencode, urlsplit, urlunsplit
 
@@ -24,11 +25,12 @@ RASTREIO = {"fbclid", "gclid", "ttclid", "msclkid", "igsh", "igshid", "mc_cid", 
             "gad_source", "gbraid", "wbraid", "ref", "ref_src", "hsa_acc",
             "awc", "aw_affid", "sv1", "sv_campaign_id", "utm", "afiliado", "affiliate_id", "aff_id", "click_id"}
 PARAMETROS_DESTINO = {"url", "u", "q", "target", "redirect", "redirect_url", "redirect_uri", "dest", "destination",
-                      "link", "to", "next", "continue", "out", "r"}
+                      "link", "to", "next", "continue", "out", "r", "origurl"}
 ENCURTADORES = ("bit.ly", "tinyurl.com", "cutt.ly", "goo.gl", "t.co", "encurtador.com.br", "rebrand.ly", "is.gd",
                 "ow.ly", "shorturl.at", "s.id", "abre.ai", "l.ead.me", "tiny.cc", "rb.gy", "curt.link", "lnkd.in")
 REDIRECIONADORES = ("google.", "l.instagram.com", "l.facebook.com", "lm.facebook.com", "safelinks", "urldefense",
-                    "vpn", "proxy", "gateway", "redirect", "away.", "out.", "/url", "/l.php")
+                    "vpn", "proxy", "gateway", "redirect", "away.", "out.", "/url", "/l.php",
+                    ",danainfo=", "/+csco+", "/https-", "/http-")
 
 _COM_ESQUEMA = re.compile(r"(?i)(?:https?://|www\.)[^\s<>\"'|]+")
 _DOMINIO_SOLTO = re.compile(r"(?i)(?<![\w.@-])(?:[a-z0-9à-ú](?:[a-z0-9à-ú-]*[a-z0-9à-ú])?\.)+[a-z]{2,24}(?![\w@])(?:/[^\s<>\"'|]*)?")
@@ -123,6 +125,28 @@ def _base64(valor: str) -> str:
     return texto if texto.startswith(("http://", "https://")) else ""
 
 
+def _vpn_web(caminho: str) -> list[str]:
+    """Loja escrita dentro do link de uma VPN pelo navegador (SSL-VPN). Só lê o endereço; não acessa a VPN."""
+    # Palo Alto GlobalProtect: /https-443/loja.com.br/caminho
+    if m := re.match(r"(?i)^/(https?)-(\d{1,5})/([a-z0-9.-]+\.[a-z]{2,24})(/.*)?$", caminho):
+        esquema, porta, host, resto = m.groups()
+        padrao = porta == ("443" if esquema.lower() == "https" else "80")
+        return [f"{esquema}://{host}{'' if padrao else ':' + porta}{resto or ''}"]
+    # Pulse Secure / Ivanti: /caminho,DanaInfo=loja.com.br,SSL+
+    if m := re.search(r"(?i),danainfo=([a-z0-9.-]+\.[a-z]{2,24})((?:,[^,+/]*)*)\+?", caminho):
+        esquema = "https" if ",ssl" in m.group(2).lower() else "http"
+        return [f"{esquema}://{m.group(1)}{caminho[:m.start()]}"]
+    # Cisco WebVPN: /+CSCO+<2 caracteres><hexadecimal de "esquema://host" em ROT13>++/caminho
+    if m := re.search(r"(?i)/\+csco\+[0-9a-z]{2}((?:[0-9a-f]{2})+)\+\+(/[^\s]*)?", caminho):
+        try:
+            base = codecs.decode(bytes.fromhex(m.group(1)).decode("ascii"), "rot13")
+        except ValueError:
+            return []
+        if base.lower().startswith(("http://", "https://")):
+            return [base + (m.group(2) or "")]
+    return []
+
+
 def _embutidas(url: str) -> list[str]:
     """Endereços escondidos dentro de outro: redirecionador, proxy, VPN, tradutor."""
     partes = urlsplit(url)
@@ -138,6 +162,7 @@ def _embutidas(url: str) -> list[str]:
     caminho = unquote(partes.path)
     achadas += [re.sub(r"(?i)^(https?):/+", r"\1://", a) for a in re.findall(r"(?i)https?:/+[^\s\"'<>]+", caminho)]
     achadas += re.findall(r"(?i)(?<=/)www\.[a-z0-9-]+(?:\.[a-z0-9-]+)+[^\s\"'<>]*", caminho)
+    achadas[:0] = _vpn_web(partes.path)
     if host.endswith(".translate.goog"):
         original = host.removesuffix(".translate.goog").replace("--", "\0").replace("-", ".").replace("\0", "-")
         achadas.insert(0, f"https://{original}{partes.path}")

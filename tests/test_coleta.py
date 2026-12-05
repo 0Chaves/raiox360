@@ -1,4 +1,6 @@
 """Testes do módulo A. Cada ruído novo das 100 URLs vira uma linha aqui."""
+import codecs
+
 import httpx
 import pytest
 
@@ -136,6 +138,33 @@ def test_faixa_de_preco():
     assert faixa_de_preco([79.99, 58.1, 219.99]) == (58.1, 219.99)
     muitos = [2.0] + [float(p) for p in range(50, 88)] + [99999.0]  # 40 preços: corta 2 de cada ponta
     assert faixa_de_preco(muitos) == (51.0, 86.0)
+
+
+@pytest.mark.parametrize("entrada,url", [
+    ("https://vpn.empresa.com/proxy/https://loja.com.br/ofertas", "https://loja.com.br/ofertas"),
+    ("https://vpn.empresa.com.br/proxy/http/loja.com.br/ofertas", "http://loja.com.br/ofertas"),  # Fortinet
+    ("https://gp.empresa.com/https-443/loja.com.br/ofertas", "https://loja.com.br/ofertas"),  # Palo Alto
+    ("https://gp.empresa.com/https-443/www.loja.com.br/", "https://www.loja.com.br"),
+    ("https://gp.empresa.com/http-8080/loja.com.br/", "http://loja.com.br:8080"),
+    ("https://vpn.empresa.com/ofertas,DanaInfo=loja.com.br,SSL+", "https://loja.com.br/ofertas"),  # Pulse/Ivanti
+    ("https://vpn.empresa.com/,DanaInfo=www.loja.com.br+", "http://www.loja.com.br"),
+    # Cisco WebVPN: "https://loja.com.br" em ROT13 e hexadecimal
+    ("https://vpn.empresa.com/+CSCO+00" + codecs.encode("https://loja.com.br", "rot13").encode().hex().upper()
+     + "++/ofertas", "https://loja.com.br/ofertas"),
+    ("https://nam02.safelinks.protection.outlook.com/?url=https%3A%2F%2Floja.com.br%2F&data=x", "https://loja.com.br"),
+    ("https://urldefense.com/v3/__https://loja.com.br/ofertas__;!!abc", "https://loja.com.br/ofertas"),
+    ("https://gateway.zscaler.net/auD?origurl=https%3A%2F%2Floja.com.br", "https://loja.com.br"),  # Zscaler
+])
+def test_link_de_vpn_vira_a_loja(entrada, url):
+    """O enunciado: lojas "atrás de VPN" que precisam de limpeza. Lemos o endereço da loja escrito no link."""
+    alvo = limpar(entrada)
+    assert alvo.url == url
+    assert not any("empresa" in a or "zscaler" in a for a in alvo.alternativas)
+
+
+def test_caminho_comum_nao_vira_vpn():
+    assert limpar("https://loja.com.br/http-status/pagina").url == "https://loja.com.br/http-status/pagina"
+    assert limpar("https://loja.com.br/produto,azul+grande").url == "https://loja.com.br/produto,azul+grande"
 
 
 def test_pagamento_sem_falso_positivo():
