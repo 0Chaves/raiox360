@@ -15,6 +15,11 @@ AGREGADORES = ("linktr.ee", "linktree.com", "beacons.ai", "bio.link", "linkr.bio
 WHATSAPP = ("wa.me", "whatsapp.com", "wa.link")
 MARKETPLACES = ("mercadolivre.com.br", "mercadolibre.com", "shopee.com.br", "amazon.com.br", "magazineluiza.com.br",
                 "magazinevoce.com.br", "olx.com.br", "elo7.com.br", "aliexpress.com", "enjoei.com.br")
+# Marketplace só quando o endereço aponta para um vendedor lá dentro. A página inicial do marketplace (magazineluiza.com.br,
+# amazon.com.br) é a própria empresa, analisada como site.
+MARKETPLACE_SEMPRE_VENDEDOR = ("shopee.com.br", "elo7.com.br", "magazinevoce.com.br", "enjoei.com.br")
+CAMINHO_DE_VENDEDOR = {"loja", "lojas", "perfil", "pagina", "stores", "store", "shop", "sp", "lojista", "vendedor",
+                       "seller", "sellers", "parceiro"}
 RASTREIO = {"fbclid", "gclid", "ttclid", "msclkid", "igsh", "igshid", "mc_cid", "mc_eid", "srsltid", "_ga",
             "gad_source", "gbraid", "wbraid", "ref", "ref_src", "hsa_acc",
             "awc", "aw_affid", "sv1", "sv_campaign_id", "utm", "afiliado", "affiliate_id", "aff_id", "click_id"}
@@ -165,8 +170,17 @@ def classificar(url: str) -> tuple[str, str, str]:
             elif primeiro not in ("p", "reel", "reels", "explore", "tv", "watch", "groups", "profile.php", "share", "channel", "video"):
                 usuario = primeiro
         return "rede_social", rede, usuario.lstrip("@")
-    if pertence(host, MARKETPLACES):
-        return "marketplace", "", ""
+    if dominio := pertence(host, MARKETPLACES):
+        sub = host.removesuffix(dominio).rstrip(".")
+        consulta = {k.lower() for k, _ in parse_qsl(partes.query)}
+        vendedor = (
+            (sub and sub not in ("m", "lista", "produto", "busca"))  # loja.mercadolivre.com.br/x, perfil.mercadolivre...
+            or (trechos and (trechos[0].lower() in CAMINHO_DE_VENDEDOR or trechos[0].startswith("@")))
+            or (trechos and pertence(host, MARKETPLACE_SEMPRE_VENDEDOR))
+            or bool(consulta & {"me", "seller", "seller_id", "sellerid"})  # amazon.com.br/s?me=...
+        )
+        if vendedor:
+            return "marketplace", "", ""
     return "site", "", ""
 
 

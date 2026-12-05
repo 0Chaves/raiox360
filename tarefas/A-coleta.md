@@ -20,6 +20,7 @@
 - [x] **A1.3** Formatos do kit (pág. 20) e ruídos novos: maiúsculas, rastreio, página interna, rede social, fora do ar. Pronto quando: um teste por ruído encontrado.
 - [x] **A1.4** Redes sociais sem site: melhorar `social.py` (metadados públicos, link da bio), sem login e sem contornar bloqueio. Pronto quando: cada perfil tem site ligado a ele ou motivo claro.
 - [x] **A1.5** Preencher `chave_parceiro` (domínio canônico ou perfil), para o C juntar linhas do mesmo parceiro. Pronto quando: variações da mesma loja dão a mesma chave, com teste.
+- [x] **A1.6** Marketplace só quando o endereço aponta para um vendedor (`/loja/...`, `shopee.com.br/x`, `?me=`); a página inicial do marketplace (magazineluiza.com.br, amazon.com.br) é a própria empresa. Pronto quando: teste com os dois casos.
 
 ## Etapa 2 · O que o kit exige (11:15 a 13:00)
 

@@ -60,6 +60,21 @@ def test_ruidos_do_kit_e_da_planilha(entrada, url, tipo, nota):
         assert nota in alvo.limpezas, alvo.limpezas
 
 
+@pytest.mark.parametrize("entrada,tipo", [
+    ("www.magazineluiza.com.br", "site"),  # (1): é a própria empresa, não um vendedor
+    ("https://www.amazon.com.br/", "site"),
+    ("https://www.magazineluiza.com.br/black-friday", "site"),
+    ("https://www.mercadolivre.com.br/loja/lojaxyz", "marketplace"),
+    ("https://loja.mercadolivre.com.br/lojaxyz", "marketplace"),
+    ("https://shopee.com.br/lojaxyz", "marketplace"),
+    ("https://www.amazon.com.br/s?me=A1B2C3", "marketplace"),
+    ("https://www.enjoei.com.br/@lojaxyz", "marketplace"),
+    ("https://www.magazinevoce.com.br/magazinelojaxyz/", "marketplace"),
+])
+def test_marketplace_so_com_vendedor(entrada, tipo):
+    assert limpar(entrada).tipo == tipo
+
+
 def test_endereco_final_sem_porta_nem_afiliado():
     from app.coleta.limpeza import normalizar
     assert normalizar("https://www.dafiti.com.br:443/") == "https://www.dafiti.com.br"

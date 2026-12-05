@@ -60,6 +60,11 @@ Atualizado: 05/12, etapa 1 concluída (A1.1 a A1.5)
   - Nas 100: Magalu (84) e Boticário (85) seguem sem_site com esse motivo; @sallve (86) chega ao sallve.com.br
     pelo palpite confirmado. instagram.com/insiderstore também chega ao site.
 
+- A1.6 (acrescentado): www.magazineluiza.com.br (id 1) era tratado como marketplace, o que apaga plataforma, CNPJ e
+  pixels. Agora marketplace é só loja de vendedor lá dentro (`/loja/...`, `shopee.com.br/x`, `amazon...?me=`);
+  a página inicial do marketplace é a própria empresa e é lida como site. Hoje o Magalu segue bloqueado (403), mas
+  na demo `amazon.com.br` sairia sem dados.
+
 ## Fazendo
 
 Etapa 2: A2.1 (categorias e produtos_amostra).
