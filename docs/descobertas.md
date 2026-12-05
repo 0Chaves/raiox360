@@ -136,10 +136,11 @@ Levantado pelo Claude B a partir do `status/A.md` em 05/12; o Claude A confirma 
 - **Solução:** pendente (C: em `relatorio.alertas` e no painel, pular os sinais que começam com "Política da Appmax").
 
 ### Duas sessões do Claude B no mesmo arquivo
-- **Problema:** as duas sessões do B mudaram `pontuacao.py` ao mesmo tempo, e o `git pull --autostash` terminou em
-  conflito.
-- **Solução:** as duas mudanças foram juntadas à mão, com todos os testes passando antes do commit, como pede a regra de
-  Git do `CLAUDE.md`.
+- **Problema:** as duas sessões do B mudaram os mesmos arquivos, e o `git pull --autostash` terminou em conflito duas
+  vezes. Na segunda, o `git` saiu como se tivesse dado certo e o `status/B.md` subiu para a `main` com as marcas de
+  conflito; os testes não olham esse arquivo.
+- **Solução:** as mudanças foram juntadas à mão e o arquivo corrigido no commit seguinte. Depois de cada pull, conferir
+  que não há arquivo em conflito nem marca no que vai subir antes de commitar.
 
 ## Claude C · Entrega, demo e pitch (Alexandre)
 
