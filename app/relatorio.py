@@ -195,6 +195,44 @@ def fit_por_produto(lista: list[RaioX], por_produto: int = 10) -> list[dict]:
     return [{k: _celula(v) for k, v in linha.items()} for linha in saida]
 
 
+def _pct(valor) -> str:
+    return f"{valor:.0f}%" if valor is not None else ""
+
+
+def percepcao(lista: list[RaioX]) -> list[dict]:
+    """Desafio 02: o que os clientes sentem por cada loja analisada, sempre com o endereço de onde veio.
+
+    Sem reputação verificada, a linha diz "não verificado": não sabemos, o que é diferente de "está bom".
+    A nota que a própria loja exibe vai à parte, porque é o que ela declara, não uma fonte independente.
+    """
+    saida = []
+    for r in ordenar(lista):
+        if not analisavel(r) or r.mesmo_parceiro_que:
+            continue
+        rep, no_site = r.enriquecimento.reputacao, r.coleta.avaliacao_no_site
+        canais = [_juntar([c.nome, f"nota {c.nota}" if c.nota is not None else "",
+                           f"{c.avaliacoes} avaliações" if c.avaliacoes else "", c.periodo, c.url]).replace(" | ", ", ")
+                  for c in rep.canais]
+        exemplos = [f"[{x.sentimento}{', ' + x.data if x.data else ''}] {x.texto} ({x.url or 'sem endereço registrado'})"
+                    for x in rep.exemplos]
+        declarada = ""
+        if no_site and no_site.nota is not None:
+            declarada = _juntar([f"{no_site.nota} de 5", f"{no_site.quantidade} avaliações" if no_site.quantidade else "",
+                                 no_site.url, "declarada pela própria loja"])
+        saida.append({
+            "posição na fila": r.posicao_na_fila, "id": r.id, "loja": nome_da_loja(r), "site": r.coleta.url_final,
+            "reputação": "verificada" if rep.verificada else NAO_VERIFICADO,
+            "nota (0 a 10)": rep.nota, "avaliações": rep.avaliacoes, "respondidas": _pct(rep.respondidas_pct),
+            "resolvidas": _pct(rep.resolvidas_pct), "positivas": _pct(rep.positivas_pct),
+            "onde falam (canais)": "\n".join(canais), "do que reclamam": _juntar(rep.temas_negativos),
+            "o que elogiam": _juntar(rep.temas_positivos), "tendência": rep.tendencia, "tendência: base": rep.tendencia_base,
+            "exemplos": "\n".join(exemplos), "opinião real ou falsa?": _juntar(rep.alertas_autenticidade),
+            "nota exibida no site": declarada, "voz do cliente": r.avaliacao.voz_do_cliente, "resumo": rep.resumo,
+            "fontes": " ".join(rep.fontes),
+        })
+    return [{k: _celula(v) for k, v in linha.items()} for linha in saida]
+
+
 def evidencias(lista: list[RaioX]) -> str:
     """Resumo em Markdown do teste em lote: é a evidência para a banca."""
     total = len(lista) or 1

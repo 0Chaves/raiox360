@@ -14,7 +14,7 @@ import pandas as pd
 from app.coleta import chave_da_entrada
 from app.entrada import ler_linhas
 from app.pipeline import analisar
-from app.relatorio import evidencias, fit_por_produto, linha, numerar, ordenar
+from app.relatorio import evidencias, fit_por_produto, linha, numerar, ordenar, percepcao
 
 
 def _chave_previa(entrada: str) -> str:
@@ -93,6 +93,7 @@ def salvar(resultados: list, pasta: Path) -> None:
     with pd.ExcelWriter(pasta / "raiox.xlsx") as planilha:
         tabela.to_excel(planilha, sheet_name="raio-x", index=False)
         pd.DataFrame(fit_por_produto(resultados)).to_excel(planilha, sheet_name="fit por produto", index=False)
+        pd.DataFrame(percepcao(resultados)).to_excel(planilha, sheet_name="percepção", index=False)
     completos = [r.model_dump() for r in resultados]
     (pasta / "raiox.json").write_text(json.dumps(completos, ensure_ascii=False, indent=1), encoding="utf-8")
     (pasta / "evidencias.md").write_text(evidencias(resultados), encoding="utf-8")

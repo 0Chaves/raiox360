@@ -1,6 +1,6 @@
 # Status C · Alexandre
 
-Atualizado: 05/12, etapa 1 completa (C1.3 feito); C2.2 feito; C0.3 pendente
+Atualizado: 05/12, etapa 1 completa; C2.1 a C2.3 feitos; C0.3 pendente
 Feito:
 - C0.2: planilha do kit (pág. 18) em `dados/urls.csv`: 100 linhas, colunas `id,url_bruta`, ids 1 a 100.
   O link de exportação pede login do Google; li pela conta do Alexandre.
@@ -29,9 +29,15 @@ Feito:
   não abriu, as outras são analisadas. Depois, `coleta.chave_parceiro` junta o perfil ao site. Nas 100: 5 grupos
   (sallve 28/86, insider 15/87, kabum 3/88, netshoes 11/90, petz 39/89); fila com 95 posições.
   Lote refeito: 68 ok, 18 bloqueada, 12 quebrada, 2 sem_site.
-Fazendo: C2.3 (aba "percepção"), sobre o contrato; enche quando o B2.5 e a chave chegarem.
+- C2.3: aba "percepção" (`relatorio.percepcao`), uma linha por loja analisada: reputação, nota, % respondidas e
+  resolvidas, canais com endereço, do que reclamam e o que elogiam, tendência e base, exemplos com data e endereço,
+  real ou falsa, e a nota exibida no próprio site à parte ("declarada pela própria loja").
+  Hoje as 63 saem "não verificado": sem chave não há busca. Enche sozinha com o B2.5 e a chave.
+Fazendo: C2.4 (tela: quatro lentes, alertas com link da fonte, divergências e fit).
 Preciso de (de quem):
 - Marks e Daniel: `fonte` (endereço) nos sinais e alertas. Hoje todos saem "[fonte: sem endereço registrado]".
+- Daniel (B2.5) e Marks (A2.4): `reputacao` (canais, exemplos, tendência) e `avaliacao_no_site` estão vazios
+  nas 100; a aba "percepção" do desafio 02 depende deles.
 - Daniel: estes campos chegam vazios à planilha: `comercial`, `oferecer_depois`, `pontos_de_atencao`,
   `alertas_politica`, `divergencias` e `fit`. As colunas já existem; é só preencher.
 Mudei em arquivo compartilhado: nada.

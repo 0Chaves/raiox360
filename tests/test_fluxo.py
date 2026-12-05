@@ -4,9 +4,9 @@ from fastapi.testclient import TestClient
 
 from app.api import app
 from app.entrada import ler_linhas, ler_urls
-from app.modelos import AlertaPolitica, Alvo, Avaliacao, Coleta, Fit, RaioX, Recomendacao, Sinal
+from app.modelos import AlertaPolitica, Alvo, Avaliacao, AvaliacaoNoSite, Canal, Coleta, Exemplo, Fit, RaioX, Recomendacao, Reputacao, Sinal
 from app.pipeline import analisar
-from app.relatorio import fit_por_produto, linha, numerar, ordenar
+from app.relatorio import fit_por_produto, linha, numerar, ordenar, percepcao
 from scripts.lote import marcar_parceiros, rodar, salvar
 
 
@@ -104,6 +104,24 @@ def test_parceiro_achado_depois_da_coleta():
     assert (perfil.mesmo_parceiro_que, site.mesmo_parceiro_que, outro.mesmo_parceiro_que) == ("", "86", "")
 
 
+def test_percepcao():
+    com, sem, fora = _raio("1", "A"), _raio("2", "B"), _raio("3", "R", 0, 0, "bloqueada")
+    com.enriquecimento.reputacao = Reputacao(
+        verificada=True, nota=7.5, avaliacoes=320, respondidas_pct=92, temas_negativos=["atraso na entrega"],
+        canais=[Canal(nome="Reclame Aqui", url="https://reclameaqui.com.br/x", nota=7.5, avaliacoes=320)],
+        tendencia="melhorando", tendencia_base="nota de 6,8 (2025) para 7,5 (2026)",
+        exemplos=[Exemplo(texto="Chegou rápido", sentimento="positivo", data="2026-11-02", url="https://reclameaqui.com.br/x/1")])
+    com.coleta.avaliacao_no_site = AvaliacaoNoSite(nota=4.9, quantidade=1200, url="https://loja/avaliacoes")
+    numerar([com, sem, fora])
+    linhas = percepcao([com, sem, fora])
+    assert [l["id"] for l in linhas] == ["1", "2"]  # não analisável fica de fora
+    l = linhas[0]
+    assert l["reputação"] == "verificada" and l["respondidas"] == "92%" and l["tendência"] == "melhorando"
+    assert "https://reclameaqui.com.br/x" in l["onde falam (canais)"] and "[positivo, 2026-11-02] Chegou rápido" in l["exemplos"]
+    assert "declarada pela própria loja" in l["nota exibida no site"]
+    assert linhas[1]["reputação"] == "não verificado" and linhas[1]["tendência"] == "sem dados"
+
+
 def test_pipeline_e_cache(loja):
     primeiro = analisar(loja)
     assert primeiro.coleta.status == "ok" and not primeiro.erros
@@ -120,7 +138,7 @@ def test_lote_gera_evidencias(loja, tmp_path):
     tabela = pd.read_excel(tmp_path / "raiox.xlsx")
     assert len(tabela) == 5 and tabela.iloc[0]["prioridade"] == "A"
     assert list(tabela["posição na fila"]) == [1, 1, 2, 3, 4] and list(tabela["id"])[:2] == [2, 1]
-    assert "fit por produto" in pd.ExcelFile(tmp_path / "raiox.xlsx").sheet_names
+    assert pd.ExcelFile(tmp_path / "raiox.xlsx").sheet_names == ["raio-x", "fit por produto", "percepção"]
     assert "Entradas analisadas: **5**" in (tmp_path / "evidencias.md").read_text(encoding="utf-8")
 
 

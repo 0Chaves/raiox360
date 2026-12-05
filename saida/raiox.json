@@ -99,10 +99,10 @@
   },
   "erros": [],
   "segundos": 0.3,
-  "gerado_em": "2026-12-05T10:40:56",
+  "gerado_em": "2026-12-05T10:42:55",
   "id": "1",
   "mesmo_parceiro_que": "",
-  "posicao_na_fila": 68
+  "posicao_na_fila": 66
  },
  {
   "entrada": "https://www.americanas.com.br/",
@@ -306,10 +306,10 @@
   },
   "erros": [],
   "segundos": 0.7,
-  "gerado_em": "2026-12-05T10:40:57",
+  "gerado_em": "2026-12-05T10:42:56",
   "id": "2",
   "mesmo_parceiro_que": "",
-  "posicao_na_fila": 28
+  "posicao_na_fila": 27
  },
  {
   "entrada": "https://www.kabum.com.br/",
@@ -466,10 +466,10 @@
   },
   "erros": [],
   "segundos": 0.3,
-  "gerado_em": "2026-12-05T10:40:56",
+  "gerado_em": "2026-12-05T10:42:55",
   "id": "3",
   "mesmo_parceiro_que": "",
-  "posicao_na_fila": 60
+  "posicao_na_fila": 59
  },
  {
   "entrada": "https://www.fastshop.com.br/",
@@ -486,7 +486,7 @@
    },
    "status": "ok",
    "motivo": "",
-   "url_final": "https://site.fastshop.com.br/",
+   "url_final": "https://site.fastshop.com.br",
    "origem_do_site": "entrada",
    "titulo": "",
    "descricao": "",
@@ -672,11 +672,11 @@
    "divergencias": []
   },
   "erros": [],
-  "segundos": 1.0,
-  "gerado_em": "2026-12-05T10:40:57",
+  "segundos": 1.5,
+  "gerado_em": "2026-12-05T10:42:57",
   "id": "4",
   "mesmo_parceiro_que": "",
-  "posicao_na_fila": 29
+  "posicao_na_fila": 28
  },
  {
   "entrada": "HTTPS://WWW.MARISA.COM.BR",
@@ -690,7 +690,7 @@
     "usuario": "",
     "alternativas": [],
     "limpezas": [
-     "corrigi digitação ou ofuscação"
+     "padronizei maiúsculas e minúsculas"
     ]
    },
    "status": "bloqueada",
@@ -780,10 +780,10 @@
   },
   "erros": [],
   "segundos": 0.2,
-  "gerado_em": "2026-12-05T10:40:56",
+  "gerado_em": "2026-12-05T10:42:56",
   "id": "5",
   "mesmo_parceiro_que": "",
-  "posicao_na_fila": 69
+  "posicao_na_fila": 67
  },
  {
   "entrada": "https://www.colcci.com.br/",
@@ -984,11 +984,11 @@
    "divergencias": []
   },
   "erros": [],
-  "segundos": 4.6,
-  "gerado_em": "2026-12-05T10:41:01",
+  "segundos": 4.7,
+  "gerado_em": "2026-12-05T10:43:00",
   "id": "6",
   "mesmo_parceiro_que": "",
-  "posicao_na_fila": 24
+  "posicao_na_fila": 23
  },
  {
   "entrada": "https://www.electrolux.com.br/feminino/novidades",
@@ -1005,13 +1005,14 @@
    },
    "status": "ok",
    "motivo": "",
-   "url_final": "https://loja.electrolux.com.br/",
+   "url_final": "https://loja.electrolux.com.br",
    "origem_do_site": "entrada",
-   "titulo": "",
-   "descricao": "",
-   "texto": "",
+   "titulo": "Electrolux | Loja Oficial com os melhores eletrodomésticos do mercado",
+   "descricao": "Encontre eletrodomésticos e eletroportáteis da Electrolux, a melhor tecnologia em uma linha completa. Compre online com segurança. Frete grátis!*",
+   "texto": "Electrolux | Loja Oficial com os melhores eletrodomésticos do mercado Atendimento 0 Ver produtos salvos Eletrodomésticos Eletroportáteis Utilidades domésticas Peças e Acessórios Serviços Linhas especiais Lançamentos Inspira NOSSOS PRODUTOS Geladeira Máquina de Lavar Fogão Micro-ondas Forno Eletroportáteis PRODUTOS EM DESTAQUE Veja todos os produtos Máquina de Lavar Electrolux 15kg Branca Essential Care com Cesto Inox e Jet&Clean (LED15) R$ 3 . 169 , 00 R$ 1 . 899 , 00 - 40% Ver Detalhes Lavadora de Alta Pressão Electrolux 1600PSI 1400W EasyWash com Engate Rápido (QWS1600) R$ 479 , 90 R$ 429 , 00 - 10% Ver Detalhes Filtro/Refil Original de Água para Purificador Electrolux PE11B/PE11X/PC41B/PC41X/PH41B/PH41X R$ 129 , 90 R$ 69 , 90 - 46% Ver Detalhes Geladeira Electrolux Frost Free Inverter 481L Efficient com AutoSense SmartBivolt Duplex cor Black Inox Look (IT70B) R$ 4 . 749 , 00 R$ 3 . 799 , 00 - 20% Ver Detalhes SELEÇÃO ESPECIAL Até 50% OFF Cozinha em modo confeitaria Até 30% OFF Cuidado com suas roupas Até 50% OFF Happy Hour em casa Até 40% OFF Casa conectada *Imagens ilustrativas. Promoção válida para produtos selecionados enquanto durarem os estoques. LANÇAMENTOS Gaseificador de Água Ar-Condicionado Split Air Fryer Efficient 7L PRODUTOS EM DESTAQUE Veja todos os produtos Cooktop 4 Bocas de Indução Electrolux Expert com Unicook e Timer (IE80P) R$ 4 . 729 , 00 R$ 2 . 599 , 00 - 45% Ver Detalhes Air Fryer Oven Electrolux por Rita Lobo 12L Digital Grafite Experience 1700W (EAF85) R$ 879 , 90 R$ 599 , 90 - 31% Ver Detalhes Abridor de Vinho Electrolux Elétrico Automático com Corta Lacres R$ 249 , 90 R$ 149 , 90 - 40% Ver Detalhes Purificador Electrolux Eletrônico Compacto Efficient Painel Digital Bivolt Cinza (PE11X) R$ 839 , 90 R$ 609 , 90 - 27% Ver Detalhes Electrolux com você Aproveite nossas redes sociais Você pode tirar dúvidas, conhecer mais produtos em ação e suas funcionalidades, além de conferir dicas e mais sobre a Electrolux. | Purificador de Água Eletrônico PE11X Electrolux Atendimento 0 Ver produtos salvos Eletrodomésticos Eletroportáteis Utilidades domésticas Peças e Acessórios Serviços Linhas especiais Lançamentos Inspira Eletroportáteis Purificadores de água e Bebedouros Purificador Electrolux Eletrônico Compacto Efficient Painel Digital Bivolt Cinza (PE11X) Purificador Electrolux Eletrônico Compacto Efficient Painel Digital Bivolt Cinza (PE11X) Compartilhar Referência : PE11X Sobre este produto: Água Natural, Fria e Gelada Refrigeração Eletrônica Alerta de troca de filtro Fluxo Contínuo Painel Touch Ver especificações técnicas Voltagem Bivolt Comprar Verificar entrega e retirada Receba o produto esperado ou devolvemos seu dinheiro. Não era o que esperava? Você tem 30 dias para devolver sem custo algum.",
    "paginas": [
-    "https://loja.electrolux.com.br/"
+    "https://loja.electrolux.com.br/",
+    "https://loja.electrolux.com.br/purificador-agua-prata-com-painel-touch-e-aviso-troca-filtro-pe11x/p"
    ],
    "plataforma": "VTEX",
    "pagamentos": [
@@ -1030,15 +1031,22 @@
    "emails": [],
    "telefones": [],
    "whatsapp": true,
-   "redes": {},
-   "politicas": [],
-   "produtos_estimados": 2651,
-   "preco_mediano": null,
-   "maior_desconto": null,
-   "sinais_digitais": [],
-   "avisos": [
-    "quase sem texto: provável site montado em JavaScript"
+   "redes": {
+    "facebook": "https://www.facebook.com/Electrolux",
+    "instagram": "https://www.instagram.com/electroluxbr",
+    "x": "https://x.com/electroluxbr",
+    "linkedin": "https://www.linkedin.com/company/electroluxgroup/",
+    "youtube": "https://www.youtube.com/@electroluxbr",
+    "pinterest": "https://br.pinterest.com/electroluxbr/"
+   },
+   "politicas": [
+    "troca e devolução"
    ],
+   "produtos_estimados": 2651,
+   "preco_mediano": 322.48,
+   "maior_desconto": 50,
+   "sinais_digitais": [],
+   "avisos": [],
    "categorias": [],
    "produtos_amostra": [],
    "preco_minimo": null,
@@ -1071,19 +1079,24 @@
    "avisos": []
   },
   "avaliacao": {
-   "potencial": 91,
-   "risco": 15,
-   "confianca": 20,
-   "prioridade": "R",
+   "potencial": 100,
+   "risco": 53,
+   "confianca": 40,
+   "prioridade": "C",
    "segmento": "E",
    "segmento_motivo": "Operação grande: usa VTEX.",
-   "resumo": "ramo não identificado. Cerca de 2651 produtos.",
+   "resumo": "Encontre eletrodomésticos e eletroportáteis da Electrolux, a melhor tecnologia em uma linha completa. Compre online com segurança. Frete grátis!*. Cerca de 2651 produtos.",
    "voz_do_cliente": "Não verificada. Busca de reputação desligada.",
-   "vale_a_pena": "Ainda não dá para decidir: revisar à mão. Potencial 91/100 e risco 15/100. A favor: plataforma de grande operação (vtex), catálogo grande, investe em anúncios.",
+   "vale_a_pena": "Só depois de uma análise de risco. Potencial 100/100 e risco 53/100. A favor: plataforma de grande operação (vtex), catálogo grande, investe em anúncios.",
    "quem_cuida": "Time Enterprise: executivo dedicado e especialista em integração.",
-   "trabalho": "Alto: integração com VTEX pede time especializado; porte grande: personalização e retenção; catálogo grande.",
-   "confiavel": "Não dá para afirmar: quase nada pôde ser verificado. Pouca evidência externa: 20% verificado.",
+   "trabalho": "Alto: integração com VTEX pede time especializado; porte grande: personalização e retenção; catálogo grande; análise de risco antes de ativar.",
+   "confiavel": "Não sem revisão. Pesa: nenhum cnpj nas páginas visitadas, sem e-mail nem telefone: contato difícil, sem política de privacidade visível. Pouca evidência externa: 40% verificado.",
    "produtos": [
+    {
+     "produto": "Antifraude Appmax",
+     "porque": "Há sinais de risco que pedem proteção; preço típico perto de R$ 322.",
+     "abordagem": "Falar em aprovar mais sem abrir a porta para chargeback."
+    },
     {
      "produto": "Orquestração com retentativa e várias adquirentes",
      "porque": "Tem volume para rotear entre adquirentes.",
@@ -1093,11 +1106,6 @@
      "produto": "API Appmax",
      "porque": "Tem volume para rotear entre adquirentes.",
      "abordagem": "Chamar o time técnico e mapear o fluxo atual antes de propor."
-    },
-    {
-     "produto": "Apple Pay e Google Pay",
-     "porque": "A Appmax oferece carteira digital em VTEX.",
-     "abordagem": "Falar em checkout mais rápido no celular."
     }
    ],
    "sinais": [
@@ -1119,6 +1127,14 @@
     },
     {
      "eixo": "potencial",
+     "descricao": "Bom ticket",
+     "peso": 7,
+     "evidencia": "preço típico R$ 322",
+     "critico": false,
+     "fonte": ""
+    },
+    {
+     "eixo": "potencial",
      "descricao": "Investe em anúncios",
      "peso": 16,
      "evidencia": "Google Ads, TikTok Pixel",
@@ -1127,9 +1143,41 @@
     },
     {
      "eixo": "potencial",
+     "descricao": "Presença em várias redes",
+     "peso": 8,
+     "evidencia": "facebook, instagram, x, linkedin, youtube, pinterest",
+     "critico": false,
+     "fonte": ""
+    },
+    {
+     "eixo": "potencial",
      "descricao": "Já usa meio de pagamento on-line",
      "peso": 5,
      "evidencia": "Mercado Pago, Vindi, Pix, Boleto",
+     "critico": false,
+     "fonte": ""
+    },
+    {
+     "eixo": "risco",
+     "descricao": "Nenhum CNPJ nas páginas visitadas",
+     "peso": 20,
+     "evidencia": "https://loja.electrolux.com.br/, https://loja.electrolux.com.br/purificador-agua-prata-com-painel-touch-e-aviso-troca-filtro-pe11x/p",
+     "critico": false,
+     "fonte": ""
+    },
+    {
+     "eixo": "risco",
+     "descricao": "Sem política de privacidade visível",
+     "peso": 8,
+     "evidencia": "links da página",
+     "critico": false,
+     "fonte": ""
+    },
+    {
+     "eixo": "risco",
+     "descricao": "Sem e-mail nem telefone: contato difícil",
+     "peso": 10,
+     "evidencia": "páginas visitadas",
      "critico": false,
      "fonte": ""
     }
@@ -1150,11 +1198,11 @@
    "divergencias": []
   },
   "erros": [],
-  "segundos": 0.9,
-  "gerado_em": "2026-12-05T10:40:57",
+  "segundos": 1.2,
+  "gerado_em": "2026-12-05T10:42:57",
   "id": "7",
   "mesmo_parceiro_que": "",
-  "posicao_na_fila": 61
+  "posicao_na_fila": 46
  },
  {
   "entrada": "lojasrenner.com.br",
@@ -1171,7 +1219,7 @@
    },
    "status": "ok",
    "motivo": "",
-   "url_final": "https://www.lojasrenner.com.br/",
+   "url_final": "https://www.lojasrenner.com.br",
    "origem_do_site": "entrada",
    "titulo": "Moda Feminina, Masculina, Infantil e Perfumes | Renner",
    "descricao": "Compre Online Roupas Femininas, Masculinas, Infantis, Perfumes, Sapatos e Acessórios com pagamento parcelado. Se quiser retire seu pedido na loja de sua preferência.",
@@ -1361,11 +1409,11 @@
    "divergencias": []
   },
   "erros": [],
-  "segundos": 5.9,
-  "gerado_em": "2026-12-05T10:41:02",
+  "segundos": 6.8,
+  "gerado_em": "2026-12-05T10:43:03",
   "id": "8",
   "mesmo_parceiro_que": "",
-  "posicao_na_fila": 42
+  "posicao_na_fila": 40
  },
  {
   "entrada": "hering.com.br",
@@ -1382,7 +1430,7 @@
    },
    "status": "ok",
    "motivo": "",
-   "url_final": "https://www.hering.com.br/",
+   "url_final": "https://www.hering.com.br",
    "origem_do_site": "entrada",
    "titulo": "Hering | Roupas Femininas, Masculinas, Infantis e Camisetas",
    "descricao": "Hering: a gente veste o Brasil desde 1880. Camisetas, jeans, pijamas e roupas femininas, masculinas e infantis para vestir a família toda, todo dia.",
@@ -1575,8 +1623,8 @@
    "divergencias": []
   },
   "erros": [],
-  "segundos": 1.0,
-  "gerado_em": "2026-12-05T10:40:58",
+  "segundos": 2.9,
+  "gerado_em": "2026-12-05T10:43:00",
   "id": "9",
   "mesmo_parceiro_que": "",
   "posicao_na_fila": 1
@@ -1680,11 +1728,11 @@
    "divergencias": []
   },
   "erros": [],
-  "segundos": 0.2,
-  "gerado_em": "2026-12-05T10:40:57",
+  "segundos": 0.3,
+  "gerado_em": "2026-12-05T10:42:57",
   "id": "10",
   "mesmo_parceiro_que": "",
-  "posicao_na_fila": 70
+  "posicao_na_fila": 68
  },
  {
   "entrada": "https://www.netshoes.com.br/",
@@ -1786,10 +1834,10 @@
   },
   "erros": [],
   "segundos": 0.2,
-  "gerado_em": "2026-12-05T10:40:58",
+  "gerado_em": "2026-12-05T10:42:57",
   "id": "11",
   "mesmo_parceiro_que": "",
-  "posicao_na_fila": 71
+  "posicao_na_fila": 69
  },
  {
   "entrada": "dafiti.com.br/",
@@ -1806,7 +1854,7 @@
    },
    "status": "ok",
    "motivo": "",
-   "url_final": "https://www.dafiti.com.br:443/",
+   "url_final": "https://www.dafiti.com.br",
    "origem_do_site": "entrada",
    "titulo": "Natal e Réveillon: Presentes e Looks Que Marcam - Na Dafiti",
    "descricao": "Neste fim de ano, encontre presentes e looks das melhores marcas para os momentos que ficam na memória. Aproveite as ofertas da Dafiti.",
@@ -1989,11 +2037,11 @@
    "divergencias": []
   },
   "erros": [],
-  "segundos": 4.7,
-  "gerado_em": "2026-12-05T10:41:02",
+  "segundos": 4.6,
+  "gerado_em": "2026-12-05T10:43:02",
   "id": "12",
   "mesmo_parceiro_que": "",
-  "posicao_na_fila": 34
+  "posicao_na_fila": 33
  },
  {
   "entrada": "https://www.amaro.com/",
@@ -2050,7 +2098,7 @@
     "privacidade",
     "contato"
    ],
-   "produtos_estimados": 2447,
+   "produtos_estimados": 2497,
    "preco_mediano": 199.9,
    "maior_desconto": 80,
    "sinais_digitais": [],
@@ -2098,7 +2146,7 @@
    "prioridade": "C",
    "segmento": "G",
    "segmento_motivo": "Já investe na venda on-line e ainda tem espaço para crescer.",
-   "resumo": "A AMARO é o destino de moda onde você encontra looks incríveis e novidades toda semana. Faça seu pedido!. Cerca de 2447 produtos.",
+   "resumo": "A AMARO é o destino de moda onde você encontra looks incríveis e novidades toda semana. Faça seu pedido!. Cerca de 2497 produtos.",
    "voz_do_cliente": "Não verificada. Busca de reputação desligada.",
    "vale_a_pena": "Só depois de uma análise de risco. Potencial 83/100 e risco 50/100. A favor: catálogo grande, já vende em plataforma de e-commerce (nuvemshop), investe em anúncios.",
    "quem_cuida": "Time Growth: prospecção ativa e acompanhamento para reter.",
@@ -2134,7 +2182,7 @@
      "eixo": "potencial",
      "descricao": "Catálogo grande",
      "peso": 25,
-     "evidencia": "cerca de 2447 produtos no sitemap",
+     "evidencia": "cerca de 2497 produtos no sitemap",
      "critico": false,
      "fonte": ""
     },
@@ -2204,10 +2252,10 @@
   },
   "erros": [],
   "segundos": 2.7,
-  "gerado_em": "2026-12-05T10:41:01",
+  "gerado_em": "2026-12-05T10:43:02",
   "id": "13",
   "mesmo_parceiro_que": "",
-  "posicao_na_fila": 48
+  "posicao_na_fila": 47
  },
  {
   "entrada": "https://www.farmrio.com.br/black-friday",
@@ -2417,8 +2465,8 @@
    "divergencias": []
   },
   "erros": [],
-  "segundos": 1.3,
-  "gerado_em": "2026-12-05T10:41:02",
+  "segundos": 1.4,
+  "gerado_em": "2026-12-05T10:43:01",
   "id": "14",
   "mesmo_parceiro_que": "",
   "posicao_na_fila": 2
@@ -2629,11 +2677,11 @@
    "divergencias": []
   },
   "erros": [],
-  "segundos": 3.9,
-  "gerado_em": "2026-12-05T10:41:05",
+  "segundos": 4.0,
+  "gerado_em": "2026-12-05T10:43:05",
   "id": "15",
   "mesmo_parceiro_que": "",
-  "posicao_na_fila": 21
+  "posicao_na_fila": 20
  },
  {
   "entrada": "usereserva.com",
@@ -2650,7 +2698,7 @@
    },
    "status": "ok",
    "motivo": "",
-   "url_final": "https://www.usereserva.com/",
+   "url_final": "https://www.usereserva.com",
    "origem_do_site": "entrada",
    "titulo": "Reserva | Moda Masculina Autêntica e Estilo Brasileiro | Reserva",
    "descricao": "A beautifully designed store",
@@ -2837,11 +2885,11 @@
    "divergencias": []
   },
   "erros": [],
-  "segundos": 1.4,
-  "gerado_em": "2026-12-05T10:41:03",
+  "segundos": 1.3,
+  "gerado_em": "2026-12-05T10:43:03",
   "id": "16",
   "mesmo_parceiro_que": "",
-  "posicao_na_fila": 30
+  "posicao_na_fila": 29
  },
  {
   "entrada": "https://www.arezzo.com.br/",
@@ -3047,10 +3095,10 @@
   },
   "erros": [],
   "segundos": 1.2,
-  "gerado_em": "2026-12-05T10:41:03",
+  "gerado_em": "2026-12-05T10:43:03",
   "id": "17",
   "mesmo_parceiro_que": "",
-  "posicao_na_fila": 19
+  "posicao_na_fila": 18
  },
  {
   "entrada": "https://melissa.com.br/#home",
@@ -3063,11 +3111,13 @@
     "rede": "",
     "usuario": "",
     "alternativas": [],
-    "limpezas": []
+    "limpezas": [
+     "removi o trecho #home"
+    ]
    },
    "status": "ok",
    "motivo": "",
-   "url_final": "https://www.melissa.com.br/",
+   "url_final": "https://www.melissa.com.br",
    "origem_do_site": "entrada",
    "titulo": "Melissa - Loja Oficial",
    "descricao": "",
@@ -3272,11 +3322,11 @@
    "divergencias": []
   },
   "erros": [],
-  "segundos": 5.3,
-  "gerado_em": "2026-12-05T10:41:08",
+  "segundos": 6.4,
+  "gerado_em": "2026-12-05T10:43:09",
   "id": "18",
   "mesmo_parceiro_que": "",
-  "posicao_na_fila": 11
+  "posicao_na_fila": 10
  },
  {
   "entrada": "centauro.com.br",
@@ -3377,11 +3427,11 @@
    "divergencias": []
   },
   "erros": [],
-  "segundos": 0.2,
-  "gerado_em": "2026-12-05T10:41:03",
+  "segundos": 0.3,
+  "gerado_em": "2026-12-05T10:43:03",
   "id": "19",
   "mesmo_parceiro_que": "",
-  "posicao_na_fila": 72
+  "posicao_na_fila": 70
  },
  {
   "entrada": "https://www.hopelingerie.com.br/?utm_source=instagram&utm_medium=bio&utm_campaign=bf26",
@@ -3394,11 +3444,13 @@
     "rede": "",
     "usuario": "",
     "alternativas": [],
-    "limpezas": []
+    "limpezas": [
+     "removi parâmetros de rastreio (utm_campaign, utm_medium, utm_source)"
+    ]
    },
    "status": "ok",
    "motivo": "",
-   "url_final": "https://www.hopeoficial.com.br/",
+   "url_final": "https://www.hopeoficial.com.br",
    "origem_do_site": "entrada",
    "titulo": "HOPE: Sutiãs, Calcinhas, Pijamas e mais!",
    "descricao": "Lingerie do seu jeito! Aqui na HOPE além da tradicional linha de calcinhas e sutiãs você também encontra cuecas, pijamas e outros itens. Confira",
@@ -3571,11 +3623,11 @@
    "divergencias": []
   },
   "erros": [],
-  "segundos": 0.8,
-  "gerado_em": "2026-12-05T10:41:04",
+  "segundos": 1.0,
+  "gerado_em": "2026-12-05T10:43:04",
   "id": "20",
   "mesmo_parceiro_que": "",
-  "posicao_na_fila": 51
+  "posicao_na_fila": 50
  },
  {
   "entrada": "https://www.lupo.com.br/",
@@ -3786,8 +3838,8 @@
    "divergencias": []
   },
   "erros": [],
-  "segundos": 3.2,
-  "gerado_em": "2026-12-05T10:41:07",
+  "segundos": 3.4,
+  "gerado_em": "2026-12-05T10:43:07",
   "id": "21",
   "mesmo_parceiro_que": "",
   "posicao_na_fila": 3
@@ -3807,7 +3859,7 @@
    },
    "status": "quebrada",
    "motivo": "o domínio redireciona para outro site sem relação com a loja (fveap.org): a loja não está mais neste endereço",
-   "url_final": "https://www.fveap.org/",
+   "url_final": "https://www.fveap.org",
    "origem_do_site": "entrada",
    "titulo": "",
    "descricao": "",
@@ -3893,11 +3945,11 @@
    "divergencias": []
   },
   "erros": [],
-  "segundos": 8.0,
-  "gerado_em": "2026-12-05T10:41:12",
+  "segundos": 8.1,
+  "gerado_em": "2026-12-05T10:43:12",
   "id": "22",
   "mesmo_parceiro_que": "",
-  "posicao_na_fila": 73
+  "posicao_na_fila": 71
  },
  {
   "entrada": "www.sephora.com.br",
@@ -4108,11 +4160,11 @@
    "divergencias": []
   },
   "erros": [],
-  "segundos": 3.2,
-  "gerado_em": "2026-12-05T10:41:08",
+  "segundos": 3.8,
+  "gerado_em": "2026-12-05T10:43:09",
   "id": "23",
   "mesmo_parceiro_que": "",
-  "posicao_na_fila": 15
+  "posicao_na_fila": 14
  },
  {
   "entrada": "https://www.belezanaweb.com.br/",
@@ -4214,10 +4266,10 @@
   },
   "erros": [],
   "segundos": 0.2,
-  "gerado_em": "2026-12-05T10:41:07",
+  "gerado_em": "2026-12-05T10:43:07",
   "id": "24",
   "mesmo_parceiro_que": "",
-  "posicao_na_fila": 74
+  "posicao_na_fila": 72
  },
  {
   "entrada": "https://www.natura.com.br/",
@@ -4318,11 +4370,11 @@
    "divergencias": []
   },
   "erros": [],
-  "segundos": 0.2,
-  "gerado_em": "2026-12-05T10:41:07",
+  "segundos": 0.3,
+  "gerado_em": "2026-12-05T10:43:07",
   "id": "25",
   "mesmo_parceiro_que": "",
-  "posicao_na_fila": 75
+  "posicao_na_fila": 73
  },
  {
   "entrada": "https://www.boticario.com.br/",
@@ -4423,11 +4475,11 @@
    "divergencias": []
   },
   "erros": [],
-  "segundos": 0.2,
-  "gerado_em": "2026-12-05T10:41:07",
+  "segundos": 0.3,
+  "gerado_em": "2026-12-05T10:43:08",
   "id": "26",
   "mesmo_parceiro_que": "",
-  "posicao_na_fila": 76
+  "posicao_na_fila": 74
  },
  {
   "entrada": "https://www.quemdisseberenice.com.br/",
@@ -4528,11 +4580,11 @@
    "divergencias": []
   },
   "erros": [],
-  "segundos": 0.3,
-  "gerado_em": "2026-12-05T10:41:07",
+  "segundos": 0.4,
+  "gerado_em": "2026-12-05T10:43:08",
   "id": "27",
   "mesmo_parceiro_que": "",
-  "posicao_na_fila": 77
+  "posicao_na_fila": 75
  },
  {
   "entrada": "https://www.sallve.com.br/",
@@ -4747,11 +4799,11 @@
    "divergencias": []
   },
   "erros": [],
-  "segundos": 3.7,
-  "gerado_em": "2026-12-05T10:41:11",
+  "segundos": 3.5,
+  "gerado_em": "2026-12-05T10:43:11",
   "id": "28",
   "mesmo_parceiro_que": "",
-  "posicao_na_fila": 16
+  "posicao_na_fila": 15
  },
  {
   "entrada": "https://www.granado.com.br/",
@@ -4808,7 +4860,7 @@
     "termos",
     "sobre"
    ],
-   "produtos_estimados": null,
+   "produtos_estimados": 1,
    "preco_mediano": 248.0,
    "maior_desconto": null,
    "sinais_digitais": [],
@@ -4864,7 +4916,7 @@
    "prioridade": "A",
    "segmento": "E",
    "segmento_motivo": "Operação grande: empresa de grande porte.",
-   "resumo": "Fabricação de cosméticos, produtos de perfumaria e de higiene pessoal.",
+   "resumo": "Fabricação de cosméticos, produtos de perfumaria e de higiene pessoal. Cerca de 1 produtos.",
    "voz_do_cliente": "Não verificada. Busca de reputação desligada.",
    "vale_a_pena": "Sim, priorizar. Potencial 68/100 e risco 15/100. A favor: empresa de médio ou grande porte, capital social relevante, presença em várias redes.",
    "quem_cuida": "Time Enterprise: executivo dedicado e especialista em integração.",
@@ -4961,11 +5013,11 @@
    "divergencias": []
   },
   "erros": [],
-  "segundos": 1.1,
-  "gerado_em": "2026-12-05T10:41:09",
+  "segundos": 1.4,
+  "gerado_em": "2026-12-05T10:43:10",
   "id": "29",
   "mesmo_parceiro_que": "",
-  "posicao_na_fila": 32
+  "posicao_na_fila": 31
  },
  {
   "entrada": "https://www.creamy.com.br/",
@@ -5154,11 +5206,11 @@
    "divergencias": []
   },
   "erros": [],
-  "segundos": 1.0,
-  "gerado_em": "2026-12-05T10:41:09",
+  "segundos": 1.2,
+  "gerado_em": "2026-12-05T10:43:10",
   "id": "30",
   "mesmo_parceiro_que": "",
-  "posicao_na_fila": 54
+  "posicao_na_fila": 53
  },
  {
   "entrada": "gsuplementos.com.br",
@@ -5175,7 +5227,7 @@
    },
    "status": "ok",
    "motivo": "",
-   "url_final": "https://www.gsuplementos.com.br/",
+   "url_final": "https://www.gsuplementos.com.br",
    "origem_do_site": "entrada",
    "titulo": "Suplementos: comprar suplementos alimentares é na Growth!",
    "descricao": "Na Growth Supplements, além de contar com os menores preços você pode comprar em 6x sem juros no cartão ou com 10% de desconto no boleto ou PIX. Confira!",
@@ -5377,11 +5429,11 @@
    "divergencias": []
   },
   "erros": [],
-  "segundos": 4.6,
-  "gerado_em": "2026-12-05T10:41:13",
+  "segundos": 5.7,
+  "gerado_em": "2026-12-05T10:43:16",
   "id": "31",
   "mesmo_parceiro_que": "",
-  "posicao_na_fila": 31
+  "posicao_na_fila": 30
  },
  {
   "entrada": "http://maxtitanium.com.br",
@@ -5398,7 +5450,7 @@
    },
    "status": "ok",
    "motivo": "",
-   "url_final": "https://www.maxtitanium.com.br:443/",
+   "url_final": "https://www.maxtitanium.com.br",
    "origem_do_site": "entrada",
    "titulo": "Suplementos : Comprar suplementos é na Max Titanium",
    "descricao": "Acesse e confira. Na Max Titanium temos Whey Protein, Creatina, Glutamina, Pré Treino, hipercalorico, suplementos para aumentar sua performance e resultados",
@@ -5599,8 +5651,8 @@
    "divergencias": []
   },
   "erros": [],
-  "segundos": 5.3,
-  "gerado_em": "2026-12-05T10:41:14",
+  "segundos": 5.4,
+  "gerado_em": "2026-12-05T10:43:16",
   "id": "32",
   "mesmo_parceiro_que": "",
   "posicao_na_fila": 4
@@ -5809,11 +5861,11 @@
    "divergencias": []
   },
   "erros": [],
-  "segundos": 5.6,
-  "gerado_em": "2026-12-05T10:41:17",
+  "segundos": 9.8,
+  "gerado_em": "2026-12-05T10:43:21",
   "id": "33",
   "mesmo_parceiro_que": "",
-  "posicao_na_fila": 33
+  "posicao_na_fila": 32
  },
  {
   "entrada": "HTTPS://WWW.ESSENTIALNUTRITION.COM.BR",
@@ -5827,7 +5879,7 @@
     "usuario": "",
     "alternativas": [],
     "limpezas": [
-     "corrigi digitação ou ofuscação"
+     "padronizei maiúsculas e minúsculas"
     ]
    },
    "status": "ok",
@@ -6025,11 +6077,11 @@
    "divergencias": []
   },
   "erros": [],
-  "segundos": 3.8,
-  "gerado_em": "2026-12-05T10:41:16",
+  "segundos": 7.5,
+  "gerado_em": "2026-12-05T10:43:20",
   "id": "34",
   "mesmo_parceiro_que": "",
-  "posicao_na_fila": 25
+  "posicao_na_fila": 24
  },
  {
   "entrada": "https://www.probiotica.com.br/",
@@ -6268,11 +6320,11 @@
    "divergencias": []
   },
   "erros": [],
-  "segundos": 4.3,
-  "gerado_em": "2026-12-05T10:41:18",
+  "segundos": 4.8,
+  "gerado_em": "2026-12-05T10:43:21",
   "id": "35",
   "mesmo_parceiro_que": "",
-  "posicao_na_fila": 13
+  "posicao_na_fila": 12
  },
  {
   "entrada": "tokstok.com.br/",
@@ -6289,7 +6341,7 @@
    },
    "status": "ok",
    "motivo": "",
-   "url_final": "https://www.tokstok.com.br/",
+   "url_final": "https://www.tokstok.com.br",
    "origem_do_site": "entrada",
    "titulo": "Tok&Stok | Loja de Móveis, Decorações e Acessórios",
    "descricao": "A Tok&Stok é sua loja de móveis, acessórios e itens de decoração para casa e escritório. Redecore seus ambientes com design e exclusividade.",
@@ -6473,11 +6525,11 @@
    "divergencias": []
   },
   "erros": [],
-  "segundos": 3.2,
-  "gerado_em": "2026-12-05T10:41:17",
+  "segundos": 2.6,
+  "gerado_em": "2026-12-05T10:43:19",
   "id": "36",
   "mesmo_parceiro_que": "",
-  "posicao_na_fila": 14
+  "posicao_na_fila": 13
  },
  {
   "entrada": "http://mobly.com.br",
@@ -6494,7 +6546,7 @@
    },
    "status": "ok",
    "motivo": "",
-   "url_final": "https://www.mobly.com.br/",
+   "url_final": "https://www.mobly.com.br",
    "origem_do_site": "entrada",
    "titulo": "Mobly | Loja de Móveis e Artigos de Decoração",
    "descricao": "Bem-vindo à maior loja de móveis e artigos de decoração online do Brasil. A Mobly tem tudo para sua casa. Confira! ✓10x sem juros ✓Mais de 70.000 produtos.",
@@ -6519,7 +6571,7 @@
     "termos"
    ],
    "produtos_estimados": null,
-   "preco_mediano": 994.23,
+   "preco_mediano": 998.73,
    "maior_desconto": null,
    "sinais_digitais": [],
    "avisos": [],
@@ -6570,7 +6622,7 @@
    "produtos": [
     {
      "produto": "Antifraude Appmax",
-     "porque": "Há sinais de risco que pedem proteção; preço típico perto de R$ 994.",
+     "porque": "Há sinais de risco que pedem proteção; preço típico perto de R$ 999.",
      "abordagem": "Falar em aprovar mais sem abrir a porta para chargeback."
     },
     {
@@ -6580,7 +6632,7 @@
     },
     {
      "produto": "Parcelamento em até 21x",
-     "porque": "Preço típico perto de R$ 994.",
+     "porque": "Preço típico perto de R$ 999.",
      "abordagem": "Mostrar o efeito no ticket médio dos itens mais caros."
     }
    ],
@@ -6589,7 +6641,7 @@
      "eixo": "potencial",
      "descricao": "Ticket alto",
      "peso": 12,
-     "evidencia": "preço típico R$ 994",
+     "evidencia": "preço típico R$ 999",
      "critico": false,
      "fonte": ""
     },
@@ -6642,11 +6694,11 @@
    "divergencias": []
   },
   "erros": [],
-  "segundos": 2.7,
-  "gerado_em": "2026-12-05T10:41:19",
+  "segundos": 4.9,
+  "gerado_em": "2026-12-05T10:43:24",
   "id": "37",
   "mesmo_parceiro_que": "",
-  "posicao_na_fila": 59
+  "posicao_na_fila": 58
  },
  {
   "entrada": "https://www.leroymerlin.com.br/black-friday",
@@ -6747,11 +6799,11 @@
    "divergencias": []
   },
   "erros": [],
-  "segundos": 0.3,
-  "gerado_em": "2026-12-05T10:41:17",
+  "segundos": 1.8,
+  "gerado_em": "2026-12-05T10:43:22",
   "id": "38",
   "mesmo_parceiro_que": "",
-  "posicao_na_fila": 78
+  "posicao_na_fila": 76
  },
  {
   "entrada": "www.petz.com.br",
@@ -6852,11 +6904,11 @@
    "divergencias": []
   },
   "erros": [],
-  "segundos": 0.2,
-  "gerado_em": "2026-12-05T10:41:17",
+  "segundos": 2.4,
+  "gerado_em": "2026-12-05T10:43:23",
   "id": "39",
   "mesmo_parceiro_que": "",
-  "posicao_na_fila": 79
+  "posicao_na_fila": 77
  },
  {
   "entrada": "https://cobasi.com.br/#home",
@@ -6869,11 +6921,13 @@
     "rede": "",
     "usuario": "",
     "alternativas": [],
-    "limpezas": []
+    "limpezas": [
+     "removi o trecho #home"
+    ]
    },
    "status": "ok",
    "motivo": "",
-   "url_final": "https://www.cobasi.com.br/",
+   "url_final": "https://www.cobasi.com.br",
    "origem_do_site": "entrada",
    "titulo": "Cobasi: melhor e mais completa pet shop do Brasil",
    "descricao": "Compre online no melhor pet shop e receba em até 1h* sem sair de casa. Cadastre-se no Amigo Cobasi, ganhe pontos e aproveite descontos exclusivos!",
@@ -7071,8 +7125,8 @@
    "divergencias": []
   },
   "erros": [],
-  "segundos": 1.7,
-  "gerado_em": "2026-12-05T10:41:19",
+  "segundos": 4.8,
+  "gerado_em": "2026-12-05T10:43:26",
   "id": "40",
   "mesmo_parceiro_que": "",
   "posicao_na_fila": 5
@@ -7258,11 +7312,11 @@
    "divergencias": []
   },
   "erros": [],
-  "segundos": 0.9,
-  "gerado_em": "2026-12-05T10:41:18",
+  "segundos": 1.8,
+  "gerado_em": "2026-12-05T10:43:24",
   "id": "41",
   "mesmo_parceiro_que": "",
-  "posicao_na_fila": 36
+  "posicao_na_fila": 35
  },
  {
   "entrada": "https://www.kalunga.com.br/?utm_source=instagram&utm_medium=bio&utm_campaign=bf26",
@@ -7275,7 +7329,9 @@
     "rede": "",
     "usuario": "",
     "alternativas": [],
-    "limpezas": []
+    "limpezas": [
+     "removi parâmetros de rastreio (utm_campaign, utm_medium, utm_source)"
+    ]
    },
    "status": "ok",
    "motivo": "",
@@ -7462,8 +7518,8 @@
    "divergencias": []
   },
   "erros": [],
-  "segundos": 0.9,
-  "gerado_em": "2026-12-05T10:41:19",
+  "segundos": 1.3,
+  "gerado_em": "2026-12-05T10:43:24",
   "id": "42",
   "mesmo_parceiro_que": "",
   "posicao_na_fila": 38
@@ -7487,10 +7543,11 @@
    "origem_do_site": "entrada",
    "titulo": "Pichau - Os Melhores Preços do Brasil",
    "descricao": "Os Melhores Preços do Brasil é na Pichau! Conheça nossa linha de Computadores Gamer, Cadeiras, Monitores, Placas de Vídeo, Processadores e Muito Mais",
-   "texto": "Pichau - Os Melhores Preços do Brasil Pular para conteúdo Atendimento ao cliente Ativar modo escuro ​ Minha Conta Favoritos Carrinho 0 produto Departamentos MONTE SEU PC CYBERWEEK CUPONS PCs GAMERS EMPRESAS Qual Pc Você procura hoje? Gamer O PC perfeito para jogar Confira Work Station Para modelagem e renderização Confira Home Para casa ou escritório Confira Config. Monte O PC Perfeito para você Confira Produtos Novos e Lançamentos Gabinete Gamer Corsair Warthog, Mid-Tower, Lateral De Vidro, Verde, CC-9011350-WW de R$ 1,647.05 por R$ 1,349.99 À vista 15 % de desconto no PIX R$ 1,588.22 Em até 12 x de R$ 132.35 Sem juros no cartão Tela Universal Para Gabinetes Aigo, 9.2 Pol, IPS LCD, USB, Preto, V92-BLACK-HQ1 de R$ 499.99 por R$ 299.99 À vista 15 % de desconto no PIX R$ 352.93 Em até 12 x de R$ 29.41 Sem juros no cartão 30 % OFF 20 UNID Monitor Gamer Pichau Quantum X, 27 Pol, IPS Mini LED, 2K QHD, 1ms, 360Hz, 1152 Zonas, PG-QUTMX360-BL01 de R$ 5,882.34 por R$ 3,499.99 À vista 15 % de desconto no PIX R$ 4,117.64 Em até 12 x de R$ 343.14 Sem juros no cartão 15% Desconto em Até 6x Frete Grátis: Sul e Sudeste Monitor Gamer Asus ROG Swift, 26.5 Pol, W-OLED, 0.02ms, QHD 540HZ/HD 720HZ, G-SYNC/FreeSync Premium Pro, HDR 500, HDMI/DP, PG27AQWP-G de R$ 12,941.16 por R$ 9,999.99 À vista 15 % de desconto no PIX R$ 11,764.69 Em até 12 x de R$ 980.39 Sem juros no cartão 15 % OFF EM ESTOQUE Energético Pichau Protein Black Cherry Zero Vice Edition, 350ml, PCH-ENG-PROBC-ZERO-VICE-UN de R$ 15.28 por R$ 10.99 À vista 15 % de desconto no PIX R$ 12.93 Em até 1 x de R$ 12.93 Sem juros no cartão 38 % OFF 60 UNID Monitor Gamer Pichau Quantum X, 27 Pol, IPS Mini LED, 2K QHD, 1ms, 200Hz, 1152 Zonas, PG-QUTMX200-BL01 de R$ 4,705.87 por R$ 2,499.99 À vista 15 % de desconto no PIX R$ 2,941.17 Em até 12 x de R$ 245.10 Sem juros no cartão 51 % OFF EM ESTOQUE Combo Gamer Pichau Netuno Skorpion 4x1, Teclado Mecanico ABNT2, Mouse 12800DPI, Mousepad Medio, Headset Drivers 50mm, PG-SKP-BLK01 de R$ 599.99 por R$ 249.99 À vista 15 % de desconto no PIX R$ 294.11 Em até 12 x de R$ 24.51 Sem juros no cartão 16 % OFF 28 UNID Frete Grátis: Sul e Sudeste Monitor Gamer MSI Mag, 27 Pol, IPS, FHD, 0.5ms, 240Hz, FreeSync, HDMI/DP, MAG-272F-X24 de R$ 1,176.46 por R$ 839.99 À vista 15 % de desconto no PIX R$ 988.22 Em até 12 x de R$ 82.35 Sem juros no cartão Gabinete Corsair 2800X RS-R, ARGB, Mid Tower, Lateral de Vidro, Com 3 Fans, Preto, CC-9011347-WW de R$ 823.52 por R$ 649.99 À vista 15 % de desconto no PIX R$ 764.69 Em até 12 x de R$ 63.72 Sem juros no cartão 15% Desconto em Até 6x Frete Grátis: Sul e Sudeste Fonte ASUS ROG Strix 1200W Platinum, 1200W, 80 Plus Platinum, Full Modular, ATX 3.1 PCIE 5.1, ROG-STRIX-1200P-GAMING-E de R$ 2,352.93 por R$ 1,749.99 À vista 15 % de desconto no PIX R$ 2,058.81 Em até 12 x de R$ 171.57 Sem juros no cartão 29 % OFF 1 UNID Poltrona Elétrica Reclinável Zinnia Eden, com Ajuste de Braço 2D, Linho, Marrom Taupe, ZNC-EDEN-MR01 de R$ 3,294.11 por R$ 1,999.99 À vista 15 % de desconto no PIX R$ 2,352.93 Em até 12 x de R$ 196.08 Sem juros no cartão 17 % OFF 8 UNID Teclado Magnetico Corsair Clipper Pro Mini 60, 60%, RGB, Switch MGX Hyperdrive, Preto, CH-979101J-NA de R$ 705.87 por R$ 499.99 À vista 15 % de desconto no PIX R$ 588.22 Em até 12 x de R$ 49.02 Sem juros no cartão Teclado Mecanico Corsair Vanguard 96, RGB, Switch Mlx Plasma, Tri-Mode, Preto, CH-91F901E-NA de R$ 2,235.28 por R$ 1,099.99 À vista 15 % de desconto no PIX R$ 1,294.11 Em até 12 x de R$ 107.84 Sem juros no cartão 20 % OFF 49 UNID Processador AMD Ryzen 5 7600X3D, 6-Core, 12-Threads, 4.1GHz (4.7GHz Turbo), Cache 102MB, AM5, 100-100001721WOF de R$ 2,352.93 por R$ 1,599.99 À vista 15 % de desconto no PIX R$ 1,882.34 Em até 12 x de R$ 156.86 Sem juros no cartão 32 % OFF 7 UNID Frete Grátis: Sul e Sudeste Montado e Certificado PC Gamer Pichau MSI MLG, AMD Ryzen 7 7800X3D, GeForce RTX 5070 Ti 16GB, 32GB DDR5, SSD M.2 1TB de R$ 34,946.98 por R$ 20,084.44 a partir de 15 % de desconto | Quem Somos | Pichau Pular para conteúdo Atendimento ao cliente Ativar modo escuro ​ Minha Conta Favoritos Carrinho 0 produto Departamentos MONTE SEU PC CYBERWEEK CUPONS PCs GAMERS EMPRESAS Home / Quem Somos Quem Somos Quem somos Fundada em 2007, a Pichau trabalha com produtos de hardware e do universo gamer. Em um mercado competitivo e em constante crescimento, qualidade, variedade, garantia e eficiência são essenciais para a satisfação e a confiança de nossos consumidores. A Pichau Info é o e-commerce da marca, oferecendo produtos atualizados e parceiros reconhecidos. Também contamos com lojas físicas para quem prefere unir a praticidade da compra ao atendimento pessoal. Para os fãs de jogos, a Pichau Gaming reúne produtos desenvolvidos pela própria equipe de especialistas da marca, com foco em variedade, qualidade e satisfação. Dados cadastrais Razão social BAZAM E PICHAU INFORMATICA LTDA CNPJ 09.376.495/0001-22 Inscrição estadual 256042942 Endereços e atendimento Matriz CD Joinville/SC Avenida Santos Dumont, 7199 Bairro Aventureiro CEP 89219-731 — Joinville/SC Atenção: não recebemos clientes neste endereço. Horários: segunda a sexta, das 8h às 12h e das 13h às 18h. E-mail: [email protected] Telefone: (47) 3305-5150 Loja física — Joinville/SC Av. Santos Dumont, 1549 Bairro Santo Antônio CEP 89223-003 — Joinville/SC Segunda a sexta: das 9h às 19h (não fechamos para almoço). Sábado: das 9h às 13h. Loja física Pichau — SP — Av. Bandeirantes Av. dos Bandeirantes, 5364 Planalto ",
+   "texto": "Pichau - Os Melhores Preços do Brasil Pular para conteúdo Atendimento ao cliente Ativar modo escuro ​ Minha Conta Favoritos Carrinho 0 produto Departamentos MONTE SEU PC CYBERWEEK CUPONS PCs GAMERS EMPRESAS Qual Pc Você procura hoje? Gamer O PC perfeito para jogar Confira Work Station Para modelagem e renderização Confira Home Para casa ou escritório Confira Config. Monte O PC Perfeito para você Confira Produtos Novos e Lançamentos Gabinete Gamer Corsair Warthog, Mid-Tower, Lateral De Vidro, Verde, CC-9011350-WW de R$ 1,647.05 por R$ 1,349.99 À vista 15 % de desconto no PIX R$ 1,588.22 Em até 12 x de R$ 132.35 Sem juros no cartão Tela Universal Para Gabinetes Aigo, 9.2 Pol, IPS LCD, USB, Preto, V92-BLACK-HQ1 de R$ 499.99 por R$ 299.99 À vista 15 % de desconto no PIX R$ 352.93 Em até 12 x de R$ 29.41 Sem juros no cartão 30 % OFF 20 UNID Monitor Gamer Pichau Quantum X, 27 Pol, IPS Mini LED, 2K QHD, 1ms, 360Hz, 1152 Zonas, PG-QUTMX360-BL01 de R$ 5,882.34 por R$ 3,499.99 À vista 15 % de desconto no PIX R$ 4,117.64 Em até 12 x de R$ 343.14 Sem juros no cartão 15% Desconto em Até 6x Frete Grátis: Sul e Sudeste Monitor Gamer Asus ROG Swift, 26.5 Pol, W-OLED, 0.02ms, QHD 540HZ/HD 720HZ, G-SYNC/FreeSync Premium Pro, HDR 500, HDMI/DP, PG27AQWP-G de R$ 12,941.16 por R$ 9,999.99 À vista 15 % de desconto no PIX R$ 11,764.69 Em até 12 x de R$ 980.39 Sem juros no cartão 15 % OFF EM ESTOQUE Energético Pichau Protein Black Cherry Zero Vice Edition, 350ml, PCH-ENG-PROBC-ZERO-VICE-UN de R$ 15.28 por R$ 10.99 À vista 15 % de desconto no PIX R$ 12.93 Em até 1 x de R$ 12.93 Sem juros no cartão 38 % OFF 60 UNID Monitor Gamer Pichau Quantum X, 27 Pol, IPS Mini LED, 2K QHD, 1ms, 200Hz, 1152 Zonas, PG-QUTMX200-BL01 de R$ 4,705.87 por R$ 2,499.99 À vista 15 % de desconto no PIX R$ 2,941.17 Em até 12 x de R$ 245.10 Sem juros no cartão 51 % OFF EM ESTOQUE Combo Gamer Pichau Netuno Skorpion 4x1, Teclado Mecanico ABNT2, Mouse 12800DPI, Mousepad Medio, Headset Drivers 50mm, PG-SKP-BLK01 de R$ 599.99 por R$ 249.99 À vista 15 % de desconto no PIX R$ 294.11 Em até 12 x de R$ 24.51 Sem juros no cartão 16 % OFF 28 UNID Frete Grátis: Sul e Sudeste Monitor Gamer MSI Mag, 27 Pol, IPS, FHD, 0.5ms, 240Hz, FreeSync, HDMI/DP, MAG-272F-X24 de R$ 1,176.46 por R$ 839.99 À vista 15 % de desconto no PIX R$ 988.22 Em até 12 x de R$ 82.35 Sem juros no cartão Gabinete Corsair 2800X RS-R, ARGB, Mid Tower, Lateral de Vidro, Com 3 Fans, Preto, CC-9011347-WW de R$ 823.52 por R$ 649.99 À vista 15 % de desconto no PIX R$ 764.69 Em até 12 x de R$ 63.72 Sem juros no cartão 15% Desconto em Até 6x Frete Grátis: Sul e Sudeste Fonte ASUS ROG Strix 1200W Platinum, 1200W, 80 Plus Platinum, Full Modular, ATX 3.1 PCIE 5.1, ROG-STRIX-1200P-GAMING-E de R$ 2,352.93 por R$ 1,749.99 À vista 15 % de desconto no PIX R$ 2,058.81 Em até 12 x de R$ 171.57 Sem juros no cartão 29 % OFF 1 UNID Poltrona Elétrica Reclinável Zinnia Eden, com Ajuste de Braço 2D, Linho, Marrom Taupe, ZNC-EDEN-MR01 de R$ 3,294.11 por R$ 1,999.99 À vista 15 % de desconto no PIX R$ 2,352.93 Em até 12 x de R$ 196.08 Sem juros no cartão 17 % OFF 8 UNID Teclado Magnetico Corsair Clipper Pro Mini 60, 60%, RGB, Switch MGX Hyperdrive, Preto, CH-979101J-NA de R$ 705.87 por R$ 499.99 À vista 15 % de desconto no PIX R$ 588.22 Em até 12 x de R$ 49.02 Sem juros no cartão Teclado Mecanico Corsair Vanguard 96, RGB, Switch Mlx Plasma, Tri-Mode, Preto, CH-91F901E-NA de R$ 2,235.28 por R$ 1,099.99 À vista 15 % de desconto no PIX R$ 1,294.11 Em até 12 x de R$ 107.84 Sem juros no cartão 20 % OFF 49 UNID Processador AMD Ryzen 5 7600X3D, 6-Core, 12-Threads, 4.1GHz (4.7GHz Turbo), Cache 102MB, AM5, 100-100001721WOF de R$ 2,352.93 por R$ 1,599.99 À vista 15 % de desconto no PIX R$ 1,882.34 Em até 12 x de R$ 156.86 Sem juros no cartão 32 % OFF 7 UNID Frete Grátis: Sul e Sudeste Montado e Certificado PC Gamer Pichau MSI MLG, AMD Ryzen 7 7800X3D, GeForce RTX 5070 Ti 16GB, 32GB DDR5, SSD M.2 1TB de R$ 34,946.98 por R$ 20,084.44 a partir de 15 % de desconto | Politica de Privacidade | Pichau Pular para conteúdo Atendimento ao cliente Ativar modo escuro ​ Minha Conta Favoritos Carrinho 0 produto Departamentos MONTE SEU PC CYBERWEEK CUPONS PCs GAMERS EMPRESAS Home / Política de Privacidade Política de Privacidade A Pichau Informática tem compromisso firmado com a segurança dos seus dados. Quando você acessa o nosso site e quando faz uma compra com a Pichau, você nos fornece alguns dados pessoais com o objetivo de viabilizar a sua operação. Somos a Bazam & Pichau Informática Ltda, nome fantasia Pichau Informática, inscrita no CNPJ 09.376.495/000122, com sede na Avenida Santos Dumont, 7199 - Aventureiro, Joinville - SC - 89226-435, na cidade de Joinville - SC e seremos a controladora das suas informações, ou seja, somos os responsáveis pelo que acontece com os seus dados e pela proteção deles, conforme definição da Lei Geral de Proteção de Dados “LGPD” (Lei Federal nº 13.709.2018). Este documento é dedicado a te explicar como os seus dados pessoais serão tratados pela Pichau Informática e quais são as medidas que aplicamos para mantê-los seguros. Para facilitar a compreensão desta política: Qualquer informação relacionada a uma pessoa que a identifique como um indivíduo é o que chamamos de dados pessoais . Quando citarmos os termos “Pichau Informática”, “Pichau”, “nós” ou “nossos”, estamos nos referindo a controladora dos seus dados pessoais, ou seja, a Pichau Informática; Todas as vezes que ler “usuário”, “você”, “titular”, “cliente”",
    "paginas": [
     "https://www.pichau.com.br",
-    "https://www.pichau.com.br/quem-somos"
+    "https://www.pichau.com.br/atendimento",
+    "https://www.pichau.com.br/politica-de-privacidade"
    ],
    "plataforma": "Magento",
    "pagamentos": [
@@ -7506,8 +7563,7 @@
    "emails": [],
    "telefones": [
     "(47) 3305-5150",
-    "(47) 3026-6446",
-    "+554733055150"
+    "(47) 3026-6446"
    ],
    "whatsapp": false,
    "redes": {
@@ -7521,7 +7577,8 @@
     "sobre",
     "termos",
     "contato",
-    "privacidade"
+    "privacidade",
+    "troca e devolução"
    ],
    "produtos_estimados": null,
    "preco_mediano": 2.35,
@@ -7574,17 +7631,17 @@
   },
   "avaliacao": {
    "potencial": 66,
-   "risco": 30,
+   "risco": 20,
    "confianca": 65,
    "prioridade": "A",
    "segmento": "E",
    "segmento_motivo": "Operação grande: empresa de grande porte.",
    "resumo": "Comércio varejista especializado de equipamentos e suprimentos de informática.",
    "voz_do_cliente": "Não verificada. Busca de reputação desligada.",
-   "vale_a_pena": "Sim, priorizar. Potencial 66/100 e risco 30/100. A favor: empresa de médio ou grande porte, já vende em plataforma de e-commerce (magento), capital social relevante.",
+   "vale_a_pena": "Sim, priorizar. Potencial 66/100 e risco 20/100. A favor: empresa de médio ou grande porte, já vende em plataforma de e-commerce (magento), capital social relevante.",
    "quem_cuida": "Time Enterprise: executivo dedicado e especialista em integração.",
    "trabalho": "Médio: integração simples, a loja já usa Magento; porte grande: personalização e retenção.",
-   "confiavel": "Sim, pelo que foi verificado. Pesa: desconto agressivo, sem política de troca ou devolução visível.",
+   "confiavel": "Sim, pelo que foi verificado. Pesa: desconto agressivo.",
    "produtos": [
     {
      "produto": "Orquestração com retentativa e várias adquirentes",
@@ -7645,14 +7702,6 @@
     },
     {
      "eixo": "risco",
-     "descricao": "Sem política de troca ou devolução visível",
-     "peso": 10,
-     "evidencia": "links da página",
-     "critico": false,
-     "fonte": ""
-    },
-    {
-     "eixo": "risco",
      "descricao": "Desconto agressivo",
      "peso": 15,
      "evidencia": "71% de desconto",
@@ -7676,11 +7725,11 @@
    "divergencias": []
   },
   "erros": [],
-  "segundos": 0.9,
-  "gerado_em": "2026-12-05T10:41:19",
+  "segundos": 2.3,
+  "gerado_em": "2026-12-05T10:43:26",
   "id": "43",
   "mesmo_parceiro_que": "",
-  "posicao_na_fila": 41
+  "posicao_na_fila": 36
  },
  {
   "entrada": "http://terabyteshop.com.br",
@@ -7695,63 +7744,30 @@
     "alternativas": [],
     "limpezas": []
    },
-   "status": "ok",
-   "motivo": "",
-   "url_final": "https://www.terabyteshop.com.br/",
+   "status": "bloqueada",
+   "motivo": "o site recusou acesso automatizado (HTTP 403): proteção contra robôs, não contornamos",
+   "url_final": "https://www.terabyteshop.com.br",
    "origem_do_site": "entrada",
-   "titulo": "A loja onde o Gamer de Verdade Compra há 20 Anos.",
-   "descricao": "Placa de vídeo, PC Gamer e Hardware com 15% off no Pix e frete grátis. Há 20 anos a escolha de quem leva performance a sério. Compre agora e receba rápido.",
-   "texto": "A loja onde o Gamer de Verdade Compra há 20 Anos. × NOVIDADE! Acesse aqui o NOVO menu DEPARTAMENTOS Olá, Entre ou Cadastre-se Minha Conta Favoritos 0 Atendimento 0 0 Departamentos Promoções Cupons Frete Grátis PC Gamer Kit Upgrade Hardware Home e Eletro Novo Monitores Frete Gratis Promoções Inteligência Artificial Open Box PC Gamer Kit Upgrade Hardware Monitores Gabinetes Simulador Fontes Periféricos Notebooks Cadeiras Refrigeração Impressão 3D Mesa Gamer Rede LifeStyle Video Games Home e Eletro Geek Segurança Diversos Agent Computer ASUS Powered By MSI T-HOME T-OFFICE T-MOBA T-GAMER T-POWER Monte seu PC Mini PC Kit Upgrade Intel Kit Upgrade AMD Processadores AMD INTEL Placa de Vídeo AMD Radeon Intel Arc NVIDIA GeForce Placa Mãe AM4 - AMD Ryzen AM5 - AMD Ryzen LGA 1200 - INTEL LGA 1700 - INTEL LGA 1851 - INTEL Memórias DDR4 DDR5 Memória Notebook Hard Disk (HD)/SSD SSD HD SATA III Placa de Som Creative Monitor Philips Monitor Bluecase Monitor SuperFrame Duex Monitor Gamer Ninja Monitor Dr.Office Monitor Asus Monitor AsRock Monitor Acer Monitor MSI Monitor AOC Monitor Gigabyte Monitor LG Monitor Samsung Suporte para Monitor Bluecase Dr.Office Elements ELG North Bayou Octoo PCYes PIX SuperFrame Suportes Monitores Gabinete SuperFrame Gabinete Pure Power Gabinete Dr. Office Gabinete BRX Gabinete Gamer Ninja Gabinete Montech Gabinete Asus Gabinete Be Quiet Gabinete Lian Li Gabinete NZXT Gabinete Cooler Master Gabinete Corsair Gabinete Cougar Gabinete Hyte Gabinete Gamdias Gabinete Gamemax Gabinete Redragon Gabinete Liketec Cockpits / Estruturas Volantes / Joystick Suportes e Acessórios Sistema de Movimento Fontes Xilence Fonte SuperFrame Fonte Pure Power Fonte MSI Fonte Cooler Master Fonte Be Quiet Fonte Corsair Fonte Montech Fonte Cougar Fonte Aerocool Fonte Gigabyte Fonte Deepcool Fonte ASRock Fonte Duex Fonte Gamemax Fonte Redragon Fonte Thermaltake Fontes Diversas Combos Teclado Mouse MousePad Fone de Ouvido e Headset Microfone Caixa de Som Componentes Teclado Joystick e Controle WebCam Energia Filtro de Linha & Protetor Conectividade Hub USB Armazenamento SSD Externo Pendrive Cartão de Memória Case SSD/HD HD Externo Cabos e Adaptadores Cabo de Força HDMI & DisplayPort Cabos Extensores Adaptador de Vídeo Cadeira Gamer Elements SuperFrame Gamer Ninja Terabyte DT3 ThunderX3 Cooler Master Cougar Gamdias Cadeira Escritório DT3 Cougar Dr. Office Elements Air Cooler Ventoinhas (Fans) Pasta Térmica Water Cooler Impressoras 3D Suprimentos Filamentos Acessórios Mesa Gamer Ninja Mesa SuperFrame Mesa Cougar Mesa DT3 Mesa Marvo Roteador e adaptador Wi-Fi Placa de Rede Fotografia Mochilas Powerbank Smartwatch Consoles Acessórios Fritadeiras e Eletrodomésticos Copo Térmico Air Fryer Action Figures Funko Câmera de Segurança Softwares Antivírus Sistema Operacional R$ x de s/juros no cartão Comprar Frete Gratis Promoções Inteligência Artificial Agent Computer ASUS Ver Todos Ver Todos Open Box PC Gamer Powered By MSI T-HOME T-OFFICE T-MOBA T-GAMER T-POWER Monte seu PC Mini PC Ver Todos Kit Upgrade Kit Upgrade Intel Kit Upgrade AMD Ver Todos Hardware Processadores AMD INTEL Ver Todos Placa de Vídeo AMD Radeon Intel Arc NVIDIA GeForce Ver Todos Placa Mãe AM4 - AMD Ryzen AM5 - AMD Ryzen LGA 1200 - INTEL LGA 1700 - INTEL LGA 1851 - INTEL Ver Todos Memórias DDR4 DDR5 Memória Notebook Ver Todos Hard Disk (HD)/SSD SSD HD SATA III Ver Todos Placa de Som Creative Ver Todos Ver Todos Monitores Monitor Philips Monitor Bluecase Monitor SuperFrame Duex Monitor Gamer Ninja Monitor Dr.Office Monitor Asus Monitor AsRock Monitor Acer Monitor MSI Monitor AOC Monitor Gigabyte Monitor LG Monitor Samsung Suporte para Monitor Bluecase Dr.Office Elements ELG North Bayou Octoo PCYes PIX SuperFrame Suportes Monitores Ver Todos Ver Todos Gabinetes Gabinete SuperFrame Gabinete Pure Power Gabinete Dr. Office Gabinete BRX Gabinete Gamer Ninja Gabinete Montech Gabinete Asus Gabinete Be Quiet Gabinete Lian Li Gabinete NZXT Gabinete Cooler Master Gabinete Corsair Gabinete Couga | Trocas e Devoluções - TERABYTE × NOVIDADE! Acesse aqui o NOVO menu DEPARTAMENTOS Olá, Entre ou Cadastre-se Minha Conta Favoritos 0 Atendimento 0 0 Departamentos Promoções Cupons Frete Grátis PC Gamer Kit Upgrade Hardware Home e Eletro Novo Monitores Frete Gratis Promoções Inteligência Artificial Open Box PC Gamer Kit Upgrade Hardware Monitores Gabinetes Simulador Fontes Periféricos Notebooks Cadeiras Refrigeração Impressão 3D Mesa Gamer Rede LifeStyle Video Games Home e Eletro Geek Segurança Diversos Agent Computer ASUS Powered By MSI T-HOME T-OFFICE T-MOBA T-GAMER T-POWER Monte seu PC Mini PC Kit Upgrade Intel Kit Upgrade AMD Processadores AMD INTEL Placa de Vídeo AMD Radeon Intel Arc NVIDIA GeForce Placa Mãe AM4 - AMD Ryzen AM5 - AMD Ryzen LGA 1200 - INTEL LGA 1700 - INTEL LGA 1851 - INTEL Memórias DDR4 DDR5 Memória Notebook Hard Disk (HD)/SSD SSD HD SATA III Placa de Som Creative Monitor Philips Monitor Bluecase Monitor SuperFrame Duex Monitor Gamer Ninja Monitor Dr.Office Monitor Asus Monitor AsRock Monitor Acer Monitor MSI Monitor AOC Monitor Gigabyte Monitor LG Monitor Samsung Suporte para Monitor Bluecase Dr.Office Elements ELG North Bayou Octoo PCYes PIX SuperFrame Suportes Monitores Gabinete SuperFrame Gabinete Pure Power Gabinete Dr. Office Gabinete BRX Gabinete Gamer Ninja Gabinete Montech Gabinete Asus Gabinete Be Quiet Gabinete Lian Li Gabinete NZXT Gabinete Cooler Master Gabinete Corsair Gabinete Cougar Gabinete Hyte Gabinete Gamdias Gabinete Gamemax Gabinete Re",
-   "paginas": [
-    "https://www.terabyteshop.com.br/",
-    "https://www.terabyteshop.com.br/site/quem-somos",
-    "https://www.terabyteshop.com.br/site/politica-de-vendas-trocas-e-devolucoes"
-   ],
+   "titulo": "",
+   "descricao": "",
+   "texto": "",
+   "paginas": [],
    "plataforma": "",
-   "pagamentos": [
-    "Mercado Pago",
-    "Pix",
-    "Boleto"
-   ],
-   "marketing": [
-    "Meta Pixel",
-    "Google Ads",
-    "Google Tag Manager"
-   ],
-   "cnpjs": [
-    "07993973000118"
-   ],
-   "emails": [
-    "suportehitachi@mbsolution.com.br",
-    "support_usa@hitachigst.com",
-    "suporte@gamemax-br.com",
-    "garantia@dt3sports.com.br",
-    "garantia1@dt3sports.com.br"
-   ],
+   "pagamentos": [],
+   "marketing": [],
+   "cnpjs": [],
+   "emails": [],
    "telefones": [],
    "whatsapp": false,
-   "redes": {
-    "instagram": "https://www.instagram.com/terabyteshop/",
-    "x": "https://twitter.com/terabyteshop",
-    "telegram": "https://t.me/terabyteshopoficial",
-    "youtube": "https://www.youtube.com/user/Terabyteshop",
-    "facebook": "https://pt-br.facebook.com/Terabyteshop"
-   },
-   "politicas": [
-    "entrega",
-    "sobre",
-    "termos",
-    "troca e devolução",
-    "privacidade",
-    "contato"
+   "redes": {},
+   "politicas": [],
+   "produtos_estimados": null,
+   "preco_mediano": null,
+   "maior_desconto": null,
+   "sinais_digitais": [],
+   "avisos": [
+    "tentei http://terabyteshop.com.br: bloqueada"
    ],
-   "produtos_estimados": 12736,
-   "preco_mediano": 831.66,
-   "maior_desconto": 66,
-   "sinais_digitais": [
-    "software"
-   ],
-   "avisos": [],
    "categorias": [],
    "produtos_amostra": [],
    "preco_minimo": null,
@@ -7761,20 +7777,7 @@
    "chave_parceiro": "terabyteshop.com.br"
   },
   "enriquecimento": {
-   "empresa": {
-    "cnpj": "07993973000118",
-    "razao_social": "TERABYTE ATACADO E VAREJO DE PRODUTOS DE INFORMATICA LTDA",
-    "nome_fantasia": "TERABYTE SHOP",
-    "situacao": "ATIVA",
-    "abertura": "2006-05-10",
-    "porte": "DEMAIS",
-    "mei": false,
-    "capital_social": 3500000.0,
-    "atividade": "Comércio varejista especializado de equipamentos e suprimentos de informática",
-    "cidade": "CURITIBA",
-    "uf": "PR",
-    "fonte": "BrasilAPI (base pública do CNPJ)"
-   },
+   "empresa": null,
    "dominio": null,
    "checagens": [],
    "reputacao": {
@@ -7797,101 +7800,20 @@
    "avisos": []
   },
   "avaliacao": {
-   "potencial": 100,
-   "risco": 5,
-   "confianca": 65,
-   "prioridade": "A",
-   "segmento": "E",
-   "segmento_motivo": "Operação grande: empresa de grande porte, cerca de 12736 produtos.",
-   "resumo": "Comércio varejista especializado de equipamentos e suprimentos de informática. Cerca de 12736 produtos.",
+   "potencial": 0,
+   "risco": 0,
+   "confianca": 0,
+   "prioridade": "R",
+   "segmento": "L",
+   "segmento_motivo": "Sem dados: Long tail é só o padrão.",
+   "resumo": "ramo não identificado.",
    "voz_do_cliente": "Não verificada. Busca de reputação desligada.",
-   "vale_a_pena": "Sim, priorizar. Potencial 100/100 e risco 5/100. A favor: catálogo grande, empresa de médio ou grande porte, investe em anúncios.",
-   "quem_cuida": "Time Enterprise: executivo dedicado e especialista em integração.",
-   "trabalho": "Alto: plataforma não identificada, pode exigir integração por API; porte grande: personalização e retenção; catálogo grande.",
-   "confiavel": "Sim, pelo que foi verificado.",
-   "produtos": [
-    {
-     "produto": "API Appmax",
-     "porque": "Tem volume para rotear entre adquirentes; sem plataforma conhecida.",
-     "abordagem": "Chamar o time técnico e mapear o fluxo atual antes de propor."
-    },
-    {
-     "produto": "Antifraude Appmax",
-     "porque": "Preço típico perto de R$ 832.",
-     "abordagem": "Falar em aprovar mais sem abrir a porta para chargeback."
-    },
-    {
-     "produto": "Orquestração com retentativa e várias adquirentes",
-     "porque": "Tem volume para rotear entre adquirentes.",
-     "abordagem": "Conversa técnica sobre aprovação por rota e liquidação flexível."
-    }
-   ],
-   "sinais": [
-    {
-     "eixo": "potencial",
-     "descricao": "Catálogo grande",
-     "peso": 25,
-     "evidencia": "cerca de 12736 produtos no sitemap",
-     "critico": false,
-     "fonte": ""
-    },
-    {
-     "eixo": "potencial",
-     "descricao": "Ticket alto",
-     "peso": 12,
-     "evidencia": "preço típico R$ 832",
-     "critico": false,
-     "fonte": ""
-    },
-    {
-     "eixo": "potencial",
-     "descricao": "Investe em anúncios",
-     "peso": 16,
-     "evidencia": "Google Ads, Meta Pixel",
-     "critico": false,
-     "fonte": ""
-    },
-    {
-     "eixo": "potencial",
-     "descricao": "Presença em várias redes",
-     "peso": 8,
-     "evidencia": "instagram, x, telegram, youtube, facebook",
-     "critico": false,
-     "fonte": ""
-    },
-    {
-     "eixo": "potencial",
-     "descricao": "Já usa meio de pagamento on-line",
-     "peso": 5,
-     "evidencia": "Mercado Pago, Pix, Boleto",
-     "critico": false,
-     "fonte": ""
-    },
-    {
-     "eixo": "potencial",
-     "descricao": "Empresa de médio ou grande porte",
-     "peso": 18,
-     "evidencia": "BrasilAPI (base pública do CNPJ)",
-     "critico": false,
-     "fonte": ""
-    },
-    {
-     "eixo": "potencial",
-     "descricao": "Capital social relevante",
-     "peso": 10,
-     "evidencia": "R$ 3.500.000",
-     "critico": false,
-     "fonte": ""
-    },
-    {
-     "eixo": "risco",
-     "descricao": "Empresa ativa há mais de 5 anos",
-     "peso": -10,
-     "evidencia": "abertura em 2006-05-10",
-     "critico": false,
-     "fonte": ""
-    }
-   ],
+   "vale_a_pena": "Ainda não dá para decidir: revisar à mão. O site recusou acesso automatizado (HTTP 403): proteção contra robôs, não contornamos.",
+   "quem_cuida": "Ninguém ainda: primeiro confirmar o endereço e o acesso.",
+   "trabalho": "Médio: sem acesso ao site, confirmar o endereço.",
+   "confiavel": "Não dá para afirmar: a loja não pôde ser analisada.",
+   "produtos": [],
+   "sinais": [],
    "origem": "regras",
    "comercial": {
     "o_que_vende": "",
@@ -7908,11 +7830,11 @@
    "divergencias": []
   },
   "erros": [],
-  "segundos": 2.5,
-  "gerado_em": "2026-12-05T10:41:21",
+  "segundos": 1.0,
+  "gerado_em": "2026-12-05T10:43:25",
   "id": "44",
   "mesmo_parceiro_que": "",
-  "posicao_na_fila": 6
+  "posicao_na_fila": 78
  },
  {
   "entrada": "https://www.wine.com.br/",
@@ -8111,11 +8033,11 @@
    "divergencias": []
   },
   "erros": [],
-  "segundos": 2.6,
-  "gerado_em": "2026-12-05T10:41:21",
+  "segundos": 3.2,
+  "gerado_em": "2026-12-05T10:43:27",
   "id": "45",
   "mesmo_parceiro_que": "",
-  "posicao_na_fila": 35
+  "posicao_na_fila": 34
  },
  {
   "entrada": "https://www.cacaushow.com.br/",
@@ -8318,11 +8240,11 @@
    "divergencias": []
   },
   "erros": [],
-  "segundos": 1.9,
-  "gerado_em": "2026-12-05T10:41:21",
+  "segundos": 2.0,
+  "gerado_em": "2026-12-05T10:43:27",
   "id": "46",
   "mesmo_parceiro_que": "",
-  "posicao_na_fila": 58
+  "posicao_na_fila": 57
  },
  {
   "entrada": "https://www.chillibeans.com.br/categoria/ofertas",
@@ -8339,7 +8261,7 @@
    },
    "status": "ok",
    "motivo": "",
-   "url_final": "https://loja.chillibeans.com.br/",
+   "url_final": "https://loja.chillibeans.com.br",
    "origem_do_site": "entrada",
    "titulo": "Óculos de Sol: Feminino, Masculino e Infantil | Chilli Beans",
    "descricao": "Confira nossos Óculos de Sol Feminino, Masculino e Infantil. Aqui você encontra os melhores óculos de grau e sol. A Chilli Beans, sempre oferecendo o melhor.",
@@ -8379,7 +8301,7 @@
     "privacidade",
     "troca e devolução"
    ],
-   "produtos_estimados": 3834,
+   "produtos_estimados": 3904,
    "preco_mediano": 329.98,
    "maior_desconto": null,
    "sinais_digitais": [],
@@ -8434,8 +8356,8 @@
    "confianca": 65,
    "prioridade": "A",
    "segmento": "E",
-   "segmento_motivo": "Operação grande: usa VTEX, empresa de grande porte, cerca de 3834 produtos.",
-   "resumo": "Comércio varejista de artigos de óptica. Cerca de 3834 produtos.",
+   "segmento_motivo": "Operação grande: usa VTEX, empresa de grande porte, cerca de 3904 produtos.",
+   "resumo": "Comércio varejista de artigos de óptica. Cerca de 3904 produtos.",
    "voz_do_cliente": "Não verificada. Busca de reputação desligada.",
    "vale_a_pena": "Sim, priorizar. Potencial 100/100 e risco 5/100. A favor: plataforma de grande operação (vtex), catálogo grande, empresa de médio ou grande porte.",
    "quem_cuida": "Time Enterprise: executivo dedicado e especialista em integração.",
@@ -8471,7 +8393,7 @@
      "eixo": "potencial",
      "descricao": "Catálogo grande",
      "peso": 25,
-     "evidencia": "cerca de 3834 produtos no sitemap",
+     "evidencia": "cerca de 3904 produtos no sitemap",
      "critico": false,
      "fonte": ""
     },
@@ -8532,11 +8454,11 @@
    "divergencias": []
   },
   "erros": [],
-  "segundos": 0.9,
-  "gerado_em": "2026-12-05T10:41:20",
+  "segundos": 3.7,
+  "gerado_em": "2026-12-05T10:43:29",
   "id": "47",
   "mesmo_parceiro_que": "",
-  "posicao_na_fila": 7
+  "posicao_na_fila": 6
  },
  {
   "entrada": "vivara.com.br",
@@ -8553,7 +8475,7 @@
    },
    "status": "ok",
    "motivo": "",
-   "url_final": "https://www.vivara.com.br/",
+   "url_final": "https://www.vivara.com.br",
    "origem_do_site": "entrada",
    "titulo": "Joias, Anéis, Alianças e Relógios | Vivara Oficial",
    "descricao": "Encontre presentes inesquecíveis na Vivara. Compre alianças, anéis, colares, brincos, pulseiras e pingentes. Aproveite frete grátis em todas as compras acima de R$ 699.",
@@ -8712,11 +8634,11 @@
    "divergencias": []
   },
   "erros": [],
-  "segundos": 1.3,
-  "gerado_em": "2026-12-05T10:41:21",
+  "segundos": 1.1,
+  "gerado_em": "2026-12-05T10:43:27",
   "id": "48",
   "mesmo_parceiro_que": "",
-  "posicao_na_fila": 53
+  "posicao_na_fila": 52
  },
  {
   "entrada": "https://www.rommanel.com.br/",
@@ -8914,11 +8836,11 @@
    "divergencias": []
   },
   "erros": [],
-  "segundos": 2.1,
-  "gerado_em": "2026-12-05T10:41:23",
+  "segundos": 2.5,
+  "gerado_em": "2026-12-05T10:43:29",
   "id": "49",
   "mesmo_parceiro_que": "",
-  "posicao_na_fila": 49
+  "posicao_na_fila": 48
  },
  {
   "entrada": "https://www.nike.com.br/?utm_source=instagram&utm_medium=bio&utm_campaign=bf26",
@@ -8931,7 +8853,9 @@
     "rede": "",
     "usuario": "",
     "alternativas": [],
-    "limpezas": []
+    "limpezas": [
+     "removi parâmetros de rastreio (utm_campaign, utm_medium, utm_source)"
+    ]
    },
    "status": "bloqueada",
    "motivo": "o site recusou acesso automatizado (HTTP 403): proteção contra robôs, não contornamos",
@@ -9019,11 +8943,11 @@
    "divergencias": []
   },
   "erros": [],
-  "segundos": 0.4,
-  "gerado_em": "2026-12-05T10:41:22",
+  "segundos": 0.5,
+  "gerado_em": "2026-12-05T10:43:28",
   "id": "50",
   "mesmo_parceiro_que": "",
-  "posicao_na_fila": 80
+  "posicao_na_fila": 79
  },
  {
   "entrada": "https://www.rihappy.com.br/?utm_source=instagram&utm_medium=bio&utm_campaign=bf26",
@@ -9036,7 +8960,9 @@
     "rede": "",
     "usuario": "",
     "alternativas": [],
-    "limpezas": []
+    "limpezas": [
+     "removi parâmetros de rastreio (utm_campaign, utm_medium, utm_source)"
+    ]
    },
    "status": "ok",
    "motivo": "",
@@ -9233,11 +9159,11 @@
    "divergencias": []
   },
   "erros": [],
-  "segundos": 2.3,
-  "gerado_em": "2026-12-05T10:41:24",
+  "segundos": 1.9,
+  "gerado_em": "2026-12-05T10:43:29",
   "id": "51",
   "mesmo_parceiro_que": "",
-  "posicao_na_fila": 8
+  "posicao_na_fila": 7
  },
  {
   "entrada": "https://www.pbkids.com.br/",
@@ -9414,11 +9340,11 @@
    "divergencias": []
   },
   "erros": [],
-  "segundos": 1.6,
-  "gerado_em": "2026-12-05T10:41:23",
+  "segundos": 3.0,
+  "gerado_em": "2026-12-05T10:43:31",
   "id": "52",
   "mesmo_parceiro_que": "",
-  "posicao_na_fila": 52
+  "posicao_na_fila": 51
  },
  {
   "entrada": "http://drogasil.com.br",
@@ -9435,7 +9361,7 @@
    },
    "status": "bloqueada",
    "motivo": "o site recusou acesso automatizado (HTTP 403): proteção contra robôs, não contornamos",
-   "url_final": "https://www.drogasil.com.br/",
+   "url_final": "https://www.drogasil.com.br",
    "origem_do_site": "entrada",
    "titulo": "",
    "descricao": "",
@@ -9519,11 +9445,11 @@
    "divergencias": []
   },
   "erros": [],
-  "segundos": 0.9,
-  "gerado_em": "2026-12-05T10:41:22",
+  "segundos": 1.3,
+  "gerado_em": "2026-12-05T10:43:30",
   "id": "53",
   "mesmo_parceiro_que": "",
-  "posicao_na_fila": 81
+  "posicao_na_fila": 80
  },
  {
   "entrada": "https://www.drogaraia.com.br/?utm_source=instagram&utm_medium=bio&utm_campaign=bf26",
@@ -9536,7 +9462,9 @@
     "rede": "",
     "usuario": "",
     "alternativas": [],
-    "limpezas": []
+    "limpezas": [
+     "removi parâmetros de rastreio (utm_campaign, utm_medium, utm_source)"
+    ]
    },
    "status": "bloqueada",
    "motivo": "o site recusou acesso automatizado (HTTP 403): proteção contra robôs, não contornamos",
@@ -9624,11 +9552,11 @@
    "divergencias": []
   },
   "erros": [],
-  "segundos": 0.3,
-  "gerado_em": "2026-12-05T10:41:23",
+  "segundos": 0.5,
+  "gerado_em": "2026-12-05T10:43:30",
   "id": "54",
   "mesmo_parceiro_que": "",
-  "posicao_na_fila": 82
+  "posicao_na_fila": 81
  },
  {
   "entrada": "https://www.livup.com.br/?utm_source=instagram&utm_medium=bio&utm_campaign=bf26",
@@ -9641,7 +9569,9 @@
     "rede": "",
     "usuario": "",
     "alternativas": [],
-    "limpezas": []
+    "limpezas": [
+     "removi parâmetros de rastreio (utm_campaign, utm_medium, utm_source)"
+    ]
    },
    "status": "ok",
    "motivo": "",
@@ -9792,11 +9722,11 @@
    "divergencias": []
   },
   "erros": [],
-  "segundos": 4.2,
-  "gerado_em": "2026-12-05T10:41:27",
+  "segundos": 3.4,
+  "gerado_em": "2026-12-05T10:43:33",
   "id": "55",
   "mesmo_parceiro_que": "",
-  "posicao_na_fila": 47
+  "posicao_na_fila": 45
  },
  {
   "entrada": "zissou.com.br",
@@ -9813,7 +9743,7 @@
    },
    "status": "ok",
    "motivo": "",
-   "url_final": "https://www.zissou.com.br/",
+   "url_final": "https://www.zissou.com.br",
    "origem_do_site": "entrada",
    "titulo": "Zissou - Colchões e Travesseiros Premium | Liberte seus sonhos",
    "descricao": "Colchões, travesseiros, lençol de alta qualidade e muito mais. Aproveite ao máximo o que tem de melhor em tecnologia do sono para você e sua família.",
@@ -9985,11 +9915,11 @@
    "divergencias": []
   },
   "erros": [],
-  "segundos": 1.4,
-  "gerado_em": "2026-12-05T10:41:24",
+  "segundos": 1.6,
+  "gerado_em": "2026-12-05T10:43:31",
   "id": "56",
   "mesmo_parceiro_que": "",
-  "posicao_na_fila": 55
+  "posicao_na_fila": 54
  },
  {
   "entrada": "https://www.nuuvem.com/?utm_source=instagram&utm_medium=bio&utm_campaign=bf26",
@@ -10002,7 +9932,9 @@
     "rede": "",
     "usuario": "",
     "alternativas": [],
-    "limpezas": []
+    "limpezas": [
+     "removi parâmetros de rastreio (utm_campaign, utm_medium, utm_source)"
+    ]
    },
    "status": "bloqueada",
    "motivo": "o site recusou acesso automatizado (HTTP 403): proteção contra robôs, não contornamos",
@@ -10095,11 +10027,11 @@
    "divergencias": []
   },
   "erros": [],
-  "segundos": 0.9,
-  "gerado_em": "2026-12-05T10:41:24",
+  "segundos": 1.1,
+  "gerado_em": "2026-12-05T10:43:32",
   "id": "57",
   "mesmo_parceiro_que": "",
-  "posicao_na_fila": 83
+  "posicao_na_fila": 82
  },
  {
   "entrada": "alura.com.br",
@@ -10116,7 +10048,7 @@
    },
    "status": "ok",
    "motivo": "",
-   "url_final": "https://www.alura.com.br/",
+   "url_final": "https://www.alura.com.br",
    "origem_do_site": "entrada",
    "titulo": "Cyber Sprint Alura: matricule-se com até 40% de desconto!",
    "descricao": "Perdeu a Black November? A Cyber Sprint da Alura é sua nova chance de se matricular com até 40% de desconto e avançar na carreira tech!",
@@ -10326,11 +10258,11 @@
    "divergencias": []
   },
   "erros": [],
-  "segundos": 1.9,
-  "gerado_em": "2026-12-05T10:41:26",
+  "segundos": 1.7,
+  "gerado_em": "2026-12-05T10:43:33",
   "id": "58",
   "mesmo_parceiro_que": "",
-  "posicao_na_fila": 22
+  "posicao_na_fila": 21
  },
  {
   "entrada": "https://www.mundoverde.com.br/",
@@ -10351,7 +10283,7 @@
    "origem_do_site": "entrada",
    "titulo": "Mundo Verde - A maior rede de produtos saudáveis do Brasil",
    "descricao": "Compre suplementos, cosméticos, vitaminas e alimentos no Mundo Verde, a maior rede de lojas no Brasil! Para uma vida com equilíbrio, saúde e bem-estar.",
-   "texto": "Mundo Verde - A maior rede de produtos saudáveis do Brasil Seja um Franqueado Fale com Nutricionista Blog Receitas Encontre uma Loja Atendimento ao Cliente Mundo Verde Entre ou Cadastre-se Bem-vindo de volta Minha Conta Meus Pedidos Favoritos Sair Meus Favoritos 0 Meu Carrinho Buscar Insira seu CEP Alimentos Categorias Snacks Snacks Snacks Doces Snacks Salgados Pipocas Biscoitos Bolos Frutas Barras Barras Barras De Proteína Barras De Frutas Barras De Nuts Barras De Proteína Vegetal Barras De Cereais Doces Doces Doces E Caldas Diversas Pasta De Castanha Alfarroba Pasta De Amendoim Chocolate Doce De Leite Geleia Alimentação Infantil Alimentação Infantil Papinha Superfood Superfood Levedura Nutricional Linhaça Cúrcuma Cacau Chia Guaraná Maca Peruana Biomassa De Banana Verde Goji Berry Açúcar E Adoçantes Açúcar E Adoçantes Mel Adoçante Açúcar Granolas E Aveias Granolas E Aveias Aveia Granola Temperos E Especiarias Temperos E Especiarias Sal Temperos Prontos Especiarias Caldos Óleos E Vinagres Óleos E Vinagres Vinagre Ghee Óleos Vegetais Manteiga Vegetal Grãos E Cereais Grãos E Cereais Quinoa Outros Grãos Feijão Arroz Gergelim Soja Farinhas E Misturas Farinhas E Misturas Farinha Fibras Mistura Para Bolo Farinha Low Carb Tapioca Sopas E Molhos Sopas E Molhos Molhos Sopas Pastas E Patês Pães E Massas Pães E Massas Macarrão Torradas Pães Panetone Castanhas E Sementes Origem Vegetal Origem Vegetal Cogumelos Carnes E Queijos Vegetais Bebidas Categorias Chás Leites Vegetais Achocolatados Cafés Sucos Matchá Bebidas Gaseificadas Kombucha Bebidas Funcionais Bebidas Funcionais Bebida Funcional Bebidas Proteicas Bebidas Energeticas Bebidas Energeticas Energetico Natural Suplementos Categorias Própolis Antioxidantes Antioxidantes Cranberry Mix De Antioxidantes Coenzima Q10 Spirulina Chlorella Nac Goji Berry Luteína Licopeno Fitoesteróis Feno Grego Proteínas Proteínas Colágeno Whey Protein Proteína Vegetal Proteína Da Carne Albumina Termogênicos Ômegas Ômegas Ômega 3 Óleo De Peixe Óleo De Krill Ômega 3-6-9 Ômega 3 Vegetal Creatina Saúde Digestiva Saúde Digestiva Psyllium Enzimas Probióticos Prebióticos Quitosana Vitaminas Vitaminas Multivitamínico Vitamina B Vitamina D Vitamina C Betacaroteno Vitamina E Vitamina K Vitamina A Minerais Minerais Magnésio Ferro Outros Minerais Cálcio Zinco Zma Poliminerais Aminoácidos Aminoácidos Bcaa Triptofano Taurina Arginina Aminoácidos Essenciais - Eaas Beta-Alanina Carnitina Complexo De Aminoácidos Glutamina Óleos Óleos Óleo De Coco Óleo De Cártamo Óleo De Borragem E Prímula Tcm Óleo De Alho Outros Óleos Óleo De Linhaça Pré-Treino Carboidratos Carboidratos Gel De Carboidrato Palatinose Ribose Maltodextrina Dextrose Eletrólitos E Hidratação Cafeína Melatonina Saúde Da Pele E Articulações Saúde Da Pele E Articulações Lecitina De Soja Ácido Hialurônico Pós-Treino E Recuperação Shakes Nootrópicos Nutrição Clínica Nutrição Clínica Nutrição Especializada Nutrição Enteral Hipercalóricos Higiene E Beleza Categorias Corpo Corpo Cremes E Hidratantes Sabonetes Óleos Corporais Rosto Rosto Skincare Maquiagem Higiene Bucal Cabelos Cabelos Shampoo Condicionador Tratamento Capilar Desodorantes Perfumes Bem-Estar Categorias Aromaterapia Aromaterapia Difusor Óleo Essencial Óleo Vegetal Floral De Bach Garrafas E Acessórios Garrafas E Acessórios Garrafas Copos Colecionáveis Bolsas E Mochilas Pets Casa E Ambiente Casa E Ambiente Home Spray Panos De Cera Purificadores E Filtros Marcas GLP-1 Busque por Objetivos Green Friday Beauty Protein Fontivia Snack Proteicos Mundo Verde Panetone Mundo Verde Creatina 500g Quatro Magnésios Omix Fim de Ano Saudável Ver Tudo Essential Nutrition Heat Up Essential Nutrition 140G A partir de: R$ 205,00 R$ 164,00 -20% ou 3x de R$ 54,67 s/juros Proteinas Move Protein Neutro Fontívia 510G A partir de: R$ 248,00 R$ 223,00 -10% ou 3x de R$ 74,33 s/juros Fontivia Beauty Protein Verisol Iogurte Com Morango Fontívia 450G A partir de: R$ 192,00 R$ 172,90 -10% ou 3x de R$ 57,63 s/juros Proteinas Whey Protein  | Mundo Verde - A maior rede de produtos saudáveis do Brasil Seja um Franqueado Fale com Nutricionista Blog Receitas Encontre uma Loja Atendimento ao Cliente Entre ou Cadastre-se Bem-vindo de volta Minha Conta Meus Pedidos Favoritos Sair Meus Favoritos 0 Meu Carrinho Buscar Insira seu CEP Alimentos Categorias Snacks Snacks Snacks Doces Snacks Salgados Pipocas Biscoitos Bolos Frutas Barras Barras Barras De Proteína Barras De Frutas Barras De Nuts Barras De Proteína Vegetal Barras De Cereais Doces Doces Doces E Caldas Diversas Pasta De Castanha Alfarroba Pasta De Amendoim Chocolate Doce De Leite Geleia Alimentação Infantil Alimentação Infantil Papinha Superfood Superfood Levedura Nutricional Linhaça Cúrcuma Cacau Chia Guaraná Maca Peruana Biomassa De Banana Verde Goji Berry Açúcar E Adoçantes Açúcar E Adoçantes Mel Adoçante Açúcar Granolas E Aveias Granolas E Aveias Aveia Granola Temperos E Especiarias Temperos E Especiarias Sal Temperos Prontos Especiarias Caldos Óleos E Vinagres Óleos E Vinagres Vinagre Ghee Óleos Vegetais Manteiga Vegetal Grãos E Cereais Grãos E Cereais Quinoa Outros Grãos Feijão Arroz Gergelim Soja Farinhas E Misturas Farinhas E Misturas Farinha Fibras Mistura Para Bolo Farinha Low Carb Tapioca Sopas E Molhos Sopas E Molhos Molhos Sopas Pastas E Patês Pães E Massas Pães E Massas Macarrão Torradas Pães Panetone Castanhas E Sementes Origem Vegetal Origem Vegetal Cogumelos Carnes E Queijos Vegetais Bebidas Categorias Chás Leites Vegetais Achocolatados Cafés Suco",
+   "texto": "Mundo Verde - A maior rede de produtos saudáveis do Brasil Seja um Franqueado Fale com Nutricionista Blog Receitas Encontre uma Loja Atendimento ao Cliente Mundo Verde Entre ou Cadastre-se Bem-vindo de volta Minha Conta Meus Pedidos Favoritos Sair Meus Favoritos 0 Meu Carrinho Buscar Insira seu CEP Alimentos Categorias Snacks Snacks Snacks Doces Snacks Salgados Pipocas Biscoitos Bolos Frutas Barras Barras Barras De Proteína Barras De Frutas Barras De Nuts Barras De Proteína Vegetal Barras De Cereais Doces Doces Doces E Caldas Diversas Pasta De Castanha Alfarroba Pasta De Amendoim Chocolate Doce De Leite Geleia Alimentação Infantil Alimentação Infantil Papinha Superfood Superfood Levedura Nutricional Linhaça Cúrcuma Cacau Chia Guaraná Maca Peruana Biomassa De Banana Verde Goji Berry Açúcar E Adoçantes Açúcar E Adoçantes Mel Adoçante Açúcar Granolas E Aveias Granolas E Aveias Aveia Granola Temperos E Especiarias Temperos E Especiarias Sal Temperos Prontos Especiarias Caldos Óleos E Vinagres Óleos E Vinagres Vinagre Ghee Óleos Vegetais Manteiga Vegetal Grãos E Cereais Grãos E Cereais Quinoa Outros Grãos Feijão Arroz Gergelim Soja Farinhas E Misturas Farinhas E Misturas Farinha Fibras Mistura Para Bolo Farinha Low Carb Tapioca Sopas E Molhos Sopas E Molhos Molhos Sopas Pastas E Patês Pães E Massas Pães E Massas Macarrão Torradas Pães Panetone Castanhas E Sementes Origem Vegetal Origem Vegetal Cogumelos Carnes E Queijos Vegetais Bebidas Categorias Chás Leites Vegetais Achocolatados Cafés Sucos Matchá Bebidas Gaseificadas Kombucha Bebidas Funcionais Bebidas Funcionais Bebida Funcional Bebidas Proteicas Bebidas Energeticas Bebidas Energeticas Energetico Natural Suplementos Categorias Própolis Antioxidantes Antioxidantes Cranberry Mix De Antioxidantes Coenzima Q10 Spirulina Chlorella Nac Goji Berry Luteína Licopeno Fitoesteróis Feno Grego Proteínas Proteínas Colágeno Whey Protein Proteína Vegetal Proteína Da Carne Albumina Termogênicos Ômegas Ômegas Ômega 3 Óleo De Peixe Óleo De Krill Ômega 3-6-9 Ômega 3 Vegetal Creatina Saúde Digestiva Saúde Digestiva Psyllium Enzimas Probióticos Prebióticos Quitosana Vitaminas Vitaminas Multivitamínico Vitamina B Vitamina D Vitamina C Betacaroteno Vitamina E Vitamina K Vitamina A Minerais Minerais Magnésio Ferro Outros Minerais Cálcio Zinco Zma Poliminerais Aminoácidos Aminoácidos Bcaa Triptofano Taurina Arginina Aminoácidos Essenciais - Eaas Beta-Alanina Carnitina Complexo De Aminoácidos Glutamina Óleos Óleos Óleo De Coco Óleo De Cártamo Óleo De Borragem E Prímula Tcm Óleo De Alho Outros Óleos Óleo De Linhaça Pré-Treino Carboidratos Carboidratos Gel De Carboidrato Palatinose Ribose Maltodextrina Dextrose Eletrólitos E Hidratação Cafeína Melatonina Saúde Da Pele E Articulações Saúde Da Pele E Articulações Lecitina De Soja Ácido Hialurônico Pós-Treino E Recuperação Shakes Nootrópicos Nutrição Clínica Nutrição Clínica Nutrição Especializada Nutrição Enteral Hipercalóricos Higiene E Beleza Categorias Corpo Corpo Cremes E Hidratantes Sabonetes Óleos Corporais Rosto Rosto Skincare Maquiagem Higiene Bucal Cabelos Cabelos Shampoo Condicionador Tratamento Capilar Desodorantes Perfumes Bem-Estar Categorias Aromaterapia Aromaterapia Difusor Óleo Essencial Óleo Vegetal Floral De Bach Garrafas E Acessórios Garrafas E Acessórios Garrafas Copos Colecionáveis Bolsas E Mochilas Pets Casa E Ambiente Casa E Ambiente Home Spray Panos De Cera Purificadores E Filtros Marcas GLP-1 Busque por Objetivos Green Friday Beauty Protein Fontivia Snack Proteicos Mundo Verde Panetone Mundo Verde Creatina 500g Quatro Magnésios Omix Fim de Ano Saudável Ver Tudo Proteinas Move Protein Neutro Fontívia 510G A partir de: R$ 248,00 R$ 223,00 -10% ou 3x de R$ 74,33 s/juros Fontivia Beauty Protein Verisol Iogurte Com Morango Fontívia 450G A partir de: R$ 192,00 R$ 172,90 -10% ou 3x de R$ 57,63 s/juros Proteinas Whey Protein Concentrado Gourmet Neutro Fontívia 450G A partir de: R$ 189,90 R$ 170,90 -10% ou 3x de R$ 56,97 s/juros Proteinas Po | Mundo Verde - A maior rede de produtos saudáveis do Brasil Seja um Franqueado Fale com Nutricionista Blog Receitas Encontre uma Loja Atendimento ao Cliente Entre ou Cadastre-se Bem-vindo de volta Minha Conta Meus Pedidos Favoritos Sair Meus Favoritos 0 Meu Carrinho Buscar Insira seu CEP Alimentos Categorias Snacks Snacks Snacks Doces Snacks Salgados Pipocas Biscoitos Bolos Frutas Barras Barras Barras De Proteína Barras De Frutas Barras De Nuts Barras De Proteína Vegetal Barras De Cereais Doces Doces Doces E Caldas Diversas Pasta De Castanha Alfarroba Pasta De Amendoim Chocolate Doce De Leite Geleia Alimentação Infantil Alimentação Infantil Papinha Superfood Superfood Levedura Nutricional Linhaça Cúrcuma Cacau Chia Guaraná Maca Peruana Biomassa De Banana Verde Goji Berry Açúcar E Adoçantes Açúcar E Adoçantes Mel Adoçante Açúcar Granolas E Aveias Granolas E Aveias Aveia Granola Temperos E Especiarias Temperos E Especiarias Sal Temperos Prontos Especiarias Caldos Óleos E Vinagres Óleos E Vinagres Vinagre Ghee Óleos Vegetais Manteiga Vegetal Grãos E Cereais Grãos E Cereais Quinoa Outros Grãos Feijão Arroz Gergelim Soja Farinhas E Misturas Farinhas E Misturas Farinha Fibras Mistura Para Bolo Farinha Low Carb Tapioca Sopas E Molhos Sopas E Molhos Molhos Sopas Pastas E Patês Pães E Massas Pães E Massas Macarrão Torradas Pães Panetone Castanhas E Sementes Origem Vegetal Origem Vegetal Cogumelos Carnes E Queijos Vegetais Bebidas Categorias Chás Leites Vegetais Achocolatados Cafés Suco",
    "paginas": [
     "https://www.mundoverde.com.br",
     "https://www.mundoverde.com.br/fale-conosco",
@@ -10393,7 +10325,7 @@
     "troca e devolução"
    ],
    "produtos_estimados": null,
-   "preco_mediano": 60.6,
+   "preco_mediano": 57.63,
    "maior_desconto": null,
    "sinais_digitais": [],
    "avisos": [],
@@ -10529,8 +10461,8 @@
    "divergencias": []
   },
   "erros": [],
-  "segundos": 13.9,
-  "gerado_em": "2026-12-05T10:41:38",
+  "segundos": 6.5,
+  "gerado_em": "2026-12-05T10:43:38",
   "id": "59",
   "mesmo_parceiro_que": "",
   "posicao_na_fila": 37
@@ -10548,50 +10480,30 @@
     "alternativas": [],
     "limpezas": []
    },
-   "status": "ok",
-   "motivo": "",
-   "url_final": "https://www.cvc.com.br/",
+   "status": "bloqueada",
+   "motivo": "o site recusou acesso automatizado (HTTP 403): proteção contra robôs, não contornamos",
+   "url_final": "https://www.cvc.com.br",
    "origem_do_site": "entrada",
-   "titulo": "CVC: Pacotes de Viagem, Passagens Aéreas e Hotéis",
-   "descricao": "Encontre pacotes de viagem, passagens aéreas e hotéis para destinos nacionais e internacionais na CVC. Parcele sua viagem e reserve com segurança.",
-   "texto": "CVC: Pacotes de Viagem, Passagens Aéreas e Hotéis Pular para o conteúdo Break Friday CVC: Viagens com até 60% OFF Aéreo Pacotes Hotéis Cruzeiros Ofertas Ver mais Mais produtos e serviços Aproveite toda experiência CVC Carros Carros para você aproveitar a viagem Seguro viagem Tranquilidade e segurança na viagem Ingressos Parques, museus, shows e muito mais Disney novo Pacotes especiais para se encantar Outras formas de viajar Circuitos Roteiro por várias cidades Ônibus Viaje curtindo vistas panorâmicas pelo mundo Não sabe por onde começar? Fale com nosso time de vendas que montamos a viagem pra você. Aéreo Pacotes Hotéis Cruzeiros Ofertas Ver mais Viagens incríveis são com a CVC Busque com a Lia Ida e volta 1 viajante - Econômica Origem Destino Ida Volta Ainda não defini a data Buscar voos Viagens incríveis são com a CVC Busque com a Lia Ida e volta 1 viajante - Econômica Origem Destino Ida Volta Ainda não defini a data Buscar voos APP CVC Saia na frente. Ofertas em primeira mão! Baixe na Google Play Baixe na App Store Baixe o APP Por que viajar com a CVC? A CVC é a maior operadora de turismo do Brasil e atua desde 1972, vendendo passagens aéreas, hotéis e pacotes de viagem para destinos nacionais e internacionais. São mais de 1.500 lojas físicas em todo o país, somadas ao atendimento no site e no aplicativo, com parcelamento e assistência antes, durante e depois da viagem. RA1000 reputação máxima no Reclame AQUI +15 Milhões de viagens realizadas pela CVC +1500 lojas físicas em todo país +50 anos maior operadora de turismo do Brasil Prefere planejar sua viagem em uma loja CVC? Fale com a loja mais perto de você Receba as ofertas de viagem da CVC por e-mail. Receba promoções, alertas de preço e destinos em alta direto no seu e-mail. Confira as políticas de privacidade Receber ofertas Perguntas frequentes sobre a CVC A CVC é uma empresa confiável? Sim. A CVC é a maior operadora de turismo do Brasil e atua desde 1972, com mais de 15 milhões de viagens realizadas. A empresa tem a reputação RA1000 no Reclame AQUI, selo concedido às marcas com os melhores índices de atendimento da plataforma, e oferece assistência antes, durante e depois da viagem pelo site, pelo aplicativo, pelo WhatsApp e nas lojas espalhadas pelo país. Como comprar uma viagem na CVC? Você pode comprar pelo site ou pelo aplicativo da CVC, buscando o destino e as datas da viagem, ou falar com um agente de viagem pelo site, pelo WhatsApp ou em uma loja CVC. Pelo aplicativo, há ofertas exclusivas em pacotes e passagens aéreas. Na loja, o agente ajuda a montar o roteiro e a escolher entre passagens, hotéis, pacotes e cruzeiros. Como encontrar uma loja CVC perto de mim? Use a busca \"Encontre a loja mais perto de você\" para ver as lojas mais próximas, com endereço e contato. As lojas CVC estão presentes em todo o Brasil, e nelas você pode planejar a viagem com um agente, tirar dúvidas e finalizar a compra. Quais são os canais oficiais de atendimento da CVC? A CVC atende pelo WhatsApp de segunda a sexta, das 8h às 18h, e aos sábados, domingos e feriados, das 10h às 18h. A Central de Atendimento (SAC) funciona pelo telefone 11 3003-9282, de segunda a sexta, das 9h às 20h, e aos sábados, das 9h às 16h. Também é possível falar com a CVC pelo aplicativo e nas lojas. Para sua segurança, faça compras e pagamentos apenas pelos canais oficiais divulgados no site da CVC. Como consultar minha reserva na CVC? Acesse \"Minhas viagens\" no site ou no aplicativo da CVC. Lá você encontra os detalhes da reserva e os documentos da viagem, e pode solicitar alterações ou cancelamentos. Se preferir, o atendimento da CVC também consulta a reserva pelo WhatsApp, pelo telefone ou nas lojas. Não achou o que procurava? Fale com a gente, vamos te ajudar ;) Atendimento por WhatsApp CVC Brasil [email protected] Seja um franqueado (abre em nova aba) Encontre uma loja CVC (abre em nova aba) Central de atendimento Central de relacionamento com o cliente 11 3003-9282 [email protected] (abre em nova aba) S | Política de Privacidade | CVC Pular para o conteúdo Break Friday CVC: Viagens com até 60% OFF Aéreo Pacotes Hotéis Cruzeiros Ofertas Ver mais Mais produtos e serviços Aproveite toda experiência CVC Carros Carros para você aproveitar a viagem Seguro viagem Tranquilidade e segurança na viagem Ingressos Parques, museus, shows e muito mais Disney novo Pacotes especiais para se encantar Outras formas de viajar Circuitos Roteiro por várias cidades Ônibus Viaje curtindo vistas panorâmicas pelo mundo Não sabe por onde começar? Fale com nosso time de vendas que montamos a viagem pra você. Aéreo Pacotes Hotéis Cruzeiros Ofertas Ver mais CVC Brasil [email protected] Seja um franqueado (abre em nova aba) Encontre uma loja CVC (abre em nova aba) Central de atendimento Central de relacionamento com o cliente 11 3003-9282 [email protected] (abre em nova aba) Segunda à Sexta: 09h às 20h Sábado das 09h às 16h Atendimento por WhatsApp (abre em nova aba) Termos Condições de uso do site (abre em nova aba) Condições gerais (abre em nova aba) Política de privacidade (abre em nova aba) Código de Conduta Ética (abre em nova aba) CVC Brasil [email protected] Seja um franqueado (abre em nova aba) Encontre uma loja CVC (abre em nova aba) Central de atendimento Central de relacionamento com o cliente 11 3003-9282 [email protected] (abre em nova aba) Segunda à Sexta: 09h às 20h Sábado das 09h às 16h Atendimento por WhatsApp (abre em nova aba) Termos Condições de uso do site (abre em nova aba) Condições g",
-   "paginas": [
-    "https://www.cvc.com.br/",
-    "https://www.cvc.com.br/landing/politica-de-privacidade",
-    "https://www.cvc.com.br/landing/politica-de-privacidade"
-   ],
+   "titulo": "",
+   "descricao": "",
+   "texto": "",
+   "paginas": [],
    "plataforma": "",
-   "pagamentos": [
-    "Pix"
-   ],
-   "marketing": [
-    "Google Tag Manager"
-   ],
-   "cnpjs": [
-    "10760260000119"
-   ],
+   "pagamentos": [],
+   "marketing": [],
+   "cnpjs": [],
    "emails": [],
-   "telefones": [
-    "1130039282"
-   ],
-   "whatsapp": true,
-   "redes": {
-    "facebook": "https://www.facebook.com/cvcviagens",
-    "instagram": "https://www.instagram.com/cvcviagens",
-    "x": "https://x.com/cvcviagens",
-    "linkedin": "https://www.linkedin.com/company/cvc",
-    "youtube": "https://www.youtube.com/cvcviagens"
-   },
-   "politicas": [
-    "privacidade",
-    "termos",
-    "contato"
-   ],
+   "telefones": [],
+   "whatsapp": false,
+   "redes": {},
+   "politicas": [],
    "produtos_estimados": null,
    "preco_mediano": null,
-   "maior_desconto": 60,
+   "maior_desconto": null,
    "sinais_digitais": [],
-   "avisos": [],
+   "avisos": [
+    "tentei https://cvc.com.br: bloqueada"
+   ],
    "categorias": [],
    "produtos_amostra": [],
    "preco_minimo": null,
@@ -10601,20 +10513,7 @@
    "chave_parceiro": "cvc.com.br"
   },
   "enriquecimento": {
-   "empresa": {
-    "cnpj": "10760260000119",
-    "razao_social": "CVC BRASIL OPERADORA E AGENCIA DE VIAGENS S.A.",
-    "nome_fantasia": "",
-    "situacao": "ATIVA",
-    "abertura": "2009-04-09",
-    "porte": "DEMAIS",
-    "mei": false,
-    "capital_social": 1755263700.0,
-    "atividade": "Agências de viagens",
-    "cidade": "SANTO ANDRE",
-    "uf": "SP",
-    "fonte": "BrasilAPI (base pública do CNPJ)"
-   },
+   "empresa": null,
    "dominio": null,
    "checagens": [],
    "reputacao": {
@@ -10637,77 +10536,20 @@
    "avisos": []
   },
   "avaliacao": {
-   "potencial": 56,
-   "risco": 15,
-   "confianca": 65,
-   "prioridade": "A",
-   "segmento": "E",
-   "segmento_motivo": "Operação grande: empresa de grande porte.",
-   "resumo": "Agências de viagens.",
+   "potencial": 0,
+   "risco": 0,
+   "confianca": 0,
+   "prioridade": "R",
+   "segmento": "L",
+   "segmento_motivo": "Sem dados: Long tail é só o padrão.",
+   "resumo": "ramo não identificado.",
    "voz_do_cliente": "Não verificada. Busca de reputação desligada.",
-   "vale_a_pena": "Sim, priorizar. Potencial 56/100 e risco 15/100. A favor: empresa de médio ou grande porte, capital social relevante, presença em várias redes.",
-   "quem_cuida": "Time Enterprise: executivo dedicado e especialista em integração.",
-   "trabalho": "Alto: plataforma não identificada, pode exigir integração por API; porte grande: personalização e retenção.",
-   "confiavel": "Sim, pelo que foi verificado. Pesa: sem política de troca ou devolução visível.",
-   "produtos": [
-    {
-     "produto": "API Appmax",
-     "porque": "Tem volume para rotear entre adquirentes; sem plataforma conhecida.",
-     "abordagem": "Chamar o time técnico e mapear o fluxo atual antes de propor."
-    },
-    {
-     "produto": "Link de pagamentos",
-     "porque": "Vende por rede social ou WhatsApp; sem plataforma conhecida.",
-     "abordagem": "Primeira venda no mesmo dia, sem precisar de site."
-    },
-    {
-     "produto": "Orquestração com retentativa e várias adquirentes",
-     "porque": "Tem volume para rotear entre adquirentes.",
-     "abordagem": "Conversa técnica sobre aprovação por rota e liquidação flexível."
-    }
-   ],
-   "sinais": [
-    {
-     "eixo": "potencial",
-     "descricao": "Presença em várias redes",
-     "peso": 8,
-     "evidencia": "facebook, instagram, x, linkedin, youtube",
-     "critico": false,
-     "fonte": ""
-    },
-    {
-     "eixo": "potencial",
-     "descricao": "Empresa de médio ou grande porte",
-     "peso": 18,
-     "evidencia": "BrasilAPI (base pública do CNPJ)",
-     "critico": false,
-     "fonte": ""
-    },
-    {
-     "eixo": "potencial",
-     "descricao": "Capital social relevante",
-     "peso": 10,
-     "evidencia": "R$ 1.755.263.700",
-     "critico": false,
-     "fonte": ""
-    },
-    {
-     "eixo": "risco",
-     "descricao": "Empresa ativa há mais de 5 anos",
-     "peso": -10,
-     "evidencia": "abertura em 2009-04-09",
-     "critico": false,
-     "fonte": ""
-    },
-    {
-     "eixo": "risco",
-     "descricao": "Sem política de troca ou devolução visível",
-     "peso": 10,
-     "evidencia": "links da página",
-     "critico": false,
-     "fonte": ""
-    }
-   ],
+   "vale_a_pena": "Ainda não dá para decidir: revisar à mão. O site recusou acesso automatizado (HTTP 403): proteção contra robôs, não contornamos.",
+   "quem_cuida": "Ninguém ainda: primeiro confirmar o endereço e o acesso.",
+   "trabalho": "Médio: sem acesso ao site, confirmar o endereço.",
+   "confiavel": "Não dá para afirmar: a loja não pôde ser analisada.",
+   "produtos": [],
+   "sinais": [],
    "origem": "regras",
    "comercial": {
     "o_que_vende": "",
@@ -10724,11 +10566,11 @@
    "divergencias": []
   },
   "erros": [],
-  "segundos": 1.9,
-  "gerado_em": "2026-12-05T10:41:26",
+  "segundos": 0.7,
+  "gerado_em": "2026-12-05T10:43:32",
   "id": "60",
   "mesmo_parceiro_que": "",
-  "posicao_na_fila": 39
+  "posicao_na_fila": 83
  },
  {
   "entrada": "fila.com.br",
@@ -10745,7 +10587,7 @@
    },
    "status": "ok",
    "motivo": "",
-   "url_final": "https://www.fila.com.br/",
+   "url_final": "https://www.fila.com.br",
    "origem_do_site": "entrada",
    "titulo": "Site Oficial FILA | Tênis, Roupas e Acessórios",
    "descricao": "Site oficial da FILA Brasil: tênis, roupas e acessórios com garantia de originalidade. Frete para todo o Brasil e parcelamento no cartão.",
@@ -10929,11 +10771,11 @@
    "divergencias": []
   },
   "erros": [],
-  "segundos": 1.4,
-  "gerado_em": "2026-12-05T10:41:27",
+  "segundos": 1.1,
+  "gerado_em": "2026-12-05T10:43:33",
   "id": "61",
   "mesmo_parceiro_que": "",
-  "posicao_na_fila": 9
+  "posicao_na_fila": 8
  },
  {
   "entrada": "HTTPS://WWW.TAGLIVROS.COM",
@@ -10947,12 +10789,12 @@
     "usuario": "",
     "alternativas": [],
     "limpezas": [
-     "corrigi digitação ou ofuscação"
+     "padronizei maiúsculas e minúsculas"
     ]
    },
    "status": "ok",
    "motivo": "",
-   "url_final": "https://taglivros.com/",
+   "url_final": "https://taglivros.com",
    "origem_do_site": "entrada",
    "titulo": "TAG Livros | Clube de Assinatura de Livros",
    "descricao": "A TAG é um Clube de Assinatura de Livros que envia, a cada mês, um livro surpresa. Conheça nossos kits e viva a experiência de um clube do livro!",
@@ -11137,11 +10979,11 @@
    "divergencias": []
   },
   "erros": [],
-  "segundos": 7.1,
-  "gerado_em": "2026-12-05T10:41:33",
+  "segundos": 6.1,
+  "gerado_em": "2026-12-05T10:43:39",
   "id": "62",
   "mesmo_parceiro_que": "",
-  "posicao_na_fila": 40
+  "posicao_na_fila": 39
  },
  {
   "entrada": "https://www.decolar.com/",
@@ -11247,8 +11089,8 @@
    "divergencias": []
   },
   "erros": [],
-  "segundos": 1.2,
-  "gerado_em": "2026-12-05T10:41:28",
+  "segundos": 0.8,
+  "gerado_em": "2026-12-05T10:43:34",
   "id": "63",
   "mesmo_parceiro_que": "",
   "posicao_na_fila": 84
@@ -11265,7 +11107,7 @@
     "usuario": "",
     "alternativas": [],
     "limpezas": [
-     "corrigi digitação ou ofuscação"
+     "padronizei maiúsculas e minúsculas"
     ]
    },
    "status": "ok",
@@ -11474,11 +11316,11 @@
    "divergencias": []
   },
   "erros": [],
-  "segundos": 4.7,
-  "gerado_em": "2026-12-05T10:41:32",
+  "segundos": 3.7,
+  "gerado_em": "2026-12-05T10:43:37",
   "id": "64",
   "mesmo_parceiro_que": "",
-  "posicao_na_fila": 26
+  "posicao_na_fila": 25
  },
  {
   "entrada": "https://www.beide.com.br/produto/12345",
@@ -11699,10 +11541,10 @@
   },
   "erros": [],
   "segundos": 3.0,
-  "gerado_em": "2026-12-05T10:41:31",
+  "gerado_em": "2026-12-05T10:43:37",
   "id": "65",
   "mesmo_parceiro_que": "",
-  "posicao_na_fila": 12
+  "posicao_na_fila": 11
  },
  {
   "entrada": "https://www.not-me.com.br/",
@@ -11719,7 +11561,7 @@
    },
    "status": "ok",
    "motivo": "",
-   "url_final": "https://not-me.com.br/",
+   "url_final": "https://not-me.com.br",
    "origem_do_site": "entrada",
    "titulo": "Not-Me Shoes - Fábrica Própria de Calçados Femininos",
    "descricao": "Conheça a Not-me! Moda feminina com sapatos exclusivos, bolsas e acessórios que combinam conforto e estilo. Transforme seus looks com Not-me!",
@@ -11764,7 +11606,7 @@
     "sobre",
     "privacidade"
    ],
-   "produtos_estimados": 1776,
+   "produtos_estimados": 1788,
    "preco_mediano": 569.0,
    "maior_desconto": 70,
    "sinais_digitais": [],
@@ -11820,7 +11662,7 @@
    "prioridade": "A",
    "segmento": "G",
    "segmento_motivo": "Já investe na venda on-line e ainda tem espaço para crescer.",
-   "resumo": "Fabricação de calçados de couro. Cerca de 1776 produtos.",
+   "resumo": "Fabricação de calçados de couro. Cerca de 1788 produtos.",
    "voz_do_cliente": "Não verificada. Busca de reputação desligada.",
    "vale_a_pena": "Sim, priorizar. Potencial 100/100 e risco 20/100. A favor: catálogo grande, investe em anúncios, ticket alto.",
    "quem_cuida": "Time Growth: prospecção ativa e acompanhamento para reter.",
@@ -11856,7 +11698,7 @@
      "eixo": "potencial",
      "descricao": "Catálogo grande",
      "peso": 25,
-     "evidencia": "cerca de 1776 produtos no sitemap",
+     "evidencia": "cerca de 1788 produtos no sitemap",
      "critico": false,
      "fonte": ""
     },
@@ -11941,11 +11783,11 @@
    "divergencias": []
   },
   "erros": [],
-  "segundos": 3.3,
-  "gerado_em": "2026-12-05T10:41:34",
+  "segundos": 2.7,
+  "gerado_em": "2026-12-05T10:43:39",
   "id": "66",
   "mesmo_parceiro_que": "",
-  "posicao_na_fila": 18
+  "posicao_na_fila": 17
  },
  {
   "entrada": "https://www.cbskateshop.com.br/",
@@ -12142,11 +11984,11 @@
    "divergencias": []
   },
   "erros": [],
-  "segundos": 1.9,
-  "gerado_em": "2026-12-05T10:41:34",
+  "segundos": 1.5,
+  "gerado_em": "2026-12-05T10:43:39",
   "id": "67",
   "mesmo_parceiro_que": "",
-  "posicao_na_fila": 57
+  "posicao_na_fila": 56
  },
  {
   "entrada": "HTTPS://WWW.NERDUNIVERSE.COM.BR",
@@ -12160,7 +12002,7 @@
     "usuario": "",
     "alternativas": [],
     "limpezas": [
-     "corrigi digitação ou ofuscação"
+     "padronizei maiúsculas e minúsculas"
     ]
    },
    "status": "ok",
@@ -12351,11 +12193,11 @@
    "divergencias": []
   },
   "erros": [],
-  "segundos": 2.8,
-  "gerado_em": "2026-12-05T10:41:36",
+  "segundos": 2.4,
+  "gerado_em": "2026-12-05T10:43:40",
   "id": "68",
   "mesmo_parceiro_que": "",
-  "posicao_na_fila": 23
+  "posicao_na_fila": 22
  },
  {
   "entrada": "HTTPS://WWW.BLACKLISTLOJA.COM.BR",
@@ -12369,7 +12211,7 @@
     "usuario": "",
     "alternativas": [],
     "limpezas": [
-     "corrigi digitação ou ofuscação"
+     "padronizei maiúsculas e minúsculas"
     ]
    },
    "status": "quebrada",
@@ -12459,8 +12301,8 @@
    "divergencias": []
   },
   "erros": [],
-  "segundos": 0.1,
-  "gerado_em": "2026-12-05T10:41:34",
+  "segundos": 0.0,
+  "gerado_em": "2026-12-05T10:43:39",
   "id": "69",
   "mesmo_parceiro_que": "",
   "posicao_na_fila": 85
@@ -12506,7 +12348,7 @@
    "redes": {},
    "politicas": [],
    "produtos_estimados": 800,
-   "preco_mediano": 134.08,
+   "preco_mediano": 133.44,
    "maior_desconto": 60,
    "sinais_digitais": [],
    "avisos": [],
@@ -12653,11 +12495,11 @@
    "divergencias": []
   },
   "erros": [],
-  "segundos": 1.3,
-  "gerado_em": "2026-12-05T10:41:35",
+  "segundos": 1.2,
+  "gerado_em": "2026-12-05T10:43:40",
   "id": "70",
   "mesmo_parceiro_que": "",
-  "posicao_na_fila": 56
+  "posicao_na_fila": 55
  },
  {
   "entrada": "https://www.maismu.com.br/",
@@ -12674,7 +12516,7 @@
    },
    "status": "ok",
    "motivo": "",
-   "url_final": "https://lojamaismu.com.br/",
+   "url_final": "https://lojamaismu.com.br",
    "origem_do_site": "entrada",
    "titulo": "Whey Protein, Creatina, Pré-Treino e Snacks | Mais Mu",
    "descricao": "É gostoso, é saudável, é Mais Mu. Temos os snacks, barras de proteína, wheys, creatinas e pré-treinos mais gostosos e saudáveis. Conheça os nossos produtos =)",
@@ -12887,11 +12729,11 @@
    "divergencias": []
   },
   "erros": [],
-  "segundos": 2.5,
-  "gerado_em": "2026-12-05T10:41:37",
+  "segundos": 2.3,
+  "gerado_em": "2026-12-05T10:43:41",
   "id": "71",
   "mesmo_parceiro_que": "",
-  "posicao_na_fila": 17
+  "posicao_na_fila": 16
  },
  {
   "entrada": "https://www.olicafes.com.br/",
@@ -12908,7 +12750,7 @@
    },
    "status": "ok",
    "motivo": "",
-   "url_final": "https://olicafes.com.br/",
+   "url_final": "https://olicafes.com.br",
    "origem_do_site": "entrada",
    "titulo": "Loja online de Oli Cafés",
    "descricao": "Compre produtos de Oli Cafés por internet. Temos cafés, tees e mais. Faça seu pedido e pague-o online.",
@@ -13071,11 +12913,11 @@
    "divergencias": []
   },
   "erros": [],
-  "segundos": 2.6,
-  "gerado_em": "2026-12-05T10:41:38",
+  "segundos": 2.1,
+  "gerado_em": "2026-12-05T10:43:42",
   "id": "72",
   "mesmo_parceiro_que": "",
-  "posicao_na_fila": 46
+  "posicao_na_fila": 44
  },
  {
   "entrada": "https://www.pipogourmet.com.br/?utm_source=instagram&utm_medium=bio&utm_campaign=bf26",
@@ -13088,7 +12930,9 @@
     "rede": "",
     "usuario": "",
     "alternativas": [],
-    "limpezas": []
+    "limpezas": [
+     "removi parâmetros de rastreio (utm_campaign, utm_medium, utm_source)"
+    ]
    },
    "status": "ok",
    "motivo": "",
@@ -13256,11 +13100,11 @@
    "divergencias": []
   },
   "erros": [],
-  "segundos": 2.2,
-  "gerado_em": "2026-12-05T10:41:38",
+  "segundos": 1.7,
+  "gerado_em": "2026-12-05T10:43:42",
   "id": "73",
   "mesmo_parceiro_que": "",
-  "posicao_na_fila": 45
+  "posicao_na_fila": 43
  },
  {
   "entrada": "https://www.philipmead.com.br/",
@@ -13452,11 +13296,11 @@
    "divergencias": []
   },
   "erros": [],
-  "segundos": 2.1,
-  "gerado_em": "2026-12-05T10:41:39",
+  "segundos": 2.0,
+  "gerado_em": "2026-12-05T10:43:42",
   "id": "74",
   "mesmo_parceiro_que": "",
-  "posicao_na_fila": 62
+  "posicao_na_fila": 60
  },
  {
   "entrada": "parafinesse.com/",
@@ -13473,7 +13317,7 @@
    },
    "status": "ok",
    "motivo": "",
-   "url_final": "https://www.parafinesse.com/",
+   "url_final": "https://www.parafinesse.com",
    "origem_do_site": "entrada",
    "titulo": "Parafinesse | Velas Artesanais",
    "descricao": "Descubra velas aromáticas artesanais, aromatizadores e presentes Parafinesse. Aromas que acolhem, decoram e transformam momentos. Enviamos para todo o Brasil.",
@@ -13651,11 +13495,11 @@
    "divergencias": []
   },
   "erros": [],
-  "segundos": 15.5,
-  "gerado_em": "2026-12-05T10:41:53",
+  "segundos": 14.9,
+  "gerado_em": "2026-12-05T10:43:56",
   "id": "75",
   "mesmo_parceiro_que": "",
-  "posicao_na_fila": 44
+  "posicao_na_fila": 42
  },
  {
   "entrada": "www.muskinha.com.br",
@@ -13849,11 +13693,11 @@
    "divergencias": []
   },
   "erros": [],
-  "segundos": 1.6,
-  "gerado_em": "2026-12-05T10:41:40",
+  "segundos": 1.2,
+  "gerado_em": "2026-12-05T10:43:43",
   "id": "76",
   "mesmo_parceiro_que": "",
-  "posicao_na_fila": 50
+  "posicao_na_fila": 49
  },
  {
   "entrada": "https://www.lustresgenesis.com.br/",
@@ -13957,7 +13801,7 @@
   },
   "erros": [],
   "segundos": 0.0,
-  "gerado_em": "2026-12-05T10:41:38",
+  "gerado_em": "2026-12-05T10:43:42",
   "id": "77",
   "mesmo_parceiro_que": "",
   "posicao_na_fila": 86
@@ -14181,11 +14025,11 @@
    "divergencias": []
   },
   "erros": [],
-  "segundos": 2.6,
-  "gerado_em": "2026-12-05T10:41:41",
+  "segundos": 2.4,
+  "gerado_em": "2026-12-05T10:43:44",
   "id": "78",
   "mesmo_parceiro_que": "",
-  "posicao_na_fila": 27
+  "posicao_na_fila": 26
  },
  {
   "entrada": "https://www.issonaoeumjogo.com/",
@@ -14202,7 +14046,7 @@
    },
    "status": "ok",
    "motivo": "",
-   "url_final": "https://issonaoeumjogo.com/",
+   "url_final": "https://issonaoeumjogo.com",
    "origem_do_site": "entrada",
    "titulo": "Isso Não É Um Jogo",
    "descricao": "Jogos de perguntas para casais, amigos, família e equipes. Conversas profundas, autoconhecimento e presentes que viram memória. 10% OFF com INTENSOS10.",
@@ -14393,11 +14237,11 @@
    "divergencias": []
   },
   "erros": [],
-  "segundos": 3.3,
-  "gerado_em": "2026-12-05T10:41:42",
+  "segundos": 2.5,
+  "gerado_em": "2026-12-05T10:43:45",
   "id": "79",
   "mesmo_parceiro_que": "",
-  "posicao_na_fila": 43
+  "posicao_na_fila": 41
  },
  {
   "entrada": "https://www.vegpet.com.br/",
@@ -14584,11 +14428,11 @@
    "divergencias": []
   },
   "erros": [],
-  "segundos": 2.7,
-  "gerado_em": "2026-12-05T10:41:42",
+  "segundos": 2.1,
+  "gerado_em": "2026-12-05T10:43:45",
   "id": "80",
   "mesmo_parceiro_que": "",
-  "posicao_na_fila": 63
+  "posicao_na_fila": 61
  },
  {
   "entrada": "www.happypi.com.br",
@@ -14766,11 +14610,11 @@
    "divergencias": []
   },
   "erros": [],
-  "segundos": 2.0,
-  "gerado_em": "2026-12-05T10:41:43",
+  "segundos": 1.7,
+  "gerado_em": "2026-12-05T10:43:46",
   "id": "81",
   "mesmo_parceiro_que": "",
-  "posicao_na_fila": 64
+  "posicao_na_fila": 62
  },
  {
   "entrada": "https://www.rennovaoficial.com/",
@@ -14996,11 +14840,11 @@
    "divergencias": []
   },
   "erros": [],
-  "segundos": 2.7,
-  "gerado_em": "2026-12-05T10:41:45",
+  "segundos": 1.7,
+  "gerado_em": "2026-12-05T10:43:47",
   "id": "82",
   "mesmo_parceiro_que": "",
-  "posicao_na_fila": 10
+  "posicao_na_fila": 9
  },
  {
   "entrada": "loja.goodvibres.com.br",
@@ -15141,11 +14985,11 @@
    "divergencias": []
   },
   "erros": [],
-  "segundos": 1.3,
-  "gerado_em": "2026-12-05T10:41:44",
+  "segundos": 1.6,
+  "gerado_em": "2026-12-05T10:43:47",
   "id": "83",
   "mesmo_parceiro_que": "",
-  "posicao_na_fila": 65
+  "posicao_na_fila": 63
  },
  {
   "entrada": "instagram.com/magazineluiza",
@@ -15274,11 +15118,11 @@
    "divergencias": []
   },
   "erros": [],
-  "segundos": 6.9,
-  "gerado_em": "2026-12-05T10:41:50",
+  "segundos": 1.1,
+  "gerado_em": "2026-12-05T10:43:47",
   "id": "84",
   "mesmo_parceiro_que": "",
-  "posicao_na_fila": 66
+  "posicao_na_fila": 64
  },
  {
   "entrada": "https://www.instagram.com/oboticario/",
@@ -15406,11 +15250,11 @@
    "divergencias": []
   },
   "erros": [],
-  "segundos": 1.5,
-  "gerado_em": "2026-12-05T10:41:45",
+  "segundos": 0.6,
+  "gerado_em": "2026-12-05T10:43:47",
   "id": "85",
   "mesmo_parceiro_que": "",
-  "posicao_na_fila": 67
+  "posicao_na_fila": 65
  },
  {
   "entrada": "@sallve",
@@ -15429,7 +15273,7 @@
    },
    "status": "ok",
    "motivo": "",
-   "url_final": "https://www.sallve.com.br/",
+   "url_final": "https://www.sallve.com.br",
    "origem_do_site": "palpite pelo nome, confirmado: o site aponta de volta para o perfil",
    "titulo": "Sallve - escute sua pele",
    "descricao": "Conversas sinceras, escolhas seguras e fórmulas incríveis. Mais do que produtos para a pele, a Sallve é um lugar que conecta pessoas, ideias e conteúdo sobre beleza.",
@@ -15627,11 +15471,11 @@
    "divergencias": []
   },
   "erros": [],
-  "segundos": 5.1,
-  "gerado_em": "2026-12-05T10:41:50",
+  "segundos": 4.1,
+  "gerado_em": "2026-12-05T10:43:51",
   "id": "86",
   "mesmo_parceiro_que": "28",
-  "posicao_na_fila": 16
+  "posicao_na_fila": 15
  },
  {
   "entrada": "atendimento@insiderstore.com.br",
@@ -15839,11 +15683,11 @@
    "divergencias": []
   },
   "erros": [],
-  "segundos": 3.9,
-  "gerado_em": "2026-12-05T10:41:05",
+  "segundos": 4.0,
+  "gerado_em": "2026-12-05T10:43:05",
   "id": "87",
   "mesmo_parceiro_que": "15",
-  "posicao_na_fila": 21
+  "posicao_na_fila": 20
  },
  {
   "entrada": "KABUM.COM.BR/?utm_source=google&utm_medium=cpc",
@@ -16000,10 +15844,10 @@
   },
   "erros": [],
   "segundos": 0.3,
-  "gerado_em": "2026-12-05T10:40:56",
+  "gerado_em": "2026-12-05T10:42:55",
   "id": "88",
   "mesmo_parceiro_que": "3",
-  "posicao_na_fila": 60
+  "posicao_na_fila": 59
  },
  {
   "entrada": "https://www.petz.com.br/cachorro/racao",
@@ -16104,11 +15948,11 @@
    "divergencias": []
   },
   "erros": [],
-  "segundos": 0.4,
-  "gerado_em": "2026-12-05T10:41:54",
+  "segundos": 0.2,
+  "gerado_em": "2026-12-05T10:43:56",
   "id": "89",
   "mesmo_parceiro_que": "39",
-  "posicao_na_fila": 79
+  "posicao_na_fila": 77
  },
  {
   "entrada": "netshoes.com.br/",
@@ -16125,7 +15969,7 @@
    },
    "status": "bloqueada",
    "motivo": "o site recusou acesso automatizado (HTTP 403): proteção contra robôs, não contornamos",
-   "url_final": "https://www.netshoes.com.br/",
+   "url_final": "https://www.netshoes.com.br",
    "origem_do_site": "entrada",
    "titulo": "",
    "descricao": "",
@@ -16209,11 +16053,11 @@
    "divergencias": []
   },
   "erros": [],
-  "segundos": 0.6,
-  "gerado_em": "2026-12-05T10:41:54",
+  "segundos": 0.3,
+  "gerado_em": "2026-12-05T10:43:56",
   "id": "90",
   "mesmo_parceiro_que": "11",
-  "posicao_na_fila": 71
+  "posicao_na_fila": 69
  },
  {
   "entrada": "https://123importados.com",
@@ -16230,7 +16074,7 @@
    },
    "status": "quebrada",
    "motivo": "o domínio redireciona para outro site sem relação com a loja (novelinhas.tv): a loja não está mais neste endereço",
-   "url_final": "https://novelinhas.tv/",
+   "url_final": "https://novelinhas.tv",
    "origem_do_site": "entrada",
    "titulo": "",
    "descricao": "",
@@ -16316,8 +16160,8 @@
    "divergencias": []
   },
   "erros": [],
-  "segundos": 2.3,
-  "gerado_em": "2026-12-05T10:41:47",
+  "segundos": 1.4,
+  "gerado_em": "2026-12-05T10:43:48",
   "id": "91",
   "mesmo_parceiro_que": "",
   "posicao_na_fila": 87
@@ -16423,7 +16267,7 @@
   },
   "erros": [],
   "segundos": 0.0,
-  "gerado_em": "2026-12-05T10:41:47",
+  "gerado_em": "2026-12-05T10:43:47",
   "id": "92",
   "mesmo_parceiro_que": "",
   "posicao_na_fila": 88
@@ -16529,7 +16373,7 @@
   },
   "erros": [],
   "segundos": 0.0,
-  "gerado_em": "2026-12-05T10:41:47",
+  "gerado_em": "2026-12-05T10:43:47",
   "id": "93",
   "mesmo_parceiro_que": "",
   "posicao_na_fila": 89
@@ -16635,7 +16479,7 @@
   },
   "erros": [],
   "segundos": 0.0,
-  "gerado_em": "2026-12-05T10:41:48",
+  "gerado_em": "2026-12-05T10:43:47",
   "id": "94",
   "mesmo_parceiro_que": "",
   "posicao_na_fila": 90
@@ -16741,7 +16585,7 @@
   },
   "erros": [],
   "segundos": 0.0,
-  "gerado_em": "2026-12-05T10:41:48",
+  "gerado_em": "2026-12-05T10:43:47",
   "id": "95",
   "mesmo_parceiro_que": "",
   "posicao_na_fila": 91
@@ -16759,9 +16603,9 @@
     "alternativas": [],
     "limpezas": []
    },
-   "status": "quebrada",
-   "motivo": "o servidor recusou ou derrubou a conexão",
-   "url_final": "https://gelniche.com.br",
+   "status": "erro",
+   "motivo": "certificado de segurança inválido",
+   "url_final": "https://www.gelniche.com.br",
    "origem_do_site": "entrada",
    "titulo": "",
    "descricao": "",
@@ -16782,7 +16626,7 @@
    "sinais_digitais": [],
    "avisos": [
     "tentei https://gelniche.com.br: quebrada",
-    "tentei https://www.gelniche.com.br: quebrada",
+    "tentei https://www.gelniche.com.br: erro",
     "tentei http://gelniche.com.br: quebrada"
    ],
    "categorias": [],
@@ -16806,7 +16650,7 @@
     "positivas_pct": null,
     "temas_negativos": [],
     "temas_positivos": [],
-    "resumo": "",
+    "resumo": "Busca de reputação desligada.",
     "fontes": [],
     "canais": [],
     "tendencia": "sem dados",
@@ -16824,8 +16668,8 @@
    "segmento": "L",
    "segmento_motivo": "Sem dados: Long tail é só o padrão.",
    "resumo": "ramo não identificado.",
-   "voz_do_cliente": "Não verificada.",
-   "vale_a_pena": "Ainda não dá para decidir: revisar à mão. O servidor recusou ou derrubou a conexão.",
+   "voz_do_cliente": "Não verificada. Busca de reputação desligada.",
+   "vale_a_pena": "Ainda não dá para decidir: revisar à mão. Certificado de segurança inválido.",
    "quem_cuida": "Ninguém ainda: primeiro confirmar o endereço e o acesso.",
    "trabalho": "Médio: sem acesso ao site, confirmar o endereço.",
    "confiavel": "Não dá para afirmar: a loja não pôde ser analisada.",
@@ -16847,8 +16691,8 @@
    "divergencias": []
   },
   "erros": [],
-  "segundos": 1.7,
-  "gerado_em": "2026-12-05T10:41:49",
+  "segundos": 1.4,
+  "gerado_em": "2026-12-05T10:43:49",
   "id": "96",
   "mesmo_parceiro_que": "",
   "posicao_na_fila": 92
@@ -16953,8 +16797,8 @@
    "divergencias": []
   },
   "erros": [],
-  "segundos": 0.2,
-  "gerado_em": "2026-12-05T10:41:49",
+  "segundos": 0.1,
+  "gerado_em": "2026-12-05T10:43:48",
   "id": "97",
   "mesmo_parceiro_que": "",
   "posicao_na_fila": 93
@@ -17060,7 +16904,7 @@
   },
   "erros": [],
   "segundos": 0.0,
-  "gerado_em": "2026-12-05T10:41:49",
+  "gerado_em": "2026-12-05T10:43:48",
   "id": "98",
   "mesmo_parceiro_que": "",
   "posicao_na_fila": 94
@@ -17076,7 +16920,9 @@
     "rede": "",
     "usuario": "",
     "alternativas": [],
-    "limpezas": []
+    "limpezas": [
+     "removi parâmetros de rastreio (utm_source)"
+    ]
    },
    "status": "quebrada",
    "motivo": "o domínio não existe ou não resolve (DNS)",
@@ -17166,7 +17012,7 @@
   },
   "erros": [],
   "segundos": 0.0,
-  "gerado_em": "2026-12-05T10:41:49",
+  "gerado_em": "2026-12-05T10:43:48",
   "id": "99",
   "mesmo_parceiro_que": "",
   "posicao_na_fila": 95
@@ -17384,10 +17230,10 @@
    "divergencias": []
   },
   "erros": [],
-  "segundos": 2.9,
-  "gerado_em": "2026-12-05T10:41:52",
+  "segundos": 1.5,
+  "gerado_em": "2026-12-05T10:43:50",
   "id": "100",
   "mesmo_parceiro_que": "",
-  "posicao_na_fila": 20
+  "posicao_na_fila": 19
  }
 ]
