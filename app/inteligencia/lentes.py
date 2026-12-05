@@ -9,7 +9,7 @@ from .provas import empresa_vigente
 ENTERPRISE = {"VTEX", "Salesforce Commerce Cloud"}
 PRONTAS = {"Shopify", "Nuvemshop", "Tray", "Loja Integrada", "Wake", "Bagy", "WooCommerce", "Magento", "Yampi", "CartPanda", "Wix"}
 DIGITAIS = {"Hotmart", "Kiwify", "Eduzz", "Monetizze", "Braip"}
-TICKET_BAIXO, TICKET_ALTO = 80, 400  # em reais, sobre o preço típico (mediano) lido no site
+TICKET_BAIXO, TICKET_ALTO = 100, 300  # em reais, sobre o preço típico (mediano) lido no site; os mesmos cortes do fit
 CATALOGO_GRANDE = 1000
 
 
@@ -32,7 +32,7 @@ def ticket(c: Coleta) -> str:
     """"baixo", "médio", "alto" ou "" quando o site não mostrou preço."""
     if not c.preco_mediano:
         return ""
-    return "baixo" if c.preco_mediano < TICKET_BAIXO else "alto" if c.preco_mediano > TICKET_ALTO else "médio"
+    return "baixo" if c.preco_mediano < TICKET_BAIXO else "alto" if c.preco_mediano >= TICKET_ALTO else "médio"
 
 
 def _volume_alto(c: Coleta, e: Enriquecimento) -> bool:

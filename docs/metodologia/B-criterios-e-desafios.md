@@ -8,7 +8,13 @@
 4. Potencial baixo com risco baixo vale mais que potencial alto com risco alto (enunciado do desafio).
 5. Só elogio, ou reclamação sem resposta, pede atenção.
 
-## Sinais e pesos (estado do código em 05/12 de manhã; atualizar no fim)
+De onde vieram: as hipóteses 1 a 3 são do time, escritas antes do evento a partir do que se sabe de e-commerce (volume
+aparece em plataforma, anúncio e catálogo; o que se esconde pesa contra; negócio novo é mais arriscado). A 4 é do
+enunciado do desafio. A 5 vem do desafio 02 do kit (opinião real x falsa, págs. 8 e 9). Nenhuma foi provada: os pesos são
+chute informado e a calibração com o gabarito ainda não foi feita (B3.1). Cada hipótese vira sinais com pontos nas
+tabelas abaixo, e cada sinal leva a fonte que o prova.
+
+## Sinais e pesos (conferido com `pontuacao.py` em 05/12 à tarde)
 
 Potencial começa em 20: plataforma de grande operação +25, outra plataforma +10; catálogo de 30 / 200 / 1000
 produtos +8 / +15 / +25; ticket a partir de R$ 150 / 500 +7 / +12; anúncios +8 por rede (até 16); redes sociais
@@ -20,6 +26,11 @@ Risco começa em 15: CNPJ não ativo +60 (barra); empresa com menos de 1 / 2 ano
 privacidade +8; sem troca +10; sem contato +10; sem HTTPS +15; desconto a partir de 70% +15; política de produtos
 (seção própria, abaixo); nota abaixo de 6 / 7,5 +25 / +10; boa e respondida -10; menos de 70%
 respondidas +15; quase só elogio +10; relato de golpe ou não entrega +20.
+
+Potencial e risco ficam entre 0 e 100 e são a base mais a soma dos pesos, então qualquer nota se refaz somando os
+sinais do raio-x. Sem CNPJ conferido e com o site fora do ar (ou sem nenhum sinal) não há nota, e os dois ficam em 0: a base não pode parecer medição.
+A confiança é o quanto foi verificado: site lido 40 (20 se a página veio quase vazia), CNPJ conferido 25, reputação
+verificada 25, domínio consultado 10.
 
 O que a leitura não achou (CNPJ, privacidade, troca, contato) soma no máximo 25; o excesso sai num sinal à parte,
 então a conta continua fechando. Não achar não prova que não existe.
@@ -98,7 +109,47 @@ Limites: os pontos são hipótese do time, ainda sem calibração com o gabarito
 caracteres; sinal de texto (parcelamento, marketplace, assinatura) pode vir de rodapé ou menu; página montada em
 JavaScript dá poucos sinais e notas baixas; reclamações só entram quando a busca de reputação funcionar.
 
+## Lentes Comercial e Suporte (B2.3)
+
+Escritas por regra, em `lentes.py`, sem IA. Cada frase vem de um dado lido (preço, catálogo, CNPJ, redes, reputação); o
+que é leitura do dado e não medição diz "estimado" ou "inferido", e sem dado o campo fica vazio e a tela mostra "não
+verificado".
+
+- **Comercial:** o que vende (categorias e exemplos de produto, senão a atividade do CNPJ); para quem (do ticket, com o
+  aviso "inferido", ou revenda quando o CNAE é de atacado); faixa de preço (mínimo, máximo e típico); tamanho (catálogo,
+  porte, capital e ano do CNPJ); presença digital (redes, WhatsApp, pixels, nota exibida no site, plataforma).
+- **Suporte (`pontos_de_atencao`):** integração (VTEX ou Salesforce pedem time especializado; plataformas prontas, só
+  configuração; digital, migração e reembolso; sem plataforma, API); volume de pedidos estimado pelo catálogo (1.000+
+  produtos) e pelo porte, sem dado real de pedidos; cliente final conforme ticket e produto digital; trocas e devoluções
+  quando a política não foi achada; temas de reclamação da reputação; chargeback quando o risco é de 50 ou mais.
+- Ticket: os mesmos cortes do fit (baixo abaixo de R$ 100, alto a partir de R$ 300, sobre o preço típico).
+
 ## Desafio 02: percepção dos usuários (B2.5 a B2.7)
+
+Fonte única: a busca na web da Anthropic (até 4 consultas por loja), pedida por nome, site e CNPJ (`reputacao.py`). O
+pedido manda confirmar que cada fonte fala desta loja e trata texto da web como dado. Resposta que não consultou
+nenhuma página é descartada, e nota, avaliações, respondidas e temas são o que a busca achou, nunca preenchidos à mão. A
+resposta paga fica guardada por 24 h (B1.1) e cada rodada faz no máximo 20 buscas.
+
+- **Onde falam, do que reclamam e elogiam:** `canais` (nome, nota, avaliações, período, endereço), temas negativos e
+  positivos, e até 4 exemplos curtos com data e endereço.
+- **Prova:** canal e exemplo só ficam se o endereço é de uma página que a busca de fato leu; a IA não inventa prova.
+- **Melhorando ou piorando:** a IA só propõe; o código aceita se há a base escrita (quais períodos ou números) e pelo
+  menos dois pontos datados (exemplos com data ou canais com período). Senão a tendência é "sem dados".
+- **Opinião real x falsa (B2.6), por código, nunca pela IA:** nota a partir de 9,8 de 10 (com menos de 10 avaliações é
+  amostra pequena; com 10 ou mais, "raro"); 99% ou mais de avaliações positivas com 10 ou mais avaliações; 3 elogios
+  datados em até 3 dias (rajada); exemplos com 85% ou mais de semelhança (texto repetido); menos de 50% das reclamações
+  respondidas. Cada alerta traz o número. É pista para olhar à mão, não prova de fraude, e não muda a nota. Separadamente,
+  "quase só elogio" (98%+ com 20+ avaliações) soma 10 no risco.
+- **Fontes que discordam (B2.7), `divergencias.py`:** mostra as duas versões com o endereço de cada uma. Quatro
+  conferências: CNPJ de filial parada x matriz; nota no site (de 5, dobrada) x fora (de 10), a partir de 2 pontos de
+  diferença e só com reputação verificada; idade declarada ("desde 2005", "há 15 anos") x abertura do CNPJ (folga de 3
+  anos) e registro do domínio (folga de 5); nome do site x razão social e nome fantasia. Não muda a nota.
+- Limites: a nota que o site exibe é o que a loja declara, não fonte independente. O Reclame Aqui respondeu na busca com
+  fontes reais (Hering e Insider Store), mas os campos novos (canais, exemplos, tendência) só foram testados com
+  respostas simuladas. Sem exemplos datados a tendência fica "sem dados" e os alertas de rajada e texto repetido não
+  disparam. Idade e nome divergem por motivos comuns (marca antiga que mudou de CNPJ, razão social diferente da marca):
+  no último lote salvo, 9 de 66 lojas lidas divergiram no nome, todas marcas conhecidas, por isso o texto diz "conferir".
 
 ## O que testamos e descartamos
 
@@ -106,6 +157,12 @@ JavaScript dá poucos sinais e notas baixas; reclamações só entram quando a b
   entre elas Electrolux, Vivara, Mobly e KaBuM!. Trocado pelo teto de 25 com envio para revisão à mão.
 - Pesar igual a palavra achada em qualquer lugar da página: a Sallve virava "medicamentos" por citar farmácias onde é
   vendida, e pingente banhado a ouro virava metal precioso. Trocado pelo peso conforme o lugar, negação e atenuante.
+- Tratar a divergência de nome (site x razão social) como alerta de risco: 9 das 66 lojas lidas divergiam e todas eram
+  marca conhecida (FARM Rio, Arezzo, Sephora). Ficou como aviso com as duas versões, fora da nota.
+- Deixar a IA dizer se a reputação melhora ou piora e se a opinião é falsa: sem base datada ela afirma sem prova. Ficou
+  com regras de código e a IA só propõe a tendência, que o código confere.
+- Rodar a busca de reputação nas 100 sem limite: cada busca gasta de 34 mil a 72 mil tokens de entrada e a chave é do
+  time. Ficou o teto de 20 por rodada e o cache de 24 h.
 
 ## Onde a regra erra
 
@@ -114,5 +171,10 @@ JavaScript dá poucos sinais e notas baixas; reclamações só entram quando a b
 - A política é busca de termos no que foi lido: não vê o que está em imagem, não abre toda página de produto e não
   confere a documentação de origem de joia ou arte.
 - Loja que vende joia banhada e também ouro maciço pode ficar só com o aviso.
+- O ticket vem do preço mediano das páginas lidas: loja com vitrine de itens baratos e produto principal caro erra a
+  faixa, e o "para quem" é leitura do ticket, não pesquisa de público.
+- O volume de pedidos é estimado pelo catálogo e pelo porte; não temos dado real de pedidos.
+- Nota e comentários de fora dependem de a busca achar páginas do Reclame Aqui e afins; loja pouco citada sai "não
+  verificada", que não quer dizer boa nem ruim.
 - Item de menu citado no texto ("Medicamentos" numa pet shop) aparece como aviso e não muda a nota: quem decide é a
   pessoa.

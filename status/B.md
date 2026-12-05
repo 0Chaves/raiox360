@@ -44,7 +44,11 @@ Feito:
   "há 15 anos") x abertura do CNPJ e registro do domínio, e nome do site x razão social. Não mexe na nota. Sobre o último lote
   salvo (sem rede): em 66 lojas lidas, 3 de idade, 9 de nome e 1 de CNPJ; os 9 de nome são marca diferente da razão social
   (Farm Rio, Arezzo, Melissa, Sephora...) e o texto já diz "conferir". Nota do site x fora só aparece com reputação verificada.
-Fazendo: nada em andamento. Próximo: B2.8 (metodologia do B). B2.2 fica com a sessão na nuvem. O B1.2 (medir 5 leads)
+- B2.8: `docs/metodologia/B-criterios-e-desafios.md` com hipóteses e origem, sinais e pesos conferidos com o código, confiança,
+  prioridade, política, fit, lentes Comercial e Suporte (B2.3), percepção (B2.5 a B2.7), o que descartamos e onde a regra
+  erra. **A seção "Squad" está vazia: é do B2.2 (sessão na nuvem).** Acertei também o corte de ticket das lentes para os
+  mesmos R$ 100 e R$ 300 do fit.
+Fazendo: nada em andamento. Próximo: B3.1 (gabarito) quando o B2.2 entrar. B2.2 fica com a sessão na nuvem. O B1.2 (medir 5 leads)
 espera o limite da chave.
 Recebi do C: 44 de 70 lojas viraram Enterprise e muitas saem com potencial 100 e risco 5. A regra de squad é o B2.2 (sessão
 na nuvem); os pesos eu confiro depois, no B3.1.
