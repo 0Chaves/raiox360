@@ -9,8 +9,9 @@ Atualizado: 05/12, A1.2 concluído
      dono. O 22 hoje é um site tailandês de apostas. Agora saem "quebrada", com o destino no motivo.
    - id 77 (lustresgenesis): agora "quebrada" (DNS aponta para IP reservado), não "rede interna".
    - issonaoeumjogo, vegpet e happypi: eram "bloqueada" por 429 passageiro; agora "ok".
-2. **As 26 bloqueadas foram conferidas no navegador.** 23 abrem num navegador comum e só recusam acesso automatizado;
-   Centauro, Leroy Merlin e Decolar bloqueiam até o navegador (Access Denied ou CAPTCHA DataDome). Não contornamos.
+2. **As 26 bloqueadas foram conferidas no navegador.** 22 linhas abrem num navegador comum e só recusam acesso
+   automatizado; 3 (Centauro, Leroy Merlin, Decolar) bloqueiam até o navegador (Access Denied ou CAPTCHA DataDome);
+   1 (Petlove `/feminino/novidades`) é página que não existe (404 no navegador). Não contornamos.
    Sugestão para a tela e a planilha: mostrar como "revisar à mão" com o motivo, que agora diz isso:
    "o site recusou acesso automatizado (HTTP 403): proteção contra robôs, não contornamos".
 3. **Os 2 perfis de Instagram (Magalu e Boticário) seguem "sem_site"**, mas o motivo agora diz qual é o site provável e
