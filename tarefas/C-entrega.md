@@ -11,7 +11,7 @@
 ## Etapa 0 · Preparar (até 10:15)
 
 - [ ] **C0.1** Clonar, rodar os testes e configurar `git config user.name` e `user.email` do Alexandre.
-- [ ] **C0.2** Baixar a planilha pelo link da página 18 do kit, salvar como `dados/urls.csv`, commit e push. Os outros dois dependem disso.
+- [x] **C0.2** Baixar a planilha pelo link da página 18 do kit, salvar como `dados/urls.csv`, commit e push. Os outros dois dependem disso.
 - [ ] **C0.3** Fazer ao mentor as perguntas de `docs/PLANO.md` e anotar as respostas em `status/C.md`.
 
 ## Etapa 1 · As 100 rodando (10:15 a 11:15)
