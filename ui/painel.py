@@ -14,6 +14,7 @@ from app.modelos import NOMES_SEGMENTO, RaioX
 from app.pipeline import analisar
 from app.relatorio import PRIORIDADES, alerta_de_risco, evidencias, lente_comercial, linha, lugar_na_fila, nome_da_loja, ordenar
 from scripts.lote import rodar
+from ui import criterios
 
 st.set_page_config(page_title="RaioX360", layout="wide")
 st.title("RaioX360: raio-x de leads")
@@ -211,7 +212,7 @@ def lugar_texto(lugar: dict) -> str:
     return texto
 
 
-ao_vivo, uma, varias = st.tabs(["Ao vivo", "Uma loja", "Lote"])
+ao_vivo, uma, varias, regras = st.tabs(["Ao vivo", "Uma loja", "Lote", "Critérios"])
 with ao_vivo:
     base = fila_das_100()
     st.caption(f"Cole até 10 entradas, uma por linha. Cada uma é comparada com a fila do último lote ({len(base)} linhas)."
@@ -294,3 +295,22 @@ with varias:
         escolha = st.selectbox("Abrir uma loja", range(len(resultados)), format_func=lambda i: nome_da_loja(resultados[i])[:80])
         if st.toggle("Mostrar o raio-x completo"):
             mostrar(resultados[escolha])
+
+with regras:
+    st.markdown(f"**Como a nota é calculada.** O código soma os pontos (sem IA): o potencial começa em "
+                f"{criterios.BASE['potencial']} e o risco em {criterios.BASE['risco']}, e cada nota fica entre 0 e 100.")
+    st.subheader("Potencial")
+    st.dataframe(pd.DataFrame(criterios.tabela("potencial")), hide_index=True)
+    st.subheader("Risco")
+    st.dataframe(pd.DataFrame(criterios.tabela("risco")), hide_index=True)
+    st.caption(criterios.NAO_ACHADO)
+    st.subheader("Prioridade (nesta ordem)")
+    st.dataframe(pd.DataFrame(criterios.PRIORIDADE, columns=["prioridade", "quando"]), hide_index=True)
+    st.subheader("Verificado %")
+    st.dataframe(pd.DataFrame(criterios.VERIFICADO, columns=["o que foi conferido", "pontos"]), hide_index=True)
+    st.subheader("No último lote das 100")
+    if base_regras := fila_das_100():
+        st.caption("Quantas lojas tiveram cada sinal, com os pontos que ele somou. Sai dos sinais gravados em cada raio-x.")
+        st.dataframe(pd.DataFrame(criterios.no_lote(base_regras)), hide_index=True)
+    else:
+        st.caption("Sem lote das 100 em saida/: rode o lote para ver quantas lojas tiveram cada sinal.")

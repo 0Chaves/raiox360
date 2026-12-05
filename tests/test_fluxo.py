@@ -208,6 +208,23 @@ def test_tela_do_lote_mostra_a_empresa(loja):
     assert list(linha(a))[:3] == ["posição na fila", "id", "loja"]
 
 
+def test_aba_de_criterios_espelha_a_pontuacao():
+    from pathlib import Path
+
+    from streamlit.testing.v1 import AppTest
+    from ui import criterios
+
+    codigo = (Path(__file__).resolve().parent.parent / "app" / "inteligencia" / "pontuacao.py").read_text(encoding="utf-8")
+    sumidos = [c for _, c, _, _ in criterios.CRITERIOS if c not in codigo]
+    assert not sumidos, f"critérios que não existem mais em pontuacao.py: {sumidos}"
+    a, b = _raio("1", "A", 90), _raio("2", "A", 90, parceiro="1")
+    for r in (a, b):
+        r.avaliacao.sinais = [Sinal(eixo="potencial", descricao="Plataforma de grande operação (VTEX)", peso=25, evidencia="código")]
+    assert criterios.no_lote([a, b]) == [{"eixo": "potencial", "sinal": "Plataforma de grande operação", "pontos": "+25", "lojas": 1}]
+    tela = AppTest.from_file("../ui/painel.py", default_timeout=30).run()
+    assert not tela.exception and "Critérios" in {t.label for t in tela.tabs}
+
+
 def test_pipeline_e_cache(loja):
     primeiro = analisar(loja)
     assert primeiro.coleta.status == "ok" and not primeiro.erros
