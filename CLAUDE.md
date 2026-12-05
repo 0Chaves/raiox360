@@ -54,11 +54,16 @@ Precisa de mudança no arquivo de outro? Escreva o pedido em `status/<sua letra>
 
 ## Git (todos na `main`)
 
-1. `git pull --rebase`
+1. `git pull --rebase --autostash`
 2. Faça uma mudança pequena nos seus arquivos.
 3. `python -m pytest -q` precisa passar (use o Python do `.venv`).
-4. `git add` só nos seus arquivos, depois `git commit -m "A: [A1.2] o que mudou"`.
-5. `git pull --rebase` e `git push`. Nunca use `--force`.
+4. Antes de commitar, puxe de novo (`git pull --rebase --autostash`) e confira se há conflito: `git status -sb` sem
+   arquivo "unmerged", `git diff --check` sem marcadores `<<<<<<<` e `git stash list` vazio. Veja o que entrou
+   (`git log --stat` dos commits novos e `status/`). Se mexeram nos arquivos que você vai commitar, ou num arquivo
+   compartilhado, olhe a sobreposição e rode os testes de novo. Em conflito, junte os dois trabalhos sem apagar o do
+   outro; se não der, pare e avise a pessoa.
+5. `git add` só nos seus arquivos, depois `git commit -m "A: [A1.2] o que mudou"`.
+6. `git pull --rebase` e `git push`. Nunca use `--force`.
 
 Suba pelo menos a cada 30 minutos. Depois de cada pull, leia `status/`.
 
