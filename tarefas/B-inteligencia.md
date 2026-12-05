@@ -30,7 +30,7 @@
 - [x] **B2.4** Prova: todo sinal que forma nota ou alerta com `fonte` preenchida (usa `evidencias` do A).
 - [x] **B2.5** Desafio 02: `canais`, temas, `tendencia` com a base, `exemplos` curtos com data e endereço. Sem dado datado: "sem dados".
 - [x] **B2.6** Opinião real x falsa em `alertas_autenticidade`: só nota máxima, rajada de elogios, texto repetido, reclamação sem resposta.
-- [ ] **B2.7** `divergencias`: nota no site x fora, nome ou idade declarados x CNPJ e domínio. Mostrar as duas versões.
+- [x] **B2.7** `divergencias`: nota no site x fora, nome ou idade declarados x CNPJ e domínio. Mostrar as duas versões.
 - [ ] **B2.8** Escrever `docs/metodologia/B-criterios-e-desafios.md`: hipóteses e de onde vieram, tabela de sinais e pesos, prioridade, squad, fit e percepção.
 
 ## Etapa 3 · Qualidade e ao vivo (13:00 a 13:45)

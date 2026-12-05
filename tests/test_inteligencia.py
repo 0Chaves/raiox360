@@ -607,3 +607,44 @@ def test_autenticidade_reclamacao_sem_resposta_e_ia_nao_define_alerta():
     achado = json.dumps({"verificada": True, "resumo": "r", "alertas_autenticidade": ["inventado pela IA"], "respondidas_pct": 10})
     r = reputacao._reputacao_de(achado, ["https://www.reclameaqui.com.br/empresa/x"])
     assert r.alertas_autenticidade == ["Reclamação sem resposta: só 10% foram respondidas."]
+
+# --- B2.7: divergências com as duas versões ------------------------------------------------------------------------
+def test_divergencia_de_nota_mostra_as_duas_versoes_com_endereco():
+    from app.inteligencia.divergencias import divergencias
+    from app.modelos import AvaliacaoNoSite
+    c = _loja_lente(avaliacao_no_site=AvaliacaoNoSite(nota=4.9, quantidade=800, url="https://x.com.br/avaliacoes"))
+    fora = Reputacao(verificada=True, nota=5.5, fontes=["https://www.reclameaqui.com.br/empresa/x"])
+    d = divergencias(c, Enriquecimento(reputacao=fora))
+    assert len(d) == 1 and "4.9/5 (9.8/10)" in d[0] and "https://x.com.br/avaliacoes" in d[0]
+    assert "5.5/10" in d[0] and "reclameaqui.com.br" in d[0]
+    perto = Reputacao(verificada=True, nota=9.0, fontes=["https://r"])
+    assert divergencias(c, Enriquecimento(reputacao=perto)) == []
+    assert divergencias(c, Enriquecimento(reputacao=Reputacao(nota=2.0))) == []  # fora não verificada: nada a comparar
+
+
+def test_divergencia_de_idade_declarada_contra_cnpj_e_dominio():
+    from app.inteligencia.divergencias import ano_declarado, divergencias
+    assert ano_declarado("Loja desde 2005 com tradição", 2026) == 2005
+    assert ano_declarado("Há 15 anos no mercado", 2026) == 2011
+    assert ano_declarado("desde 2005 e há 30 anos de história", 2026) == 1996
+    assert ano_declarado("sem datas", 2026) is None
+    c = _loja_lente(texto="Somos referência desde 2008 em calçados")
+    e = Enriquecimento(empresa=Empresa(cnpj="11222333000181", razao_social="X LTDA", abertura="2021-05-03"),
+                       dominio=Dominio(dominio="x.com.br", registrado_em="2022-01-10"))
+    d = divergencias(c, e)
+    assert any("desde 2008" in x and "2021-05-03" in x and "11222333000181" in x for x in d)
+    assert any("domínio foi registrado em 2022-01-10" in x for x in d)
+    ok = Enriquecimento(empresa=Empresa(cnpj="11222333000181", razao_social="X LTDA", abertura="2007-05-03"))
+    assert [x for x in divergencias(c, ok) if x.startswith("Idade")] == []
+
+
+def test_divergencia_de_nome_so_quando_nada_casa():
+    from app.inteligencia.divergencias import divergencias
+    c = _loja_lente(titulo="Moda Sol | Roupas", texto="x")
+    c.alvo.dominio = "modasol.com.br"
+    bate = Enriquecimento(empresa=Empresa(cnpj="1", razao_social="MODA SOL COMERCIO LTDA", nome_fantasia="MODASOL"))
+    assert [x for x in divergencias(c, bate) if x.startswith("Nome")] == []
+    nao = Enriquecimento(empresa=Empresa(cnpj="11222333000181", razao_social="ALFA IMPORTADORA LTDA", nome_fantasia="ALFA"))
+    d = [x for x in divergencias(c, nao) if x.startswith("Nome")]
+    assert len(d) == 1 and "Moda Sol" in d[0] and "ALFA" in d[0] and "conferir" in d[0]
+    assert divergencias(c, Enriquecimento()) == []  # sem CNPJ lido, nada a comparar

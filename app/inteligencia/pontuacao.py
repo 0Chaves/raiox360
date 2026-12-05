@@ -7,6 +7,7 @@ from datetime import date
 
 from ..modelos import NOMES_SEGMENTO, Avaliacao, Coleta, Enriquecimento, Reputacao, Sinal
 from . import politica
+from .divergencias import divergencias
 from .lentes import DIGITAIS, ENTERPRISE, PRONTAS, comercial, pontos_de_atencao
 from .produtos import ANUNCIOS, calcular_fit, recomendar
 from .provas import (endereco_cnpj, endereco_dominio, endereco_reputacao, empresa_vigente, filial_parada,
@@ -218,13 +219,6 @@ def pendencia(e: Enriquecimento, lista: list[Sinal], risco: int) -> str:
     return "faltam itens básicos nas páginas lidas" if risco < 50 <= risco + corte else ""
 
 
-def divergencias(e: Enriquecimento) -> list[str]:
-    if not (filial_parada(e) and e.matriz and e.matriz.situacao == "ATIVA"):
-        return []
-    return [f"CNPJ: o do site ({e.empresa.cnpj}) é de uma filial com situação {e.empresa.situacao}, em {endereco_cnpj(e.empresa.cnpj)}; "
-            f"a matriz ({e.matriz.cnpj}) está ATIVA, em {endereco_cnpj(e.matriz.cnpj)}."]
-
-
 def veredito_confianca(risco: int, critico: bool, status: str, verificado: int = 100, pendente: str = "") -> str:
     if critico:
         return "Não."
@@ -326,6 +320,6 @@ def avaliar_por_regras(c: Coleta, e: Enriquecimento) -> Avaliacao:
         quem_cuida=QUEM[seg] if c.status == "ok" else "Ninguém ainda: primeiro confirmar o endereço e o acesso.",
         trabalho=_trabalho(c, seg, risco, any(x.peso for x in achados) and not critico), confiavel=confiavel,
         alertas_politica=[x.alerta for x in achados],
-        produtos=recomendar(fit), fit=fit, sinais=lista, divergencias=divergencias(e),
+        produtos=recomendar(fit), fit=fit, sinais=lista, divergencias=divergencias(c, e),
         comercial=comercial(c, e), pontos_de_atencao=pontos_de_atencao(c, e, eh_digital(c), risco),
     )

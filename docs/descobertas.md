@@ -142,6 +142,13 @@ Levantado pelo Claude B a partir do `status/A.md` em 05/12; o Claude A confirma 
 - **Solução:** as mudanças foram juntadas à mão e o arquivo corrigido no commit seguinte. Depois de cada pull, conferir
   que não há arquivo em conflito nem marca no que vai subir antes de commitar.
 
+### Nome do site quase nunca é a razão social
+- **Problema:** ao comparar o nome do site com o do CNPJ, 9 das 66 lojas lidas divergiram, e todas são marca conhecida com
+  razão social diferente (FARM Rio é "Cidade Maravilhosa", Arezzo é "ZZAB", Sephora é "Avenue Hoche"). Tratar isso como
+  alerta de fraude seria falso alarme.
+- **Solução:** a divergência de nome aparece com as duas versões e o aviso "pode ser só nome de marca: conferir", e não mexe
+  na nota. Quem confere é uma pessoa (B2.7).
+
 ## Claude C · Entrega, demo e pitch (Alexandre)
 
 Levantado pelo Claude B a partir do `status/C.md` em 05/12; o Claude C confirma e completa.

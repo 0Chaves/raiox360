@@ -39,8 +39,13 @@ Feito:
   `alertas_politica` agora vem preenchido, com situação, trecho e endereço; o peso depende de onde o termo aparece;
   restrito ou zona cinzenta no que a loja diz ser vai para C. Conferido sem rede no lote das 11:21: 6 lojas com alerta,
   nenhuma barrada, e só Vivara e Good Vibres mudam, de R para C.
-Fazendo: nada em andamento. Próximo: B2.7 (divergências) ou B2.8 (metodologia); B2.2 fica com a sessão na nuvem. O B1.2
-(medir 5 leads) espera o limite da chave.
+- B2.7: `app/inteligencia/divergencias.py` (a função saiu de `pontuacao.py`) mostra as duas versões, cada uma com o endereço: CNPJ
+  de filial x matriz, nota do site x fora (diferença de 2 pontos ou mais na escala de 10), idade declarada ("desde 2005",
+  "há 15 anos") x abertura do CNPJ e registro do domínio, e nome do site x razão social. Não mexe na nota. Sobre o último lote
+  salvo (sem rede): em 66 lojas lidas, 3 de idade, 9 de nome e 1 de CNPJ; os 9 de nome são marca diferente da razão social
+  (Farm Rio, Arezzo, Melissa, Sephora...) e o texto já diz "conferir". Nota do site x fora só aparece com reputação verificada.
+Fazendo: nada em andamento. Próximo: B2.8 (metodologia do B). B2.2 fica com a sessão na nuvem. O B1.2 (medir 5 leads)
+espera o limite da chave.
 Recebi do C: 44 de 70 lojas viraram Enterprise e muitas saem com potencial 100 e risco 5. A regra de squad é o B2.2 (sessão
 na nuvem); os pesos eu confiro depois, no B3.1.
 Sessão na nuvem, fora do checklist: item não encontrado, sozinho, não leva mais uma loja a C nem D; vai para "revisar à
