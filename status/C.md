@@ -52,6 +52,9 @@ Feito:
   (`ordem_da_fila_anterior`), para as 20 buscas pagas irem ao topo. 67 ok, 19 bloqueada, 11 quebrada, 2 sem_site,
   1 erro; 46 A, 3 B, 4 C, 47 R; reputação verificada em 13, todas analisáveis (12 das 44 A, antes 7 de 40); canais
   em 16, exemplos em 15; tendência: 3 estável, 1 piorando; 7 alertas de política (zona cinzenta).
+- Metodologia atualizada com o B2.8 (hipóteses e origem, política, lentes, desafio 02, divergências, descartes)
+  e com os números do lote com IA das 11:43. Seguem `[pendente]`: A2.9, A2.5 a A2.7, B2.2, B3.1, A3.4, B3.4.
+  Marks: a sua parte em `docs/metodologia/A-fontes-e-coleta.md` ainda está no rascunho da manhã.
 Fazendo: C3.1 (checkpoint das 13:00: lote, uma URL ao vivo e metodologia).
 Preciso de (de quem):
 - Daniel, sobre as 20 buscas pagas do lote: (1) foram para as primeiras linhas a terminar (ids 1 a 20), não para as
