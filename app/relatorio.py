@@ -38,6 +38,22 @@ def numerar(lista: list[RaioX]) -> list[RaioX]:
     return lista
 
 
+def lugar_na_fila(r: RaioX, base: list[RaioX]) -> dict:
+    """Modo ao vivo: onde uma loja nova entraria na fila das 100, sem mexer na fila.
+
+    Devolve {"posicao": n ou None, "de": total, "mesmo_parceiro_que": id da linha da base, "motivo": texto}.
+    """
+    primeiras = [b for b in base if not b.mesmo_parceiro_que and analisavel(b)]
+    total = len(primeiras)
+    parceiro = next((b.id for b in base if r.coleta.chave_parceiro and b.coleta.chave_parceiro == r.coleta.chave_parceiro), "")
+    if not analisavel(r):
+        return {"posicao": None, "de": total, "mesmo_parceiro_que": parceiro,
+                "motivo": f"não analisável ({r.coleta.status}): vai ao fim da fila. {r.coleta.motivo}".strip()}
+    minha = _chave_fila(r)[:3]
+    posicao = 1 + sum(_chave_fila(b)[:3] < minha for b in primeiras)
+    return {"posicao": posicao, "de": total + 1, "mesmo_parceiro_que": parceiro, "motivo": ""}
+
+
 def ordenar(lista: list[RaioX]) -> list[RaioX]:
     """Na ordem da fila; a linha repetida vem logo depois da primeira do mesmo parceiro."""
     if any(r.posicao_na_fila is None and not r.mesmo_parceiro_que for r in lista):

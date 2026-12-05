@@ -6,7 +6,7 @@ from app.api import app
 from app.entrada import ler_linhas, ler_urls
 from app.modelos import AlertaPolitica, Alvo, Avaliacao, AvaliacaoNoSite, Canal, Coleta, Exemplo, Fit, RaioX, Recomendacao, Reputacao, Sinal
 from app.pipeline import analisar
-from app.relatorio import fit_por_produto, linha, numerar, ordenar, percepcao
+from app.relatorio import fit_por_produto, linha, lugar_na_fila, numerar, ordenar, percepcao
 from scripts.lote import marcar_parceiros, rodar, salvar
 
 
@@ -140,6 +140,34 @@ def test_tela_mostra_lentes_alertas_e_fit():
     assert "[Reclame Aqui](https://reclameaqui.com.br/x)" in textos
     assert any("Fontes discordam" in w.value for w in tela.warning)
     assert {"Comercial", "CS", "Suporte", "Risco", "Fit (desafio 01)", "Percepção (desafio 02)"} <= {t.label for t in tela.tabs}
+
+
+def test_lugar_na_fila_das_100():
+    base = [_raio("1", "A", 90), _raio("2", "A", 50), _raio("3", "B"), _raio("4", "R", 0, 0, "bloqueada"), _raio("5", "A", 90, parceiro="1")]
+    base[0].coleta.chave_parceiro = "loja.com.br"
+    nova = _raio("V1", "A", 70)
+    assert lugar_na_fila(nova, base) == {"posicao": 2, "de": 4, "mesmo_parceiro_que": "", "motivo": ""}
+    assert lugar_na_fila(_raio("V2", "D"), base)["posicao"] == 4
+    fora = lugar_na_fila(_raio("V3", "R", 0, 0, "quebrada"), base)
+    assert fora["posicao"] is None and fora["motivo"].startswith("não analisável (quebrada)")
+    repetida = _raio("V4", "A", 95)
+    repetida.coleta.chave_parceiro = "loja.com.br"
+    assert lugar_na_fila(repetida, base)["mesmo_parceiro_que"] == "1"
+
+
+def test_modo_ao_vivo_na_tela(loja):
+    from streamlit.testing.v1 import AppTest
+
+    tela = AppTest.from_file("../ui/painel.py", default_timeout=60)
+    tela.run()
+    tela.text_area[0].input(f"{loja}\nsem url\nhttps://nao-existe.invalid")
+    next(b for b in tela.button if b.label == "Tirar os raios-x").click()
+    tela.run()
+    assert not tela.exception
+    vivo = tela.session_state["vivo"]
+    assert [r.id for r in vivo] == ["V1", "V2", "V3"] and vivo[0].coleta.status == "ok"
+    avisos = [i.value for i in tela.info]
+    assert any("da fila das 100" in a or "não analisável" in a for a in avisos) and len(avisos) >= 3
 
 
 def test_pipeline_e_cache(loja):

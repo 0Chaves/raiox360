@@ -1,6 +1,6 @@
 # Status C · Alexandre
 
-Atualizado: 05/12, etapa 1 completa; C2.1 a C2.4 feitos; C0.3 pendente
+Atualizado: 05/12, etapa 1 completa; C2.1 a C2.5 feitos; C0.3 pendente
 Feito:
 - C0.2: planilha do kit (pág. 18) em `dados/urls.csv`: 100 linhas, colunas `id,url_bruta`, ids 1 a 100.
   O link de exportação pede login do Google; li pela conta do Alexandre.
@@ -36,7 +36,11 @@ Feito:
 - C2.4: tela de uma loja com abas Comercial, CS, Suporte, Risco, Fit (desafio 01), Percepção (desafio 02) e
   Evidências; alertas e canais com link para a fonte (só http/https; o resto vira texto); divergências em destaque;
   posição na fila e "mesmo parceiro" no topo. Testada com AppTest e com raios-x reais do lote.
-Fazendo: C2.5 (modo ao vivo: 3 URLs de uma vez, progresso e onde cada uma entraria na fila das 100).
+- C2.5: aba "Ao vivo" (primeira da tela): cola até 10 entradas, barra de progresso, e para cada uma prioridade,
+  squad, notas e "entraria na posição N de M da fila das 100" (`relatorio.lugar_na_fila`, contra saida/raiox.json),
+  ou "não analisável: vai ao fim" com o motivo; avisa quando já é parceiro de uma linha da lista. Ensaio real sem IA:
+  havaianas, @reserva, osklen e kabum em 4 s; @reserva = linha 16, kabum = linha 3.
+Fazendo: C2.6 (rascunho de docs/METODOLOGIA.md com as partes do A e do B).
 Preciso de (de quem):
 - **Daniel: o time decidiu usar a chave da Anthropic** (`LLM_PROVIDER=anthropic`, `RAIOX_BUSCA=anthropic`).
   Testei no Mac do Alexandre com `scripts.testar_llm "Insider Store"`: a chave vale e o modelo `claude-haiku-5-5`

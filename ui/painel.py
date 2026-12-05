@@ -12,7 +12,7 @@ from app import config
 from app.entrada import ler_linhas
 from app.modelos import NOMES_SEGMENTO, RaioX
 from app.pipeline import analisar
-from app.relatorio import PRIORIDADES, evidencias, lente_comercial, linha, nome_da_loja, ordenar
+from app.relatorio import PRIORIDADES, evidencias, lente_comercial, linha, lugar_na_fila, nome_da_loja, ordenar
 from scripts.lote import rodar
 
 st.set_page_config(page_title="RaioX360", layout="wide")
@@ -159,7 +159,73 @@ def mostrar(r: RaioX) -> None:
     st.download_button("Baixar JSON", r.model_dump_json(indent=2), "raiox.json", key=f"json-{r.id}-{r.entrada}")
 
 
-uma, varias = st.tabs(["Uma loja", "Lote"])
+@st.cache_data(show_spinner=False)
+def _fila_das_100(caminho: str, alterado: float) -> list[dict]:
+    import json
+
+    return json.loads(Path(caminho).read_text(encoding="utf-8"))
+
+
+def fila_das_100() -> list[RaioX]:
+    """O último lote das 100 (saida/raiox.json), para dizer onde uma loja nova entraria."""
+    caminho = Path(__file__).resolve().parent.parent / "saida" / "raiox.json"
+    if not caminho.is_file():
+        return []
+    return [RaioX.model_validate(x) for x in _fila_das_100(str(caminho), caminho.stat().st_mtime)]
+
+
+def lugar_texto(lugar: dict) -> str:
+    if lugar["posicao"] is None:
+        texto = lugar["motivo"]
+    else:
+        texto = f"Entraria na posição {lugar['posicao']} de {lugar['de']} da fila das 100"
+    if lugar["mesmo_parceiro_que"]:
+        texto += f" · já está na lista: mesmo parceiro da linha {lugar['mesmo_parceiro_que']}"
+    return texto
+
+
+ao_vivo, uma, varias = st.tabs(["Ao vivo", "Uma loja", "Lote"])
+with ao_vivo:
+    base = fila_das_100()
+    st.caption(f"Cole até 10 entradas, uma por linha. Cada uma é comparada com a fila do último lote ({len(base)} linhas)."
+               if base else "Sem lote das 100 em saida/: rode o lote para ver a posição na fila.")
+    with st.form("ao_vivo"):
+        coladas = st.text_area("URLs, @perfis ou texto sujo", height=110)
+        rodar_ao_vivo = st.form_submit_button("Tirar os raios-x", type="primary")
+    if rodar_ao_vivo:
+        entradas_vivo = [x.strip() for x in coladas.splitlines() if x.strip()][:10]
+        if entradas_vivo:
+            barra = st.progress(0.0, text=f"0 de {len(entradas_vivo)}")
+            prontas = []
+
+            def avancar_vivo(texto):
+                prontas.append(texto)
+                barra.progress(len(prontas) / len(entradas_vivo), text=f"{len(prontas)} de {len(entradas_vivo)}: {texto}")
+
+            resultados_vivo = rodar(entradas_vivo, 6, usar_cache, avancar_vivo, [f"V{n}" for n in range(1, len(entradas_vivo) + 1)])
+            for r in resultados_vivo:
+                lugar = lugar_na_fila(r, base)
+                r.posicao_na_fila = lugar["posicao"]
+                st.session_state.setdefault("lugares", {})[r.id] = lugar
+            st.session_state["vivo"] = resultados_vivo
+        else:
+            st.warning("Cole pelo menos uma entrada.")
+    for r in st.session_state.get("vivo", []):
+        a = r.avaliacao
+        lugar = st.session_state.get("lugares", {}).get(r.id, lugar_na_fila(r, base))
+        with st.container(border=True):
+            st.markdown(f"**{r.id} · {seguro(nome_da_loja(r))}**")
+            st.text(r.entrada)
+            colunas = st.columns(4)
+            medido = r.coleta.status == "ok" and bool(a.potencial or a.risco)
+            colunas[0].metric("Prioridade", a.prioridade, PRIORIDADES[a.prioridade], delta_color="off")
+            colunas[1].metric("Squad", NOMES_SEGMENTO[a.segmento] if medido else "-")
+            colunas[2].metric("Potencial", a.potencial if medido else "-")
+            colunas[3].metric("Risco", a.risco if medido else "-")
+            st.info(lugar_texto(lugar))
+            with st.expander("Raio-x completo"):
+                mostrar(r)
+
 with uma:
     with st.form("uma"):
         entrada = st.text_input("Cole a URL, o @ ou o texto sujo da planilha")
