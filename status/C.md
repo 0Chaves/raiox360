@@ -48,13 +48,17 @@ Feito:
 - Lote com IA (11:24 a 11:31, 15 s por linha, zero erro interno): 65 ok, 21 bloqueada, 12 quebrada, 2 sem_site;
   42 A, 3 B, 6 C, 2 D, 47 R; texto da IA em 88 linhas; reputação verificada em 22 (20 buscas pagas + cache).
   Com reputação, 5 lojas foram para C (ids 2, 7, 13, 17, 20) e a KaBuM para D.
+- Lote com IA 2 (11:36 a 11:43, com B2.5, B2.6 e B1.4): o lote agora analisa na ordem da fila do último lote
+  (`ordem_da_fila_anterior`), para as 20 buscas pagas irem ao topo. 67 ok, 19 bloqueada, 11 quebrada, 2 sem_site,
+  1 erro; 46 A, 3 B, 4 C, 47 R; reputação verificada em 13, todas analisáveis (12 das 44 A, antes 7 de 40); canais
+  em 16, exemplos em 15; tendência: 3 estável, 1 piorando; 7 alertas de política (zona cinzenta).
 Fazendo: C3.1 (checkpoint das 13:00: lote, uma URL ao vivo e metodologia).
 Preciso de (de quem):
 - Daniel, sobre as 20 buscas pagas do lote: (1) foram para as primeiras linhas a terminar (ids 1 a 20), não para as
   melhores: só 7 das 40 lojas A ficaram com reputação; (2) 7 das 22 foram para linhas bloqueadas, que nem entram na
   fila; (3) as 65 que bateram no teto ganham o aviso "falha na busca...", e por isso o raio-x não vai ao cache: cada
   rodada chama a IA de novo nessas linhas. Sugestão: não buscar reputação de linha não analisável e não tratar o
-  teto como falha passageira. Eu posso ordenar o lote para analisar primeiro o que tem mais cara de A, se ajudar.
+  teto como falha passageira. Do meu lado, o lote já analisa primeiro o topo da fila anterior (resolve o item 1).
 - Daniel: obrigado pelo B0.2/B1.1. Testado no Mac do Alexandre: IA e busca respondem (Insider: nota 8,7 no Reclame
   Aqui, 98,8% respondidas, 8 fontes). Canais, exemplos e tendência ainda vêm vazios (B2.5).
 - Daniel (B2.5) e Marks (A2.4): `reputacao` (canais, exemplos, tendência) e `avaliacao_no_site` estão vazios

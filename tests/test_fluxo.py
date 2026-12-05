@@ -7,7 +7,7 @@ from app.entrada import ler_linhas, ler_urls
 from app.modelos import AlertaPolitica, Alvo, Avaliacao, AvaliacaoNoSite, Canal, Coleta, Exemplo, Fit, RaioX, Recomendacao, Reputacao, Sinal
 from app.pipeline import analisar
 from app.relatorio import fit_por_produto, linha, lugar_na_fila, numerar, ordenar, percepcao
-from scripts.lote import marcar_parceiros, rodar, salvar
+from scripts.lote import marcar_parceiros, ordem_da_fila_anterior, rodar, salvar
 
 
 def test_leitura_das_urls():
@@ -168,6 +168,25 @@ def test_modo_ao_vivo_na_tela(loja):
     assert [r.id for r in vivo] == ["V1", "V2", "V3"] and vivo[0].coleta.status == "ok"
     avisos = [i.value for i in tela.info]
     assert any("da fila das 100" in a or "não analisável" in a for a in avisos) and len(avisos) >= 3
+
+
+def test_lote_analisa_o_topo_da_fila_primeiro(loja, monkeypatch, tmp_path):
+    import json
+
+    import scripts.lote as lote
+
+    anterior = [{"entrada": "c.invalid", "coleta": {"status": "quebrada"}, "posicao_na_fila": 3},
+                {"entrada": "b", "coleta": {"status": "ok"}, "posicao_na_fila": 2},
+                {"entrada": "a", "coleta": {"status": "ok"}, "posicao_na_fila": 1}]
+    (tmp_path / "raiox.json").write_text(json.dumps(anterior), encoding="utf-8")
+    entradas = ["c.invalid", "nova", "b", "a"]
+    ordem = ordem_da_fila_anterior(entradas, tmp_path / "raiox.json")
+    assert [entradas[i] for i in ordem] == ["a", "b", "c.invalid", "nova"]
+    assert ordem_da_fila_anterior(entradas, tmp_path / "nao-existe.json") is None
+    chamadas = []
+    monkeypatch.setattr(lote, "analisar", lambda e, c=True: chamadas.append(e) or analisar(e, c))
+    resultados = rodar(entradas, 1, False, lambda t: None, None, ordem)
+    assert chamadas == ["a", "b", "c.invalid", "nova"] and [r.entrada for r in resultados] == entradas
 
 
 def test_pipeline_e_cache(loja):

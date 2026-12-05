@@ -39,11 +39,26 @@ def marcar_parceiros(resultados: list) -> list:
     return resultados
 
 
-def rodar(entradas: list[str], paralelo: int = 6, usar_cache: bool = True, avisar=print, ids: list[str] | None = None) -> list:
+def ordem_da_fila_anterior(entradas: list[str], arquivo: Path) -> list[int] | None:
+    """Índices das entradas na ordem da fila do último lote (raiox.json): o topo primeiro, o que não abriu por último.
+
+    Serve para as buscas pagas de reputação, que têm teto por rodada, irem primeiro para os melhores leads.
+    """
+    try:
+        anteriores = json.loads(arquivo.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return None
+    lugar = {r.get("entrada", ""): (r.get("coleta", {}).get("status") != "ok", r.get("posicao_na_fila") or 10**6) for r in anteriores}
+    return sorted(range(len(entradas)), key=lambda i: (lugar.get(entradas[i], (True, 10**6)), i))
+
+
+def rodar(entradas: list[str], paralelo: int = 6, usar_cache: bool = True, avisar=print, ids: list[str] | None = None,
+          ordem: list[int] | None = None) -> list:
     """Uma saída por entrada, na mesma ordem. ids: o id de cada linha da planilha (padrão: 1, 2, 3...).
 
     O mesmo parceiro em mais de uma linha (chave da entrada, sem rede) é analisado uma vez; as outras linhas copiam o
-    raio-x e apontam para a primeira em mesmo_parceiro_que. Se a primeira não abriu, as outras são analisadas também. Depois da coleta, a chave com o site confirmado junta o
+    raio-x e apontam para a primeira em mesmo_parceiro_que. Se a primeira não abriu, as outras são analisadas também.
+    ordem: em que ordem analisar (índices); a saída continua na ordem das entradas. Depois da coleta, a chave com o site confirmado junta o
     que a entrada não mostrava (um perfil que leva ao site de outra linha).
     """
     ids = ids or [str(n) for n in range(1, len(entradas) + 1)]
@@ -74,7 +89,7 @@ def rodar(entradas: list[str], paralelo: int = 6, usar_cache: bool = True, avisa
                 r.id = ids[i]
                 contar(r)
 
-    analisar_todas([i for i in range(len(entradas)) if i not in copias])
+    analisar_todas([i for i in (ordem or range(len(entradas))) if i not in copias])
     # se a primeira linha não abriu (página interna quebrada, bloqueio), as outras do grupo têm a sua chance
     falhas = [i for i, origem in copias.items() if resultados[origem].coleta.status != "ok"]
     analisar_todas(falhas)
@@ -112,7 +127,10 @@ def main() -> int:
         print("Nenhuma entrada no arquivo.")
         return 1
     ids, entradas = [i for i, _ in linhas], [e for _, e in linhas]
-    resultados = rodar(entradas, a.paralelo, not a.sem_cache, lambda t: print(t, flush=True), ids)
+    ordem = ordem_da_fila_anterior(entradas, a.saida / "raiox.json")
+    if ordem:
+        print("Analisando na ordem da fila do último lote: o topo primeiro.", flush=True)
+    resultados = rodar(entradas, a.paralelo, not a.sem_cache, lambda t: print(t, flush=True), ids, ordem)
     salvar(resultados, a.saida)
     print(f"\nPronto: {len(resultados)} linhas em {a.saida}/raiox.xlsx e {a.saida}/evidencias.md")
     return 0
