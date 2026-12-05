@@ -16,6 +16,14 @@ Atualizado: 05/12 12:50, etapa 3 concluída; A4.2 em prévia
    (ids 6, 21, 59, 64), ao Procon-SP (91 a 96) e ao Safe Browsing. Detalhes na seção abaixo.
 3. "CS: oferecer depois" está vazia nas 100: confira se é esperado.
 
+## Decisão do time sobre as lojas bloqueadas (13:25)
+
+O mentor disse que há outras formas de buscar essas informações, mas, pelo tempo, ficamos só no que já existe: lote
+final com o cache ligado (as 7 que saíram "ok" às 12:13 não voltam ao site), fontes que não passam pelo site
+(RDAP, Procon-SP, Safe Browsing, busca de reputação) e a linha bloqueada como "revisar à mão". Nada de código novo
+para isso. No pitch, como próximo passo: Wayback (última cópia), sinais públicos de DNS e certificado, CNPJ achado
+na busca e completado pela BrasilAPI, e, no produto real, o parceiro liberar o robô da Appmax no onboarding.
+
 ## Kit (PDF) contra o projeto, 13:15: o que ainda falta (Daniel e Alexandre)
 
 Conferi as 26 páginas do kit contra a planilha das 12:43, a `METODOLOGIA.md` e os checklists. A parte A cobre tudo o
