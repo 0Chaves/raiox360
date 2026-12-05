@@ -1,0 +1,176 @@
+"""Transforma o que veio na planilha em um endereço acessível. (Dono: Claude A)"""
+import base64
+import re
+from urllib.parse import parse_qsl, unquote, urlencode, urlsplit, urlunsplit
+
+from ..modelos import Alvo
+
+REDES = {
+    "instagram.com": "instagram", "facebook.com": "facebook", "fb.com": "facebook", "tiktok.com": "tiktok",
+    "youtube.com": "youtube", "youtu.be": "youtube", "x.com": "x", "twitter.com": "x", "linkedin.com": "linkedin",
+    "pinterest.com": "pinterest", "kwai.com": "kwai", "threads.net": "threads", "threads.com": "threads", "t.me": "telegram",
+}
+AGREGADORES = ("linktr.ee", "linktree.com", "beacons.ai", "bio.link", "linkr.bio", "lnk.bio", "solo.to", "taplink.cc",
+               "bio.site", "campsite.bio", "linkbio.co", "msha.ke", "linklist.bio", "direct.me")
+WHATSAPP = ("wa.me", "whatsapp.com", "wa.link")
+MARKETPLACES = ("mercadolivre.com.br", "mercadolibre.com", "shopee.com.br", "amazon.com.br", "magazineluiza.com.br",
+                "magazinevoce.com.br", "olx.com.br", "elo7.com.br", "aliexpress.com", "enjoei.com.br")
+RASTREIO = {"fbclid", "gclid", "ttclid", "msclkid", "igsh", "igshid", "mc_cid", "mc_eid", "srsltid", "_ga",
+            "gad_source", "gbraid", "wbraid", "ref", "ref_src", "hsa_acc"}
+PARAMETROS_DESTINO = {"url", "u", "q", "target", "redirect", "redirect_url", "redirect_uri", "dest", "destination",
+                      "link", "to", "next", "continue", "out", "r"}
+REDIRECIONADORES = ("google.", "l.instagram.com", "l.facebook.com", "lm.facebook.com", "safelinks", "urldefense",
+                    "vpn", "proxy", "gateway", "redirect", "away.", "out.", "/url", "/l.php")
+
+_COM_ESQUEMA = re.compile(r"(?i)(?:https?://|www\.)[^\s<>\"'|]+")
+_DOMINIO_SOLTO = re.compile(r"(?i)(?<![\w.@-])(?:[a-z0-9à-ú](?:[a-z0-9à-ú-]*[a-z0-9à-ú])?\.)+[a-z]{2,24}(?![\w@])(?:/[^\s<>\"'|]*)?")
+_EMAIL = re.compile(r"[\w.+-]+@([\w-]+(?:\.[\w-]+)+)")
+
+
+def pertence(host: str, dominios) -> str | None:
+    return next((d for d in dominios if host == d or host.endswith("." + d)), None)
+
+
+def dominio_raiz(host: str) -> str:
+    partes = host.lower().removeprefix("www.").split(".")
+    composto = len(partes) >= 3 and len(partes[-1]) == 2 and partes[-2] in {"com", "net", "org", "co", "art", "eco", "app", "dev", "log", "blog"}
+    return ".".join(partes[-3:] if composto else partes[-2:])
+
+
+def _preparar(texto: str) -> tuple[str, list[str]]:
+    original = re.sub(r"[​-‏⁠﻿]", "", texto).replace("\xa0", " ").strip()
+    t = re.sub(r"(?i)\bhxxp", "http", original)
+    t = re.sub(r"(?i)\s*[\[\(\{]\s*(?:\.|dot|ponto)\s*[\]\)\}]\s*", ".", t)
+    t = t.replace("[:]", ":").replace("\\", "/")
+    t = re.sub(r"(?i)\bh+t*p+(s?)\s*[:;]*\s*/+\s*", lambda m: f"http{m.group(1).lower()}://", t)
+    t = re.sub(r"(?i)\bwww\s*[.,;]\s*", "www.", t)
+    t = re.sub(r"(?i),(com|net|org)\b", r".\1", t)
+    t = re.sub(r"(?i)\s+\.\s*(?=(?:com|net|org|br)\b)", ".", t)
+    t = re.sub(r"(?i)(?<=\.)\s+(?=(?:com|net|org|br)\b)", "", t)
+    return t, (["corrigi digitação ou ofuscação"] if t != original else [])
+
+
+def _candidatos(texto: str) -> list[str]:
+    achados = [a.group(0) for a in _COM_ESQUEMA.finditer(texto)]
+    achados += [a.group(0) for a in _DOMINIO_SOLTO.finditer(_COM_ESQUEMA.sub(" ", texto))]
+    return [a.strip("<([{\"'").rstrip(".,;:!?)]}>\"'*") for a in achados]
+
+
+def normalizar(url: str) -> str:
+    if not re.match(r"(?i)^https?://", url):
+        url = "https://" + url.lstrip("/")
+    partes = urlsplit(url)
+    host = (partes.hostname or "").strip(".")
+    if not host or "." not in host:
+        raise ValueError("sem domínio")
+    porta = f":{partes.port}" if partes.port else ""
+    consulta = [(k, v) for k, v in parse_qsl(partes.query, keep_blank_values=True)
+                if not (k.lower().startswith("utm_") or k.lower() in RASTREIO)]
+    return urlunsplit((partes.scheme.lower(), host + porta, partes.path.rstrip("/"), urlencode(consulta), ""))
+
+
+def _base64(valor: str) -> str:
+    if len(valor) < 12 or not re.fullmatch(r"[A-Za-z0-9+/_-]+={0,2}", valor):
+        return ""
+    try:
+        texto = base64.urlsafe_b64decode(valor + "=" * (-len(valor) % 4)).decode("utf-8")
+    except ValueError:
+        return ""
+    return texto if texto.startswith(("http://", "https://")) else ""
+
+
+def _embutidas(url: str) -> list[str]:
+    """Endereços escondidos dentro de outro: redirecionador, proxy, VPN, tradutor."""
+    partes = urlsplit(url)
+    host = partes.hostname or ""
+    achadas = []
+    for chave, valor in parse_qsl(partes.query):
+        valor = unquote(valor)
+        if chave.lower() in PARAMETROS_DESTINO:
+            if re.match(r"(?i)^(https?://|www\.)", valor):
+                achadas.append(valor)
+            elif decodificado := _base64(valor):
+                achadas.append(decodificado)
+    caminho = unquote(partes.path)
+    achadas += [re.sub(r"(?i)^(https?):/+", r"\1://", a) for a in re.findall(r"(?i)https?:/+[^\s\"'<>]+", caminho)]
+    achadas += re.findall(r"(?i)(?<=/)www\.[a-z0-9-]+(?:\.[a-z0-9-]+)+[^\s\"'<>]*", caminho)
+    if host.endswith(".translate.goog"):
+        original = host.removesuffix(".translate.goog").replace("--", "\0").replace("-", ".").replace("\0", "-")
+        achadas.insert(0, f"https://{original}{partes.path}")
+    if "urldefense" in host:
+        achadas = [a.split("__")[0] for a in achadas]
+    saida = []
+    for a in achadas:
+        try:
+            saida.append(normalizar(a))
+        except ValueError:
+            pass
+    return list(dict.fromkeys(saida))
+
+
+def classificar(url: str) -> tuple[str, str, str]:
+    """Devolve (tipo, rede, usuario)."""
+    partes = urlsplit(url)
+    host = (partes.hostname or "").removeprefix("www.")
+    trechos = [t for t in partes.path.split("/") if t]
+    if pertence(host, WHATSAPP):
+        return "whatsapp", "whatsapp", ""
+    if pertence(host, AGREGADORES):
+        return "agregador", "", (trechos[0].lstrip("@") if trechos else "")
+    if dominio := pertence(host, REDES):
+        rede, usuario = REDES[dominio], ""
+        if trechos:
+            primeiro = trechos[0]
+            if primeiro in ("stories", "company", "c", "user", "pages", "in") and len(trechos) > 1:
+                usuario = trechos[1]
+            elif primeiro not in ("p", "reel", "reels", "explore", "tv", "watch", "groups", "profile.php", "share", "channel", "video"):
+                usuario = primeiro
+        return "rede_social", rede, usuario.lstrip("@")
+    if pertence(host, MARKETPLACES):
+        return "marketplace", "", ""
+    return "site", "", ""
+
+
+def limpar(entrada: str) -> Alvo:
+    texto, notas = _preparar(entrada or "")
+    alvo = Alvo(entrada=entrada or "", limpezas=notas)
+    if re.fullmatch(r"@[\w.]{2,30}", texto):
+        usuario = texto[1:].rstrip(".")
+        notas.append("a entrada era um @: tratei como perfil do Instagram")
+        return alvo.model_copy(update={"tipo": "rede_social", "rede": "instagram", "usuario": usuario,
+                                       "url": f"https://www.instagram.com/{usuario}", "dominio": "instagram.com", "limpezas": notas})
+    achados = _candidatos(texto)
+    if not achados:
+        email = _EMAIL.search(texto)
+        if email and not re.match(r"(?i)(gmail|hotmail|outlook|yahoo|icloud|live|bol|uol)\.", email.group(1)):
+            achados = [email.group(1)]
+            notas.append("só havia um e-mail: usei o domínio dele")
+    urls = []
+    for a in achados:
+        try:
+            urls.append(normalizar(a))
+        except ValueError:
+            pass
+    if not urls:
+        return alvo
+    if achados[0] != texto:
+        notas.append("extraí e padronizei o endereço")
+    urls = list(dict.fromkeys(urls))
+    principal = next((u for u in urls if classificar(u)[0] in ("site", "marketplace")), urls[0])
+    alternativas = [u for u in urls if u != principal]
+    for _ in range(3):  # redirecionador dentro de redirecionador
+        dentro = _embutidas(principal)
+        partes = urlsplit(principal)
+        embrulho = (partes.hostname or "").endswith(".translate.goog") or any(
+            m in f"{partes.hostname}{partes.path.lower()}" for m in REDIRECIONADORES)
+        if dentro and embrulho:
+            notas.append(f"desembrulhei o endereço que estava dentro de {partes.hostname}")
+            alternativas.append(principal)
+            principal = dentro[0]
+        else:
+            alternativas = dentro + alternativas
+            break
+    tipo, rede, usuario = classificar(principal)
+    host = (urlsplit(principal).hostname or "").removeprefix("www.")
+    return alvo.model_copy(update={"url": principal, "dominio": host, "tipo": tipo, "rede": rede, "usuario": usuario,
+                                   "alternativas": [a for a in dict.fromkeys(alternativas) if a != principal][:4], "limpezas": notas})

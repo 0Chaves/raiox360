@@ -1,0 +1,75 @@
+"""Sai de um perfil de rede social ou de um agregador de links e chega ao site da marca. (Dono: Claude A)"""
+import re
+from urllib.parse import urlsplit
+
+from ..modelos import Alvo
+from .acesso import baixar, diagnosticar
+from .limpeza import AGREGADORES, REDES, WHATSAPP, dominio_raiz, limpar, pertence
+
+IGNORAR = tuple(REDES) + AGREGADORES + WHATSAPP + (
+    "google.com", "goo.gl", "apple.com", "gstatic.com", "googleapis.com", "cdninstagram.com", "fbcdn.net", "meta.com",
+    "cloudflare.com", "w3.org", "schema.org", "android.com", "microsoft.com", "spotify.com", "gravatar.com",
+    "googletagmanager.com", "google-analytics.com", "sentry.io", "meta.ai")
+
+
+def _enderecos(pagina: str) -> list[str]:
+    texto = pagina.replace("\\/", "/").replace("\\u0026", "&").replace("&amp;", "&")
+    return list(dict.fromkeys(re.findall(r"https?://[^\s\"'<>\\)]+", texto)))
+
+
+def links_de_site(pagina: str) -> list[str]:
+    """Endereços externos que podem ser o site da marca."""
+    saida = {}
+    for url in _enderecos(pagina):
+        alvo = limpar(url)  # desembrulha l.instagram.com/?u=...
+        host = alvo.dominio
+        if not host or pertence(host, IGNORAR) or re.search(r"(cdn|static|assets|fonts|analytics|pixel)", host):
+            continue
+        if re.search(r"(?i)\.(js|css|png|jpe?g|gif|svg|webp|ico|woff2?|json|mp4)$", urlsplit(alvo.url).path):
+            continue
+        saida.setdefault(dominio_raiz(host), alvo.url)
+    return list(saida.values())
+
+
+def _chave(texto: str) -> str:
+    base = re.sub(r"[^a-z0-9]", "", texto.lower())
+    return re.sub(r"(oficial|official|store|loja|br)$", "", base) or base
+
+
+def _parecido(url: str, usuario: str) -> bool:
+    nome = _chave(dominio_raiz(urlsplit(url).hostname or "").split(".")[0])
+    quem = _chave(usuario)
+    return len(quem) >= 3 and len(nome) >= 3 and (quem in nome or nome in quem)
+
+
+def site_do_perfil(alvo: Alvo, cliente) -> tuple[str, str, list[str]]:
+    """Devolve (site, como foi achado, avisos). Site vazio quando não há prova suficiente."""
+    avisos: list[str] = []
+    pagina = baixar(alvo.url, cliente)
+    status, motivo = diagnosticar(pagina)
+    if status == "ok":
+        candidatos = links_de_site(pagina.texto)
+        if alvo.tipo == "rede_social":
+            for url in _enderecos(pagina.texto):  # linktree na bio
+                if pertence((urlsplit(url).hostname or "").removeprefix("www."), AGREGADORES):
+                    interna = baixar(url, cliente)
+                    if diagnosticar(interna)[0] == "ok":
+                        candidatos = links_de_site(interna.texto) + candidatos
+                    break
+        candidatos.sort(key=lambda u: not _parecido(u, alvo.usuario))
+        if candidatos and (alvo.tipo == "agregador" or _parecido(candidatos[0], alvo.usuario)):
+            return candidatos[0], f"link encontrado no {alvo.rede or 'agregador de links'}", avisos
+    else:
+        avisos.append(f"não consegui ler o perfil: {motivo}")
+    # Palpite pelo nome do perfil: só vale se o site apontar de volta para ele.
+    if alvo.rede and alvo.usuario:
+        nomes = dict.fromkeys([re.sub(r"[^a-z0-9-]", "", alvo.usuario.lower()), _chave(alvo.usuario)])
+        for nome in [n for n in nomes if len(n) >= 3]:
+            for final in (".com.br", ".com"):
+                site = baixar(f"https://{nome}{final}", cliente)
+                if diagnosticar(site)[0] != "ok":
+                    continue
+                if re.search(rf"(?i){alvo.rede}\.com/@?{re.escape(alvo.usuario)}(?![\w.])", site.texto):
+                    return site.url, "palpite pelo nome, confirmado: o site aponta de volta para o perfil", avisos
+                avisos.append(f"candidato não confirmado: {site.url}")
+    return "", "", avisos

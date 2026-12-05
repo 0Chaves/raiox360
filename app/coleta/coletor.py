@@ -1,0 +1,60 @@
+"""Orquestra a coleta de uma entrada. (Dono: Claude A)"""
+from urllib.parse import urlsplit
+
+from ..modelos import Coleta
+from .acesso import abrir, baixar, diagnosticar, novo_cliente
+from .extracao import contar_produtos, extrair, juntar, preco_mediano
+from .limpeza import dominio_raiz, limpar
+from .social import site_do_perfil
+
+
+def coletar(entrada: str) -> Coleta:
+    alvo = limpar(entrada)
+    if alvo.tipo == "invalida":
+        return Coleta(alvo=alvo, status="invalida", motivo="não encontrei um endereço na entrada")
+    if alvo.tipo == "whatsapp":
+        return Coleta(alvo=alvo, status="sem_site", motivo="link de WhatsApp: não há site para analisar", whatsapp=True)
+    with novo_cliente() as cliente:
+        origem, avisos, redes = "entrada", [], {}
+        candidatas = [alvo.url, *alvo.alternativas]
+        if alvo.tipo in ("rede_social", "agregador"):
+            if alvo.rede:
+                redes[alvo.rede] = alvo.url
+            site, origem, avisos = site_do_perfil(alvo, cliente)
+            if not site:
+                return Coleta(alvo=alvo, status="sem_site", motivo="não achei um site próprio a partir deste perfil",
+                              redes=redes, avisos=avisos)
+            candidatas = [site]
+        status, motivo, pagina, tentativas = abrir(candidatas, cliente)
+        if status != "ok":
+            return Coleta(alvo=alvo, status=status, motivo=motivo, url_final=pagina.url if pagina else "",
+                          redes=redes, origem_do_site=origem, avisos=avisos + tentativas[-4:])
+        dados = extrair(pagina.texto, pagina.url)
+        visitadas = [pagina.url]
+        partes = urlsplit(pagina.url)
+        raiz = f"{partes.scheme}://{partes.netloc}/"
+        dentro = bool(partes.path.strip("/")) and alvo.tipo != "marketplace"
+        for url in ([raiz] if dentro else []) + dados["links_uteis"]:
+            if len(visitadas) >= 5:
+                break
+            extra = baixar(url, cliente)
+            if diagnosticar(extra)[0] == "ok":
+                juntar(dados, extrair(extra.texto, extra.url))
+                visitadas.append(extra.url)
+        produtos = None if alvo.tipo == "marketplace" else contar_produtos(raiz, cliente)
+
+    if pagina.cadeia and dominio_raiz(urlsplit(pagina.cadeia[0]).hostname or "") != dominio_raiz(partes.hostname or ""):
+        avisos.append(f"o endereço redirecionou para {partes.hostname}")
+    if partes.scheme == "http":
+        avisos.append("o site respondeu sem HTTPS")
+    if len(dados["texto"]) < 200:
+        avisos.append("quase sem texto: provável site montado em JavaScript")
+    if alvo.tipo == "marketplace":
+        avisos.append("loja dentro de marketplace: os sinais técnicos são do marketplace")
+        dados["plataforma"], dados["marketing"], dados["cnpjs"], dados["politicas"] = "", [], [], []
+    precos = dados.pop("precos")
+    dados.pop("links_uteis")
+    dados["redes"] = {**dados["redes"], **redes}
+    dados["texto"] = dados["texto"][:7000]
+    return Coleta(alvo=alvo, status="ok", url_final=pagina.url, origem_do_site=origem, paginas=visitadas,
+                  produtos_estimados=produtos, preco_mediano=preco_mediano(precos), avisos=avisos, **dados)

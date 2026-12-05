@@ -1,0 +1,59 @@
+"""As 100 lojas:  python -m scripts.lote dados/urls.csv [--paralelo 6] [--saida saida] [--sem-cache]
+
+Grava raiox.xlsx, raiox.csv, raiox.json e evidencias.md. Se cair no meio, rode de novo: o cache retoma.
+"""
+import argparse
+import json
+import sys
+from concurrent.futures import ThreadPoolExecutor, as_completed
+from pathlib import Path
+
+import pandas as pd
+
+from app.entrada import ler_urls
+from app.pipeline import analisar
+from app.relatorio import evidencias, linha, ordenar
+
+
+def rodar(entradas: list[str], paralelo: int = 6, usar_cache: bool = True, avisar=print) -> list:
+    resultados = [None] * len(entradas)
+    with ThreadPoolExecutor(max_workers=max(1, paralelo)) as grupo:
+        tarefas = {grupo.submit(analisar, entrada, usar_cache): i for i, entrada in enumerate(entradas)}
+        for feitas, tarefa in enumerate(as_completed(tarefas), 1):
+            i = tarefas[tarefa]
+            r = resultados[i] = tarefa.result()
+            a = r.avaliacao
+            avisar(f"[{feitas}/{len(entradas)}] {a.prioridade} {r.coleta.status:9} {a.segmento} P{a.potencial:3} R{a.risco:3} {r.entrada[:70]}")
+    return resultados
+
+
+def salvar(resultados: list, pasta: Path) -> None:
+    pasta.mkdir(parents=True, exist_ok=True)
+    tabela = pd.DataFrame([linha(r) for r in ordenar(resultados)])
+    tabela.to_csv(pasta / "raiox.csv", index=False, sep=";", encoding="utf-8-sig")
+    tabela.to_excel(pasta / "raiox.xlsx", index=False)
+    completos = [r.model_dump() for r in resultados]
+    (pasta / "raiox.json").write_text(json.dumps(completos, ensure_ascii=False, indent=1), encoding="utf-8")
+    (pasta / "evidencias.md").write_text(evidencias(resultados), encoding="utf-8")
+
+
+def main() -> int:
+    sys.stdout.reconfigure(errors="replace")
+    opcoes = argparse.ArgumentParser()
+    opcoes.add_argument("arquivo", type=Path)
+    opcoes.add_argument("--paralelo", type=int, default=6)
+    opcoes.add_argument("--saida", type=Path, default=Path("saida"))
+    opcoes.add_argument("--sem-cache", action="store_true")
+    a = opcoes.parse_args()
+    entradas = ler_urls(a.arquivo.name, a.arquivo.read_bytes())
+    if not entradas:
+        print("Nenhuma entrada no arquivo.")
+        return 1
+    resultados = rodar(entradas, a.paralelo, not a.sem_cache, lambda t: print(t, flush=True))
+    salvar(resultados, a.saida)
+    print(f"\nPronto: {a.saida}/raiox.xlsx e {a.saida}/evidencias.md")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

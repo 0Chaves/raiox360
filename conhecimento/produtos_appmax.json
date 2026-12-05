@@ -1,0 +1,19 @@
+{
+  "fonte": "Site appmax.com.br e páginas dos apps Appmax na loja da Shopify, consultados em 05/12/2026. Substituir ou completar com o material oficial do desafio. Os segmentos e gatilhos são proposta nossa.",
+  "produtos": [
+    {"nome": "Integração nativa com Shopify", "o_que_faz": "Checkout, recorrência, store credits, split e desconto por método de pagamento dentro da Shopify", "segmentos": ["G", "L"], "gatilhos": ["shopify"], "abordagem": "Mostrar a conexão rápida e o que a loja ganha sem trocar de plataforma."},
+    {"nome": "Recuperação de vendas com IA no WhatsApp", "o_que_faz": "Aborda pelo WhatsApp vendas que falharam, Pix não pago e carrinho abandonado", "segmentos": ["G", "D"], "gatilhos": ["anuncios"], "abordagem": "Falar em receita recuperada sobre o tráfego que a loja já paga."},
+    {"nome": "Antifraude Appmax", "o_que_faz": "IA que bloqueia fraude e aprova venda legítima", "segmentos": ["G", "E", "D"], "gatilhos": ["risco", "ticket_alto"], "abordagem": "Falar em aprovar mais sem abrir a porta para chargeback."},
+    {"nome": "Parcelamento em até 21x", "o_que_faz": "Parcelas longas no cartão para aumentar ticket médio", "segmentos": ["G", "D"], "gatilhos": ["ticket_alto"], "abordagem": "Mostrar o efeito no ticket médio dos itens mais caros."},
+    {"nome": "Recorrência e assinaturas", "o_que_faz": "Cobrança recorrente com retentativa automática", "segmentos": ["D"], "gatilhos": ["recorrencia", "digital"], "abordagem": "Falar em reter assinante e reduzir cobrança que falha."},
+    {"nome": "Split de pagamentos", "o_que_faz": "Divide a venda entre parceiros, coprodutores ou vendedores", "segmentos": ["D", "E"], "gatilhos": ["digital"], "abordagem": "Mostrar o repasse automático para coprodutores e parceiros."},
+    {"nome": "Orquestração com retentativa e várias adquirentes", "o_que_faz": "Redireciona pagamento recusado para outra rota, sem ação manual", "segmentos": ["E", "G"], "gatilhos": ["grande"], "abordagem": "Conversa técnica sobre aprovação por rota e liquidação flexível."},
+    {"nome": "API Appmax", "o_que_faz": "Integração sob medida com e-commerce, ERP, área de membros e outros", "segmentos": ["E"], "gatilhos": ["grande", "sem_plataforma"], "abordagem": "Chamar o time técnico e mapear o fluxo atual antes de propor."},
+    {"nome": "Link de pagamentos", "o_que_faz": "Cria, compartilha e recebe sem integração, com link por vendedor", "segmentos": ["L"], "gatilhos": ["venda_social", "sem_plataforma"], "abordagem": "Primeira venda no mesmo dia, sem precisar de site."},
+    {"nome": "Apple Pay e Google Pay", "o_que_faz": "Carteiras digitais no checkout (a disponibilidade varia por plataforma)", "segmentos": ["G", "E"], "gatilhos": ["carteiras"], "abordagem": "Falar em checkout mais rápido no celular."},
+    {"nome": "Cashback Max", "o_que_faz": "Compra vira crédito para a próxima, pelo WhatsApp", "segmentos": ["G", "L"], "gatilhos": [], "abordagem": "Falar em recompra sem app nem plataforma externa."},
+    {"nome": "Conta Max", "o_que_faz": "Conta digital com antecipação automática de recebíveis e saque sem taxa", "segmentos": ["L", "G"], "gatilhos": [], "abordagem": "Falar em fluxo de caixa para quem está começando."},
+    {"nome": "Checkout com Pix, cartão e boleto", "o_que_faz": "Pagamentos com onboarding rápido", "segmentos": ["L"], "gatilhos": [], "base": 1, "abordagem": "Criar a conta, integrar e começar a vender."},
+    {"nome": "Vendas internacionais", "o_que_faz": "Receber de clientes de fora do Brasil", "segmentos": ["D", "E"], "gatilhos": ["internacional"], "abordagem": "Perguntar quanto do público está fora do país."}
+  ]
+}
