@@ -33,9 +33,20 @@ PLATAFORMAS = [
 ]
 PAGAMENTOS = {
     "Appmax": ("appmax",), "Mercado Pago": ("mercadopago", "mercado pago"), "PagBank/PagSeguro": ("pagseguro", "pagbank"),
-    "Pagar.me": ("pagar.me", "pagarme"), "Stripe": ("js.stripe.com",), "PayPal": ("paypal",), "Cielo": ("cielo",),
-    "Asaas": ("asaas",), "Vindi": ("vindi",), "Pagaleve": ("pagaleve",), "Pix": (" pix", ">pix"), "Boleto": ("boleto",),
+    "Pagar.me": ("pagar.me", "pagarme"), "Stripe": ("js.stripe.com",), "Cielo": ("cielo",),
+    "Asaas": ("asaas",), "Pagaleve": ("pagaleve",), "Boleto": ("boleto",),
+    # Palavra inteira: "pixelId" e "Web Pixels" não são Pix; "Reivindique" não é Vindi; a chave de recurso
+    # "ShopifyPaypalV4VisibilityTracking" existe em toda loja Shopify, com ou sem PayPal.
+    "PayPal": (re.compile(r"(?<![a-z])paypal(?!v\d)"),), "Vindi": (re.compile(r"\bvindi\b"),),
+    "Pix": (re.compile(r"\bpix\b"),),
 }
+
+
+def _achar(marca, bruto: str) -> tuple[int, int] | None:
+    """Posição da marca no código (texto simples ou regex), ou None."""
+    if isinstance(marca, re.Pattern):
+        return (m.start(), m.end()) if (m := marca.search(bruto)) else None
+    return (i, i + len(marca)) if (i := bruto.find(marca)) >= 0 else None
 MARKETING = {
     "Meta Pixel": ("connect.facebook.net", "fbq("), "Google Ads": ("googleadservices", "gtag/js?id=aw-"),
     "Google Analytics": ("google-analytics.com", "gtag/js?id=g-"), "Google Tag Manager": ("googletagmanager.com",),
@@ -235,10 +246,16 @@ def extrair(pagina: str, url: str) -> dict:
     for tag in sopa(["script", "style", "noscript", "svg", "template"]):
         tag.decompose()
     texto = re.sub(r"\s+", " ", sopa.get_text(" ")).strip()
-    precos += [_numero(p) for p in _PRECO.findall(_NAO_PRECO.sub(" ", texto))]
+    sem_ruido = _NAO_PRECO.sub(" ", texto)
+    trechos_de_preco: dict[float, str] = {}
+    for m in _PRECO.finditer(sem_ruido):
+        valor = _numero(m.group(1))
+        precos.append(valor)
+        trechos_de_preco.setdefault(valor, _recorte(sem_ruido, m.start(), m.end()))
 
     host = urlsplit(url).netloc
     redes, politicas, uteis, emails, telefones = {}, [], [], [], []
+    ev_politicas: dict[str, tuple[str, str]] = {}
     for destino, rotulo in links:
         try:
             partes = urlsplit(destino)
@@ -256,23 +273,64 @@ def extrair(pagina: str, url: str) -> dict:
         for nome, marcas in POLITICAS.items():
             if any(m in chave for m in marcas):
                 politicas.append(nome)
+                ev_politicas.setdefault(nome, (destino.split("#")[0], rotulo or partes.path))
                 if partes.netloc == host and nome in ("sobre", "contato", "privacidade", "troca e devolução"):
                     uteis.append(destino.split("#")[0])
     emails += re.findall(r"\b[\w.+-]+@[\w-]+\.(?:com|net|org|br|shop|store)(?:\.br)?\b", texto)
     telefones += re.findall(r"\(\d{2}\)\s?9?\d{4}[- ]?\d{4}", texto)
     minusculo = f"{titulo} {texto}".lower()
     descontos = [int(d) for d in re.findall(r"(\d{2})\s?%\s?(?:off|de desconto)", minusculo)]
+    plataforma = next((nome for nome, marcas in PLATAFORMAS if any(m in bruto for m in marcas)), "")
+    pagamentos = [n for n, marcas in PAGAMENTOS.items() if any(_achar(m, bruto) for m in marcas)]
+    marketing = [n for n, marcas in MARKETING.items() if any(m in bruto for m in marcas)]
+    cnpjs = achar_cnpjs(f"{texto} {pagina}")
+    emails = list(dict.fromkeys(emails))[:5]
+    telefones = list(dict.fromkeys(telefones))[:5]
+    whatsapp = "wa.me/" in bruto or "api.whatsapp.com" in bruto
+
+    # Prova de cada dado: onde (url) e o trecho que mostra. Código da página quando o sinal está no HTML.
+    evidencias: list[dict] = []
+
+    def no_codigo(campo: str, valor: str, marcas) -> None:
+        for marca in marcas:
+            if achado := _achar(marca, bruto):
+                evidencias.append(_evidencia(campo, valor, url, _recorte(pagina, *achado), "código da página"))
+                return
+
+    if plataforma:
+        no_codigo("plataforma", plataforma, dict(PLATAFORMAS)[plataforma])
+    for nome in pagamentos:
+        no_codigo("pagamento", nome, PAGAMENTOS[nome])
+    for nome in marketing:
+        no_codigo("marketing", nome, MARKETING[nome])
+    if whatsapp:
+        no_codigo("whatsapp", "sim", ("wa.me/", "api.whatsapp.com"))
+    for cnpj in cnpjs:
+        padrao = r"\W{0,3}".join(re.escape(c) for c in cnpj)
+        achado = re.search(padrao, texto, re.I) or re.search(padrao, pagina, re.I)
+        fonte = texto if achado and achado.string is texto else pagina
+        evidencias.append(_evidencia("cnpj", cnpj, url, _recorte(fonte, achado.start(), achado.end()) if achado else cnpj))
+    for nome, (destino, rotulo) in ev_politicas.items():
+        evidencias.append(_evidencia("politica", nome, destino, f"link na página: {rotulo}"))
+    for email in emails:
+        i = texto.find(email)
+        evidencias.append(_evidencia("email", email, url, _recorte(texto, i, i + len(email)) if i >= 0 else f"mailto:{email}"))
+    for telefone in telefones:
+        i = texto.find(telefone)
+        evidencias.append(_evidencia("telefone", telefone, url, _recorte(texto, i, i + len(telefone)) if i >= 0 else f"tel:{telefone}"))
+    for rede, endereco in redes.items():
+        evidencias.append(_evidencia("rede", rede, endereco, "link na página da loja"))
     return {
         "titulo": titulo[:200],
         "descricao": (meta.get("content", "") if meta else "").strip()[:500],
         "texto": texto,
-        "plataforma": next((nome for nome, marcas in PLATAFORMAS if any(m in bruto for m in marcas)), ""),
-        "pagamentos": [n for n, marcas in PAGAMENTOS.items() if any(m in bruto for m in marcas)],
-        "marketing": [n for n, marcas in MARKETING.items() if any(m in bruto for m in marcas)],
-        "cnpjs": achar_cnpjs(f"{texto} {pagina}"),
-        "emails": list(dict.fromkeys(emails))[:5],
-        "telefones": list(dict.fromkeys(telefones))[:5],
-        "whatsapp": "wa.me/" in bruto or "api.whatsapp.com" in bruto,
+        "plataforma": plataforma,
+        "pagamentos": pagamentos,
+        "marketing": marketing,
+        "cnpjs": cnpjs,
+        "emails": emails,
+        "telefones": telefones,
+        "whatsapp": whatsapp,
         "redes": redes,
         "politicas": list(dict.fromkeys(politicas)),
         "precos": [p for p in precos if 1 < p < 1_000_000],
@@ -281,7 +339,20 @@ def extrair(pagina: str, url: str) -> dict:
         "links_uteis": list(dict.fromkeys(uteis))[:4],
         "categorias": categorias,
         "produtos_amostra": produtos_amostra,
+        "evidencias": evidencias,
+        "trechos_de_preco": {v: (url, t) for v, t in trechos_de_preco.items()},
     }
+
+
+def _recorte(texto: str, inicio: int, fim: int, folga: int = 60) -> str:
+    """Trecho em volta do achado, em uma linha, com reticências quando cortado."""
+    a, b = max(0, inicio - folga), min(len(texto), fim + folga)
+    trecho = re.sub(r"\s+", " ", texto[a:b]).strip()
+    return f"{'…' if a else ''}{trecho}{'…' if b < len(texto) else ''}"[:200]
+
+
+def _evidencia(campo: str, valor: str, url: str, trecho: str, onde: str = "") -> dict:
+    return {"campo": campo, "valor": str(valor), "url": url, "trecho": f"[{onde}] {trecho}" if onde else trecho}
 
 
 def juntar(base: dict, outra: dict) -> None:
@@ -292,6 +363,10 @@ def juntar(base: dict, outra: dict) -> None:
     base["categorias"] = list(dict.fromkeys(base["categorias"] + outra["categorias"]))[:15]
     base["produtos_amostra"] = list(dict.fromkeys(base["produtos_amostra"] + outra["produtos_amostra"]))[:10]
     base["precos"] += outra["precos"]
+    vistas = {(e["campo"], e["valor"]) for e in base["evidencias"]}
+    base["evidencias"] += [e for e in outra["evidencias"] if (e["campo"], e["valor"]) not in vistas
+                           and (e["campo"] != "plataforma" or not base["plataforma"])]
+    base["trechos_de_preco"] = {**outra["trechos_de_preco"], **base["trechos_de_preco"]}
     base["whatsapp"] = base["whatsapp"] or outra["whatsapp"]
     base["plataforma"] = base["plataforma"] or outra["plataforma"]
     base["maior_desconto"] = max(filter(None, [base["maior_desconto"], outra["maior_desconto"]]), default=None)

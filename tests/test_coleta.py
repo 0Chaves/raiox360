@@ -138,6 +138,29 @@ def test_faixa_de_preco():
     assert faixa_de_preco(muitos) == (51.0, 86.0)
 
 
+def test_pagamento_sem_falso_positivo():
+    """Trechos reais (insiderstore, lupo, beide) que listavam Pix, PayPal e Vindi sem a loja usar."""
+    from app.coleta.extracao import extrair
+    falsos = ('<script>const pixelId = "123";</script><!-- [Web Pixels Manager] -->'
+              '<script>var f={"ShopifyPaypalV4VisibilityTracking":true}</script><p>Reivindique seu cupom</p>')
+    assert extrair(falsos, "https://loja.com.br/")["pagamentos"] == []
+    certos = '<p>Pague com Pix ou boleto.</p><img alt="PayPal" src="/paypal.svg"><p>Assinatura via Vindi</p>'
+    assert set(extrair(certos, "https://loja.com.br/")["pagamentos"]) == {"Pix", "Boleto", "PayPal", "Vindi"}
+
+
+def test_evidencias_da_loja(loja):
+    c = coletar(loja)
+    ev = {(e.campo, e.valor): e for e in c.evidencias}
+    assert "cdn.shopify.com" in ev[("plataforma", "Shopify")].trecho and ev[("plataforma", "Shopify")].url == loja
+    assert "11.222.333/0001-81" in ev[("cnpj", "11222333000181")].trecho
+    assert ev[("politica", "privacidade")].url == f"{loja}/politica-de-privacidade"
+    assert "Mercado Pago" in ev[("pagamento", "Mercado Pago")].trecho
+    assert ("email", "contato@lojaficticia.com.br") in ev and ("rede", "instagram") in ev
+    assert "189,90" in ev[("preco_minimo", "189.90")].trecho and "299,90" in ev[("preco_maximo", "299.90")].trecho
+    assert ev[("produtos_estimados", "240")].url == f"{loja}/sitemap.xml"
+    assert all(e.url for e in c.evidencias)  # toda prova aponta um endereço
+
+
 def test_coleta_preenche_faixa(loja):
     c = coletar(loja)  # a loja falsa mostra R$ 299,90 e R$ 189,90
     assert (c.preco_minimo, c.preco_maximo) == (189.9, 299.9)

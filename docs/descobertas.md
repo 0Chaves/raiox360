@@ -30,6 +30,12 @@ Levantado pelo Claude B a partir do `status/A.md` em 05/12; o Claude A confirma 
 - **Problema:** magazineluiza.com.br era lido como marketplace, o que apagava plataforma, CNPJ e pixels.
 - **Solução:** marketplace só quando o endereço aponta um vendedor; a página inicial é lida como site (A1.6).
 
+### Pagamento detectado em texto que não é pagamento
+- **Problema:** ao mostrar o trecho de cada pagamento (A2.3), apareceram falsos: Pix vinha de `pixelId`, PayPal de
+  uma chave interna de toda loja Shopify, Vindi de "Reivindique" (insiderstore, lupo).
+- **Solução:** palavra inteira para esses três, com teste. Sobra caso fraco, agora visível no trecho: na Insider,
+  PayPal vem da lista de cookies e Cielo do "Antifraude Cielo" (A3.1 confere).
+
 ## Claude B · Inteligência e desafios (Daniel)
 
 ### "Não encontrado" virava risco alto
@@ -64,7 +70,9 @@ Levantado pelo Claude B a partir do `status/A.md` em 05/12; o Claude A confirma 
 ### Detector de Pix casa com "pixel"
 - **Problema:** o padrão " pix" em `extracao.PAGAMENTOS` também casa com " pixel" (Meta Pixel). No lote, 54 lojas
   lidas estão marcadas com Pix e só 21 têm a palavra no texto lido.
-- **Solução:** pendente na coleta (A). No fit já atenuamos: Pix sem a palavra no texto vale 15 pontos, não 35.
+- **Solução:** na coleta (A2.3), Pix, PayPal e Vindi só casam como palavra inteira ("pixelId", "Web Pixels",
+  "ShopifyPaypalV4VisibilityTracking" e "Reivindique" não contam), com teste. Cada pagamento tem o trecho do
+  código em `evidencias`. No fit já atenuamos: Pix sem a palavra no texto vale 15 pontos, não 35.
 
 ### Sinais sem fonte
 - **Problema:** nenhum dos 459 sinais do lote tem `fonte` preenchida; a planilha do C mostra "sem endereço

@@ -1,5 +1,5 @@
 """Orquestra a coleta de uma entrada. (Dono: Claude A)"""
-from urllib.parse import urlsplit
+from urllib.parse import urljoin, urlsplit
 
 from ..modelos import Coleta
 from .acesso import abrir, baixar, diagnosticar, novo_cliente
@@ -69,11 +69,25 @@ def _coletar(entrada: str) -> Coleta:
         avisos.append("o site respondeu sem HTTPS")
     if len(dados["texto"]) < 200:
         avisos.append("quase sem texto: provável site montado em JavaScript")
+    evidencias = dados.pop("evidencias")
     if alvo.tipo == "marketplace":
         avisos.append("loja dentro de marketplace: os sinais técnicos são do marketplace")
         dados["plataforma"], dados["marketing"], dados["cnpjs"], dados["politicas"] = "", [], [], []
+        evidencias = [e for e in evidencias if e["campo"] not in ("plataforma", "marketing", "cnpj", "politica", "pagamento")]
     precos = dados.pop("precos")
+    trechos = dados.pop("trechos_de_preco")
     dados["preco_minimo"], dados["preco_maximo"] = faixa_de_preco(precos)
+    for campo in ("preco_minimo", "preco_maximo"):
+        if (valor := dados[campo]) is not None:
+            onde, trecho = trechos.get(valor, (pagina.url, "dados estruturados da página (JSON-LD)"))
+            evidencias.append({"campo": campo, "valor": f"{valor:.2f}", "url": onde, "trecho": trecho})
+    if produtos:
+        evidencias.append({"campo": "produtos_estimados", "valor": str(produtos), "url": urljoin(raiz, "/sitemap.xml"),
+                           "trecho": "endereços de produto contados no sitemap"})
+    if dados["categorias"]:
+        evidencias.append({"campo": "categorias", "valor": ", ".join(dados["categorias"][:5]), "url": pagina.url,
+                           "trecho": "menu, links de coleção e dados estruturados da página"})
+    dados["evidencias"] = evidencias[:60]
     dados.pop("links_uteis")
     dados["redes"] = {**dados["redes"], **redes}
     dados["texto"] = dados["texto"][:7000]

@@ -83,13 +83,25 @@ frete ("frete grátis acima de", "faltam R$ 5,00 para frete"), cashback e econom
 Sem preço (16): lojas VTEX, Shopify e outras que montam o preço em JavaScript (americanas, kabum, insider,
 vivara, renner, dafiti...). Para essas, o B deve tratar faixa como "não verificado".
 
+## Recado para o Daniel (B) e o Alexandre (C): A2.3 pronto
+
+**`coleta.evidencias` preenchido: cada item tem `campo`, `valor`, `url` e `trecho`.** Serve de `Sinal.fonte` (B2.4)
+e de "fonte (endereço) nos sinais" que o C pediu. Lojas reais dão de 18 a 24 evidências.
+- Campos: `plataforma`, `pagamento`, `marketing`, `whatsapp`, `cnpj`, `politica`, `email`, `telefone`, `rede`,
+  `preco_minimo`, `preco_maximo`, `produtos_estimados`, `categorias`.
+- `url` é a página onde o dado foi lido (política: o endereço do link; produtos: o `/sitemap.xml`).
+- Trecho começando com `[código da página]` foi achado no HTML, não no texto visível (pixels, plataforma).
+- Marketplace não traz evidência de plataforma, pixels, CNPJ, política nem pagamento (são do marketplace).
+- Pix, PayPal e Vindi agora só contam como palavra inteira: o falso "Pix" de `pixelId` (o B viu 54 lojas com Pix e
+  só 21 com a palavra) deve cair no próximo lote. Atualizei a "Solução" desse item em `docs/descobertas.md`.
+
 ## Fazendo
 
-A2.3 (evidências com endereço, que o C pediu).
+Nada; próximo é A2.4 (nota exibida pela loja).
 
 ## Para conferir em A3.1
 
-Pagamentos da Insider listaram PayPal, Cielo e Vindi (pode ser texto solto); kabum ok sem plataforma nem CNPJ.
+Insider: PayPal vem da lista de cookies e Cielo de "Antifraude Cielo" (o trecho mostra); kabum ok sem plataforma nem CNPJ.
 
 Preciso de (de quem): nada agora.
 Mudei em arquivo compartilhado: nada.
