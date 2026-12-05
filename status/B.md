@@ -54,9 +54,9 @@ Feito:
   regra (o texto da IA citava o número antigo); divergências do B2.7 passam de 1 para 13 linhas.
 - B3.1: o gabarito de 14 lojas (`dados/gabarito.csv`) foi julgado pelo Claude B só com os fatos lidos e aprovado pelo Daniel
   (Americanas em A). `python -m scripts.avaliar dados/gabarito.csv --lote saida/raiox.json` compara sem rede e sem gastar a
-  chave. No lote salvo: segmento 8/13, prioridade 8/14, produto 5/11. **A causa principal é a coleta:** das 64 lojas lidas, 21
+  chave. No lote salvo: segmento 8/13, prioridade 9/14 (Good Vibres corrigida para C com o OK do Daniel), produto 5/11. **A causa principal é a coleta:** das 64 lojas lidas, 21
   estão sem CNPJ lido (13 viram R) e das 43 com CNPJ, 42 saem A; KaBuM!, Electrolux e Zissou ficam em R só por isso.
-  Mudei um peso: domínio com mais de 5 anos soma -10 no risco (Amaro passa de C para A; 9/14 na prioridade). O CNPJ ausente
+  Mudei um peso: domínio com mais de 5 anos soma -10 no risco (Amaro passa de C para A; 10/14 na prioridade). O CNPJ ausente
   não foi afrouxado. Detalhes em `docs/metodologia/B-criterios-e-desafios.md`.
 Fazendo: nada em andamento. Reavaliar o gabarito depois do B2.2 (sessão na nuvem). O B1.2 (medir 5 leads)
 espera o limite da chave.
@@ -84,8 +84,6 @@ Preciso de (de quem):
 - Daniel: perguntar ao mentor o limite de uso da chave e se a busca na web está liberada (B0.3).
 - Marks (A): 21 das 64 lojas lidas ficam sem CNPJ lido (KaBuM!, Electrolux, Zissou, Amaro...) e por isso caem em R ou C;
   conferir se o CNPJ está no rodapé ou numa página institucional que a coleta não abre.
-- Daniel: a Good Vibres foi julgada R por falta de fatos, mas a descrição lida diz "sex shop" e a solução a manda para C
-  (produto adulto, zona cinzenta). Dizer se a linha do gabarito muda para C.
 Mudei em arquivo compartilhado: `CLAUDE.md`, seção Git (puxar antes de commitar e conferir conflitos) e seção nova
 Descobertas; arquivo novo `docs/descobertas.md`; `app/modelos.py` ganhou `Enriquecimento.matriz` (padrão vazio).
 Também mudei em arquivo compartilhado (avisar o Marks e o Alexandre): `app/config.py` (só a Anthropic; sem `BUSCA_URLS` nem

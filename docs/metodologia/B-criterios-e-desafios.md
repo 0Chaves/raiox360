@@ -161,7 +161,7 @@ do critério do kit, sem olhar o veredito da solução, e aprovadas pelo Daniel 
 Não é verdade absoluta: são o julgamento de uma IA e de uma pessoa sobre 14 lojas, e serve para achar onde a regra erra.
 `python -m scripts.avaliar dados/gabarito.csv --lote saida/raiox.json` compara sem rede e sem gastar a chave.
 
-Resultado no lote salvo de 05/12: segmento 8 de 13, prioridade 8 de 14 (9 de 14 com a mudança abaixo, simulada sobre o
+Resultado no lote salvo de 05/12: segmento 8 de 13, prioridade 9 de 14 (10 de 14 com a mudança abaixo, simulada sobre o
 mesmo lote), produto 5 de 11.
 
 - **Prioridade:** o erro principal vem da coleta, não do peso. Das 64 lojas lidas, 21 ficaram sem CNPJ lido (13 viram R, 3
@@ -175,8 +175,8 @@ mesmo lote), produto 5 de 11.
   domínio lida (a consulta ao RDAP quase nunca responde), e a evidência é fraca.
 - **Não mudamos:** o peso do CNPJ ausente. Afrouxar faria uma loja que esconde o CNPJ virar A; o certo é a coleta achá-lo.
   Também o desconto agressivo (+15): são 5 de 64 lojas, em época de promoção, sem dado para decidir.
-- **Erro do gabarito:** a Good Vibres foi julgada R porque os fatos vinham vazios; a descrição lida diz "sex shop", e a
-  solução acertou ao mandar para análise (C, zona cinzenta de produto adulto). A linha só muda no gabarito com o OK do Daniel.
+- **Erro do gabarito, corrigido:** a Good Vibres foi julgada R porque os fatos vinham vazios; a descrição lida diz "sex shop", e a
+  solução acertou ao mandar para análise (C, zona cinzenta de produto adulto). Com o OK do Daniel, a linha passou de R para C.
 
 ## O que testamos e descartamos
 
