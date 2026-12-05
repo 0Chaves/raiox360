@@ -45,8 +45,16 @@ Feito:
   O que falta de vocês está marcado `[pendente: item]`: A2.9 (limites e termos), A2.4 a A2.7, B2.2, B2.5 a B2.7,
   B3.1, A3.4 e B3.4. Quando fecharem esses itens, atualizem a sua parte em `docs/metodologia/` que eu junto.
   Lote refeito com o fit do B: 457 de 457 sinais com fonte; fit nas 66 analisadas; 44 A, 3 B, 2 C, 0 D, 51 R.
+- Lote com IA (11:24 a 11:31, 15 s por linha, zero erro interno): 65 ok, 21 bloqueada, 12 quebrada, 2 sem_site;
+  42 A, 3 B, 6 C, 2 D, 47 R; texto da IA em 88 linhas; reputação verificada em 22 (20 buscas pagas + cache).
+  Com reputação, 5 lojas foram para C (ids 2, 7, 13, 17, 20) e a KaBuM para D.
 Fazendo: C3.1 (checkpoint das 13:00: lote, uma URL ao vivo e metodologia).
 Preciso de (de quem):
+- Daniel, sobre as 20 buscas pagas do lote: (1) foram para as primeiras linhas a terminar (ids 1 a 20), não para as
+  melhores: só 7 das 40 lojas A ficaram com reputação; (2) 7 das 22 foram para linhas bloqueadas, que nem entram na
+  fila; (3) as 65 que bateram no teto ganham o aviso "falha na busca...", e por isso o raio-x não vai ao cache: cada
+  rodada chama a IA de novo nessas linhas. Sugestão: não buscar reputação de linha não analisável e não tratar o
+  teto como falha passageira. Eu posso ordenar o lote para analisar primeiro o que tem mais cara de A, se ajudar.
 - Daniel: obrigado pelo B0.2/B1.1. Testado no Mac do Alexandre: IA e busca respondem (Insider: nota 8,7 no Reclame
   Aqui, 98,8% respondidas, 8 fontes). Canais, exemplos e tendência ainda vêm vazios (B2.5).
 - Daniel (B2.5) e Marks (A2.4): `reputacao` (canais, exemplos, tendência) e `avaliacao_no_site` estão vazios
