@@ -54,6 +54,113 @@ DIGITAIS = {
     "assinatura": r"\bassinatura (mensal|anual)\b|\bplano (mensal|anual)\b",
 }
 _PRECO = re.compile(r"R\$\s?(\d{1,3}(?:\.\d{3})+,\d{2}|\d+,\d{2})")
+# Itens de menu que não dizem o que a loja vende: conta, ajuda, institucional, campanhas e promoções.
+_NAO_CATEGORIA = re.compile(
+    r"(?i)\b(entr(ar|e)|login|cadastr|minha conta|conta\b|carrinho|sacola|ajuda|atendimento|pedidos?|cliente|"
+    r"ver (tudo|todos|todas|mais)|saiba mais|todos os|home|in[ií]cio|blog|artigos|not[ií]cias|nossas lojas|lojas f[ií]sicas|"
+    r"\bapp\b|cart[aã]o|cep|favoritos|lista de desejos|sobre|quem somos|contato|fale conosco|trocas?|devolu|rastre|frete|"
+    r"promo|oferta|liquida|black|natal|lan[cç]amento|novidade|outlet|sale\b|cupo|desconto|mais vendid|presente|"
+    r"cyber|semana|dia d|exclusiv|leve|pague|gr[aá]tis|seja|parceir|afiliad|revend|influenc|trabalhe|imprensa|"
+    r"pol[ií]tica|termos|privacidade|acessibilidade|whatsapp|telefone|instagram|facebook|tiktok|youtube|empresas?\b|"
+    r"pular|conte[uú]do|menu|busca|pesquis|rodap|clique|perguntas|d[uú]vidas|informa[cç]|tamanhos?\b|pagamento|"
+    r"corporativ|servi[cç]o|inspire|necessidades|como funciona|indique|por produtos|\bmeus?\b|\bminhas?\b|\bsair\b|"
+    r"logout|mapa d|regulamento|seguran|sustentab|encontr|senha|bem[- ]?vind|perfil|nota fiscal|download|cota[cç]|"
+    r"mais categorias|todas as|sess[aã]o|@|hot[eé]is|eventos?\b|lista de casamento|clube|vitrine|achadinhos|"
+    r"pre[cç]o especial|^produtos$|^nossos produtos$|p[aá]gina inicial|identifica|garantia|boleto|consultar|"
+    r"click|retire|compare|personalize|^categorias?$|^lojas?$|^departamentos?$|^marcas$|^comprar$)")
+_NAO_PRODUTO = re.compile(r"(?i)^(comprar|ver|adicionar|saiba|confira|veja|mais)\b|produto indispon[ií]vel|esgotado")
+_CAMINHO_PRODUTO = re.compile(r"(?i)/(products?|produtos?|p)/[^/?#]+|/[^/?#]+/p/?$|-p-\d+")
+_CAMINHO_CATEGORIA = re.compile(r"(?i)/(collections|colecoes|categorias?|c|departamentos?)/([^/?#]+)")
+
+
+def _texto_curto(texto: str) -> str:
+    t = re.sub(r"\s+", " ", texto).strip(" >›»|-–·•")
+    if m := re.fullmatch(r"(?i)(.+?) categorias? \1", t):  # "Outros pets Categorias Outros pets"
+        return m.group(1)
+    palavras = t.split(" ")
+    if len(palavras) >= 3 and palavras[0].lower() == palavras[-1].lower():  # "Cachorro Categorias Cachorro"
+        return palavras[0]
+    metade = len(palavras) // 2
+    if len(palavras) % 2 == 0 and metade and [p.lower() for p in palavras[:metade]] == [p.lower() for p in palavras[metade:]]:
+        return " ".join(palavras[:metade])  # "Maquiagem Maquiagem"
+    return t
+
+
+def _categoria_valida(texto: str) -> bool:
+    t = _texto_curto(texto)
+    return (3 <= len(t) <= 35 and len(t.split()) <= 5 and not _NAO_CATEGORIA.search(t)
+            and not re.search(r"\d{2,}|R\$|%", t) and any(c.isalpha() for c in t))
+
+
+def _de_slug(slug: str) -> str:
+    """'jeans-para-altas-1tsu4' -> 'jeans para altas' (tira o código aleatório do fim)."""
+    slug = re.sub(r"(?i)\.html?$", "", slug)
+    partes = [p for p in re.split(r"[-_]+", slug) if p]
+    if partes and len(partes[-1]) >= 4 and re.search(r"\d", partes[-1]) and re.search(r"[a-z]", partes[-1], re.I):
+        partes = partes[:-1]
+    return _texto_curto(" ".join(p for p in partes if not p.isdigit()))
+
+
+def categorias_e_produtos(sopa, url: str) -> tuple[list[str], list[str]]:
+    """O que a loja vende: categorias do menu e dos links de coleção; amostra de produtos do JSON-LD e dos links."""
+    categorias, produtos = [], []
+    for bloco in sopa.find_all("script", type="application/ld+json"):
+        try:
+            dados = json.loads(bloco.string or "")
+        except (ValueError, RecursionError):
+            continue
+        pilha = dados if isinstance(dados, list) else [dados]
+        while pilha:
+            no = pilha.pop()
+            if isinstance(no, list):
+                pilha += no
+            elif isinstance(no, dict):
+                tipo = str(no.get("@type", ""))
+                if "Product" in tipo and isinstance(no.get("name"), str):
+                    produtos.append(_texto_curto(html_lib.unescape(no["name"]))[:90])
+                    if isinstance(no.get("category"), str):
+                        categorias.append(no["category"].split(">")[-1])
+                if "BreadcrumbList" in tipo:
+                    itens = no.get("itemListElement")
+                    for item in (itens if isinstance(itens, list) else [])[1:]:
+                        if not isinstance(item, dict):
+                            continue
+                        interno = item.get("item")
+                        nome = item.get("name") or (interno.get("name") if isinstance(interno, dict) else None)
+                        if isinstance(nome, str):
+                            categorias.append(nome)
+                pilha += [v for v in no.values() if isinstance(v, (dict, list))]
+    menus = sopa.find_all(["nav", "header"]) + sopa.find_all(class_=re.compile(r"(?i)menu|categor|departament"))
+    for menu in menus[:40]:
+        for a in menu.find_all("a")[:200]:
+            categorias.append(a.get_text(" ", strip=True))
+    host = urlsplit(url).netloc
+    for a in sopa.find_all("a", href=True)[:3000]:
+        try:
+            destino = urljoin(url, a["href"])
+            partes = urlsplit(destino)
+        except ValueError:
+            continue
+        if partes.netloc and partes.netloc != host:
+            continue
+        texto = _texto_curto(a.get_text(" ", strip=True))
+        if m := _CAMINHO_CATEGORIA.search(partes.path):
+            categorias.append(texto if _categoria_valida(texto) else _de_slug(m.group(2)))
+        elif _CAMINHO_PRODUTO.search(partes.path) and 6 <= len(texto) <= 90 and not re.search(r"R\$|^\W*$", texto):
+            produtos.append(texto)
+    vistas, saida_cat = set(), []
+    for c in categorias:
+        c = _texto_curto(html_lib.unescape(c))
+        if _categoria_valida(c) and c.lower() not in vistas:
+            vistas.add(c.lower())
+            saida_cat.append(c)
+    vistos, saida_prod = set(vistas), []  # nome igual a uma categoria é link de menu, não produto
+    for p in produtos:
+        p = re.sub(r"(?i)\s*produto indispon[ií]vel\s*$", "", p).strip()
+        if p and p.lower() not in vistos and len(p) >= 4 and not _NAO_PRODUTO.search(p):
+            vistos.add(p.lower())
+            saida_prod.append(p)
+    return saida_cat[:15], saida_prod[:10]
 
 
 def cnpj_valido(valor: str) -> bool:
@@ -113,6 +220,7 @@ def extrair(pagina: str, url: str) -> dict:
     titulo = sopa.title.get_text(" ", strip=True) if sopa.title else ""
     meta = sopa.find("meta", attrs={"name": "description"}) or sopa.find("meta", attrs={"property": "og:description"})
     precos = _precos_json(sopa)
+    categorias, produtos_amostra = categorias_e_produtos(sopa, url)  # antes de tirar os <script> (JSON-LD)
     links = []
     for a in sopa.find_all("a", href=True):
         try:
@@ -166,6 +274,8 @@ def extrair(pagina: str, url: str) -> dict:
         "maior_desconto": max(descontos, default=None),
         "sinais_digitais": [n for n, padrao in DIGITAIS.items() if re.search(padrao, minusculo)],
         "links_uteis": list(dict.fromkeys(uteis))[:4],
+        "categorias": categorias,
+        "produtos_amostra": produtos_amostra,
     }
 
 
@@ -174,6 +284,8 @@ def juntar(base: dict, outra: dict) -> None:
     for chave in ("pagamentos", "marketing", "cnpjs", "emails", "telefones", "politicas", "sinais_digitais"):
         base[chave] = list(dict.fromkeys(base[chave] + outra[chave]))
     base["redes"] = {**outra["redes"], **base["redes"]}
+    base["categorias"] = list(dict.fromkeys(base["categorias"] + outra["categorias"]))[:15]
+    base["produtos_amostra"] = list(dict.fromkeys(base["produtos_amostra"] + outra["produtos_amostra"]))[:10]
     base["precos"] += outra["precos"]
     base["whatsapp"] = base["whatsapp"] or outra["whatsapp"]
     base["plataforma"] = base["plataforma"] or outra["plataforma"]
@@ -189,8 +301,16 @@ def _locs(xml: str) -> list[str]:
     return [html_lib.unescape(u) for u in re.findall(r"<loc>\s*(?:<!\[CDATA\[)?\s*([^<\]]+?)\s*(?:\]\]>)?\s*</loc>", xml)]
 
 
-def contar_produtos(raiz: str, cliente) -> int | None:
-    """Estimativa pelo sitemap. None quando não dá para saber."""
+def nome_do_endereco(url: str) -> str:
+    """Nome legível a partir do endereço do produto: /products/camiseta-preta, /tenis-x-123/p."""
+    trechos = [t for t in urlsplit(url).path.split("/") if t]
+    if trechos and trechos[-1].lower() == "p":
+        trechos = trechos[:-1]
+    return _de_slug(trechos[-1]) if trechos else ""
+
+
+def contar_produtos(raiz: str, cliente, amostra: list[str] | None = None) -> int | None:
+    """Estimativa pelo sitemap. None quando não dá para saber. Se `amostra` vier, recebe alguns endereços de produto."""
     mapa = baixar(urljoin(raiz, "/sitemap.xml"), cliente)
     if mapa.status != 200 or "<loc" not in mapa.texto:
         return None
@@ -200,6 +320,12 @@ def contar_produtos(raiz: str, cliente) -> int | None:
         for filho in [u for u in enderecos if re.search(r"(?i)produ[ct]", u)][:5]:
             parte = baixar(filho, cliente)
             if parte.status == 200:
-                total += len(_locs(parte.texto))
+                locs = _locs(parte.texto)
+                total += len(locs)
+                if amostra is not None and len(amostra) < 30:
+                    amostra += locs[:30]
         return total or None
-    return sum(bool(re.search(r"(?i)/(produtos?|products?|productos)/|/p/?$", u)) for u in enderecos) or None
+    produtos = [u for u in enderecos if re.search(r"(?i)/(produtos?|products?|productos)/|/p/?$", u)]
+    if amostra is not None:
+        amostra += produtos[:30]
+    return len(produtos) or None

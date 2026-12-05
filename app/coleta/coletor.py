@@ -3,7 +3,7 @@ from urllib.parse import urlsplit
 
 from ..modelos import Coleta
 from .acesso import abrir, baixar, diagnosticar, novo_cliente
-from .extracao import contar_produtos, extrair, juntar, preco_mediano
+from .extracao import contar_produtos, extrair, juntar, nome_do_endereco, preco_mediano
 from .limpeza import chave_parceiro, dominio_raiz, limpar, normalizar
 from .social import PERFIL_VAZIO, site_do_perfil
 
@@ -57,7 +57,11 @@ def _coletar(entrada: str) -> Coleta:
             if diagnosticar(extra)[0] == "ok":
                 juntar(dados, extrair(extra.texto, extra.url))
                 visitadas.append(extra.url)
-        produtos = None if alvo.tipo == "marketplace" else contar_produtos(raiz, cliente)
+        do_sitemap: list[str] = []
+        produtos = None if alvo.tipo == "marketplace" else contar_produtos(raiz, cliente, do_sitemap)
+        if not dados["produtos_amostra"]:  # loja em JavaScript: o sitemap ainda diz o que ela vende
+            nomes = [n for n in (nome_do_endereco(u) for u in do_sitemap) if len(n) >= 4 and not n.isdigit()]
+            dados["produtos_amostra"] = list(dict.fromkeys(nomes))[:10]
 
     if pagina.cadeia and dominio_raiz(urlsplit(pagina.cadeia[0]).hostname or "") != dominio_raiz(partes.hostname or ""):
         avisos.append(f"o endereço redirecionou para {partes.hostname}")

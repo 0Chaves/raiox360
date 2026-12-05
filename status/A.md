@@ -65,9 +65,20 @@ Atualizado: 05/12, etapa 1 concluída (A1.1 a A1.5)
   a página inicial do marketplace é a própria empresa e é lida como site. Hoje o Magalu segue bloqueado (403), mas
   na demo `amazon.com.br` sairia sem dados.
 
+## Recado para o Daniel (B)
+
+**A2.1 pronto: `coleta.categorias` (até 15) e `coleta.produtos_amostra` (até 10) preenchidos.** Nas 60 lojas ok:
+57 com categorias, 46 com amostra de produtos, só 1 sem nenhum (goodvibres, site em JavaScript). Exemplos:
+gsuplementos -> Proteínas, Termogênicos, Vitaminas, Aminoácidos; vivara -> Anéis, Alianças, Brincos; cobasi ->
+Cachorro, Gato, Pássaro; rennovaoficial -> Bioestimuladores, Deep Line Lido (vale olhar na política de risco).
+De onde vem: JSON-LD (`Product.name`, `Product.category`, `BreadcrumbList`), menu (`nav`, `header`, classes
+"menu"/"categor"), links de coleção (`/collections/`, `/categoria/`, `/c/`) e, se a página não tiver produtos,
+nomes tirados dos endereços do sitemap. Itens de conta, ajuda, institucional e campanha são filtrados.
+Limite: é heurística; pode sobrar um item de menu que não é categoria (ex.: "Cartões Renner").
+
 ## Fazendo
 
-Etapa 2: A2.1 (categorias e produtos_amostra).
+A2.2 (preco_minimo e preco_maximo).
 
 ## Para conferir em A3.1
 

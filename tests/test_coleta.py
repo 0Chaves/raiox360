@@ -87,6 +87,48 @@ def test_pagina_interna_inexistente_cai_na_raiz(loja):
     assert c.status == "ok" and c.url_final == loja
 
 
+PAGINA_MENU = """<html><head><script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+ {"@type":"Product","name":"Whey Protein Baunilha 900g","category":"Suplementos > Proteínas"},
+ {"@type":"BreadcrumbList","itemListElement":[{"position":1,"name":"Home"},{"position":2,"item":{"name":"Termogênicos"}}]}]}
+</script></head><body>
+<a href="#main">Pular para o conteúdo principal</a>
+<nav><a href="/conta">Entrar</a><a href="/carrinho">Carrinho</a><a href="/collections/creatina">Creatina</a>
+<a href="/collections/black-friday">Black Friday até 60% OFF</a><a href="/ofertas">Ofertas</a><a href="/c/vitaminas">Vitaminas</a>
+<a href="/todos">Ver todos</a><a href="/racao">Cachorro Categorias Cachorro</a><a href="/conta/dados">Meus dados</a>
+<a href="/mapa">Mapa do Site</a><a href="/lojas">Encontre uma loja</a><a href="/maquiagem">Maquiagem Maquiagem</a></nav>
+<a href="/p/vitaminas">Vitaminas</a>
+<a href="/categorias/pre-treino-1tsu4"></a>
+<a href="/products/creatina-300g">Creatina Monohidratada 300g</a><a href="/products/x">Comprar</a>
+<a href="/tenis-corrida-azul-123/p">Tênis Corrida Azul</a>
+<a href="https://outra.com/collections/fora">Fora</a>
+</body></html>"""
+
+
+def test_categorias_e_produtos_da_pagina():
+    from app.coleta.extracao import extrair
+    d = extrair(PAGINA_MENU, "https://www.loja.com.br/")
+    assert {"Creatina", "Vitaminas", "Cachorro", "Proteínas", "Termogênicos", "pre treino", "Maquiagem"} <= set(d["categorias"])
+    assert not {"Entrar", "Carrinho", "Ofertas", "Ver todos", "Black Friday até 60% OFF", "Fora", "Meus dados",
+                "Mapa do Site", "Encontre uma loja"} & set(d["categorias"])
+    assert "Vitaminas" not in d["produtos_amostra"]  # link de menu com /p/ não vira produto
+    assert not any("Pular" in c for c in d["categorias"])
+    assert d["produtos_amostra"][:1] == ["Whey Protein Baunilha 900g"]
+    assert {"Creatina Monohidratada 300g", "Tênis Corrida Azul"} <= set(d["produtos_amostra"])
+    assert "Comprar" not in d["produtos_amostra"]
+
+
+@pytest.mark.parametrize("url,nome", [
+    ("https://loja.com.br/products/camiseta-preta-basica", "camiseta preta basica"),
+    ("https://loja.vtex.com.br/tenis-corrida-x-123/p", "tenis corrida x"),
+    ("https://loja.com.br/produtos/calca-wide-leg-1a2b3/", "calca wide leg"),
+    ("https://loja.com.br/products/12345", ""),
+])
+def test_nome_do_produto_pelo_endereco(url, nome):
+    from app.coleta.extracao import nome_do_endereco
+    assert nome_do_endereco(url) == nome
+
+
 def test_cnpj_numerico_e_alfanumerico():
     assert cnpj_valido("11.222.333/0001-81")
     assert not cnpj_valido("11.222.333/0001-80")
