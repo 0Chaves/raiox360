@@ -1,6 +1,6 @@
 # Status C · Alexandre
 
-Atualizado: 05/12, etapa 1 completa; C2.1 a C2.3 feitos; C0.3 pendente
+Atualizado: 05/12, etapa 1 completa; C2.1 a C2.4 feitos; C0.3 pendente
 Feito:
 - C0.2: planilha do kit (pág. 18) em `dados/urls.csv`: 100 linhas, colunas `id,url_bruta`, ids 1 a 100.
   O link de exportação pede login do Google; li pela conta do Alexandre.
@@ -33,7 +33,10 @@ Feito:
   resolvidas, canais com endereço, do que reclamam e o que elogiam, tendência e base, exemplos com data e endereço,
   real ou falsa, e a nota exibida no próprio site à parte ("declarada pela própria loja").
   Hoje as 63 saem "não verificado": sem chave não há busca. Enche sozinha com o B2.5 e a chave.
-Fazendo: C2.4 (tela: quatro lentes, alertas com link da fonte, divergências e fit).
+- C2.4: tela de uma loja com abas Comercial, CS, Suporte, Risco, Fit (desafio 01), Percepção (desafio 02) e
+  Evidências; alertas e canais com link para a fonte (só http/https; o resto vira texto); divergências em destaque;
+  posição na fila e "mesmo parceiro" no topo. Testada com AppTest e com raios-x reais do lote.
+Fazendo: C2.5 (modo ao vivo: 3 URLs de uma vez, progresso e onde cada uma entraria na fila das 100).
 Preciso de (de quem):
 - **Daniel: o time decidiu usar a chave da Anthropic** (`LLM_PROVIDER=anthropic`, `RAIOX_BUSCA=anthropic`).
   Testei no Mac do Alexandre com `scripts.testar_llm "Insider Store"`: a chave vale e o modelo `claude-haiku-5-5`

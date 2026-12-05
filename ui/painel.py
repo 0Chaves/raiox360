@@ -12,7 +12,7 @@ from app import config
 from app.entrada import ler_linhas
 from app.modelos import NOMES_SEGMENTO, RaioX
 from app.pipeline import analisar
-from app.relatorio import PRIORIDADES, evidencias, linha, nome_da_loja, ordenar
+from app.relatorio import PRIORIDADES, evidencias, lente_comercial, linha, nome_da_loja, ordenar
 from scripts.lote import rodar
 
 st.set_page_config(page_title="RaioX360", layout="wide")
@@ -30,23 +30,49 @@ def seguro(texto: str) -> str:
     return re.sub(r"([\\`*_\[\]<>#|~$!])", r"\\\1", texto or "")
 
 
+def link(texto: str, url: str) -> str:
+    """Link só para endereço http(s) limpo; o resto vira texto. O texto do link também é escapado."""
+    if re.fullmatch(r"https?://[^\s()<>\[\]\\]+", url or ""):
+        return f"[{seguro(texto) or 'fonte'}]({url})"
+    return seguro(texto)
+
+
+def com_fonte(texto: str, evidencia: str, fonte: str) -> str:
+    prova = seguro(f"{texto}: {evidencia}" if evidencia else texto)
+    if re.fullmatch(r"https?://\S+", fonte or ""):
+        return f"{prova} ({link('fonte', fonte)})"
+    return f"{prova} _(fonte: {seguro(fonte) or 'sem endereço registrado'})_"
+
+
+def campo(rotulo: str, valor: str) -> None:
+    st.markdown(f"**{rotulo}:** {seguro(valor) or '_não verificado_'}")
+
+
+def lista(itens: list[str], vazio: str) -> None:
+    st.markdown("\n".join(f"- {i}" for i in itens) if itens else f"_{vazio}_")
+
+
 def mostrar(r: RaioX) -> None:
-    a, c = r.avaliacao, r.coleta
+    a, c, e = r.avaliacao, r.coleta, r.enriquecimento
     st.subheader("Raio-x")
     st.text(nome_da_loja(r))
-    st.caption(f"{c.status} · {r.segundos:.0f}s · análise por {a.origem}")
+    fila = f" · posição {r.posicao_na_fila} na fila" if r.posicao_na_fila else ""
+    parceiro = f" · mesmo parceiro da linha {r.mesmo_parceiro_que}" if r.mesmo_parceiro_que else ""
+    st.caption(f"{c.status} · {r.segundos:.0f}s · análise por {a.origem}{fila}{parceiro}")
     st.text(c.url_final or c.alvo.url or r.entrada)
     if c.status != "ok":
         st.warning(c.motivo)
     for erro in r.erros:
         st.error(erro)
     colunas = st.columns(5)
-    medido = a.potencial or a.risco
+    medido = c.status == "ok" and bool(a.potencial or a.risco)
     colunas[0].metric("Prioridade", a.prioridade, PRIORIDADES[a.prioridade], delta_color="off")
-    colunas[1].metric("Segmento", NOMES_SEGMENTO[a.segmento] if medido else "-")
+    colunas[1].metric("Squad", NOMES_SEGMENTO[a.segmento] if medido else "-")
     colunas[2].metric("Potencial", a.potencial if medido else "-")
     colunas[3].metric("Risco", a.risco if medido else "-")
     colunas[4].metric("Verificado", f"{a.confianca}%")
+    for d in a.divergencias:
+        st.warning(f"Fontes discordam: {seguro(d)}")
     perguntas = [("Vale a pena ir atrás?", a.vale_a_pena), ("Quem vai cuidar?", a.quem_cuida),
                  ("O que vai dar mais trabalho?", a.trabalho), ("Dá para confiar?", a.confiavel)]
     quadros = st.columns(2)
@@ -54,22 +80,83 @@ def mostrar(r: RaioX) -> None:
         with quadros[i % 2].container(border=True):
             st.markdown(f"**{pergunta}**")
             st.markdown(seguro(resposta))
-    st.markdown("**O negócio**")
-    st.markdown(seguro(a.resumo))
-    st.markdown("**Voz do cliente**")
-    st.markdown(seguro(a.voz_do_cliente))
-    for fonte in r.enriquecimento.reputacao.fontes:
-        st.text(fonte)
-    if a.produtos:
-        st.markdown("**Produtos Appmax**")
+
+    comercial, cs, suporte, risco, fit, percepcao, provas = st.tabs(
+        ["Comercial", "CS", "Suporte", "Risco", "Fit (desafio 01)", "Percepção (desafio 02)", "Evidências"])
+    with comercial:
+        st.markdown(seguro(a.resumo))
+        for rotulo, valor in lente_comercial(r).items():
+            campo(rotulo.removeprefix("comercial: ").capitalize(), valor)
+        for rede, endereco in c.redes.items():
+            st.markdown(f"- {link(rede, endereco)}")
+    with cs:
+        campo("Squad", f"{a.segmento} - {NOMES_SEGMENTO[a.segmento]}" if medido else "")
+        campo("Por quê", a.segmento_motivo)
+        if a.squad_alternativo:
+            campo("Fica entre dois; também", f"{a.squad_alternativo} - {NOMES_SEGMENTO[a.squad_alternativo]}")
+        campo("Quem vai cuidar", a.quem_cuida)
+        st.markdown("**Oferecer depois**")
+        lista([seguro(o) for o in a.oferecer_depois], "nada registrado")
+    with suporte:
+        campo("O que vai dar trabalho", a.trabalho)
+        st.markdown("**Pontos de atenção**")
+        lista([seguro(p) for p in a.pontos_de_atencao], "nada registrado")
+        campo("Plataforma", c.plataforma)
+    with risco:
+        campo("Dá para confiar", a.confiavel)
+        st.markdown("**Alertas, com a fonte**")
+        alertas = [com_fonte(s.descricao, s.evidencia, s.fonte) for s in a.sinais if s.eixo == "risco" and s.peso > 0]
+        alertas += [com_fonte(f"{p.situacao.upper()}: {p.categoria}", p.evidencia, p.fonte) for p in a.alertas_politica]
+        lista(alertas, "nenhum alerta")
+        st.markdown("**Fontes que discordam**")
+        lista([seguro(d) for d in a.divergencias], "nenhuma divergência registrada")
+        if e.checagens:
+            st.markdown("**Consultas a fontes externas**")
+            st.dataframe(pd.DataFrame([x.model_dump() for x in e.checagens]), hide_index=True,
+                         column_config={"url": st.column_config.LinkColumn("endereço")})
+        if e.empresa:
+            campo("CNPJ", f"{e.empresa.cnpj} · {e.empresa.razao_social} · {e.empresa.situacao} · aberta em {e.empresa.abertura} ({e.empresa.fonte})")
+        if e.dominio:
+            campo("Domínio", f"registrado em {e.dominio.registrado_em} ({e.dominio.fonte})")
+    with fit:
+        if a.fit:
+            st.dataframe(pd.DataFrame([{"produto": f.produto, "nota": f.nota, "por quê": f.porque, "sinais": "; ".join(f.sinais)}
+                                       for f in a.fit]), hide_index=True,
+                         column_config={"nota": st.column_config.ProgressColumn("nota", min_value=0, max_value=100, format="%d")})
+        else:
+            st.caption("Nota de fit dos 10 produtos ainda não calculada; abaixo, os produtos recomendados.")
         for p in a.produtos:
             st.markdown(f"- **{seguro(p.produto)}**: {seguro(p.porque)} _Abordagem:_ {seguro(p.abordagem)}")
-    if a.sinais:
-        st.markdown("**Evidências que formam as notas**")
-        st.dataframe(pd.DataFrame([s.model_dump() for s in a.sinais]), hide_index=True)
-    with st.expander("Tudo o que foi coletado"):
-        st.json(r.model_dump())
-    st.download_button("Baixar JSON", r.model_dump_json(indent=2), "raiox.json")
+    with percepcao:
+        rep = e.reputacao
+        if not rep.verificada:
+            st.info("Reputação não verificada: não sabemos, o que é diferente de \"está bom\".")
+        st.markdown(seguro(a.voz_do_cliente))
+        numeros = {"nota (0 a 10)": rep.nota, "avaliações": rep.avaliacoes, "respondidas %": rep.respondidas_pct,
+                   "resolvidas %": rep.resolvidas_pct, "positivas %": rep.positivas_pct}
+        st.markdown(" · ".join(f"{k}: **{v}**" for k, v in numeros.items() if v is not None) or "")
+        campo("Tendência", f"{rep.tendencia}" + (f" ({rep.tendencia_base})" if rep.tendencia_base else ""))
+        st.markdown("**Onde falam**")
+        lista([link(x.nome, x.url) + (f" · nota {x.nota}" if x.nota is not None else "") for x in rep.canais], "nenhum canal encontrado")
+        st.markdown("**Do que reclamam / o que elogiam**")
+        lista([seguro(f"− {x}") for x in rep.temas_negativos] + [seguro(f"+ {x}") for x in rep.temas_positivos], "sem temas")
+        st.markdown("**Exemplos**")
+        lista([f"{seguro(x.texto)} _({x.sentimento}{', ' + seguro(x.data) if x.data else ''})_ {link('fonte', x.url)}"
+               for x in rep.exemplos], "nenhum exemplo")
+        if rep.alertas_autenticidade:
+            st.markdown("**Opinião real ou falsa?**")
+            lista([seguro(x) for x in rep.alertas_autenticidade], "")
+        if c.avaliacao_no_site and c.avaliacao_no_site.nota is not None:
+            s = c.avaliacao_no_site
+            st.caption(f"Nota exibida no próprio site (declarada pela loja): {s.nota} de 5 em {s.quantidade or '?'} avaliações")
+        lista([link(f, f) for f in rep.fontes], "nenhuma fonte")
+    with provas:
+        if a.sinais:
+            st.dataframe(pd.DataFrame([s.model_dump() for s in a.sinais]), hide_index=True,
+                         column_config={"fonte": st.column_config.LinkColumn("fonte")})
+        with st.expander("Tudo o que foi coletado"):
+            st.json(r.model_dump())
+    st.download_button("Baixar JSON", r.model_dump_json(indent=2), "raiox.json", key=f"json-{r.id}-{r.entrada}")
 
 
 uma, varias = st.tabs(["Uma loja", "Lote"])

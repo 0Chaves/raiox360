@@ -98,3 +98,33 @@ Levantado pelo Claude B a partir do `status/C.md` em 05/12; o Claude C confirma 
 - **Problema:** reputação verificada em nenhuma das 100: sem chave não há busca, e a aba "percepção" sai "não
   verificado".
 - **Solução:** pendente (B0.2, B2.5 e A2.4).
+
+### Linha vazia da planilha sumia e levava o id junto
+- **Problema:** o leitor descartava linhas vazias e numerava as outras de novo; a saída teria menos linhas que a
+  planilha e ids trocados, contra a regra do kit de uma linha por linha.
+- **Solução:** `ler_linhas` mantém `id` e `url_bruta` de toda linha; vazia sai como "inválida", com teste (C1.1).
+
+### Cópia do parceiro herdaria a falha de uma página interna
+- **Problema:** ao analisar só a primeira linha de cada parceiro, uma primeira linha quebrada (página interna 404,
+  como a Petlove `/feminino/novidades`) passaria a falha para a linha boa do mesmo parceiro.
+- **Solução:** só copia quando a primeira abriu; senão as outras linhas são analisadas. Netshoes (11/90) e Petz
+  (39/89) caem nesse caso (C1.3).
+
+### A mesma loja duas vezes no ranking de fit
+- **Problema:** na aba "fit por produto", a Insider aparecia em 1º e 2º para Shopify (ids 15 e 87).
+- **Solução:** o mesmo site conta uma vez na aba (C2.2), e depois o C1.3 marcou as repetidas.
+
+### "Porte demais" na planilha
+- **Problema:** a base pública do CNPJ chama de "DEMAIS" quem não é micro nem pequena; a lente comercial mostrava
+  "porte demais".
+- **Solução:** sai "porte médio ou grande (CNPJ)" (C2.1).
+
+### Chave da Anthropic dava 404 dentro do Claude Code
+- **Problema:** com a chave certa, a IA respondia 404. O terminal do Claude Code define `ANTHROPIC_BASE_URL` sem
+  `/v1`, e o `config.py` usa esse mesmo nome para trocar o endereço; o `.env` não sobrescreve o ambiente.
+- **Solução:** pendente (no B). Sem a variável, a IA responde; diagnóstico em `status/C.md`.
+
+### Busca de reputação parava antes de responder
+- **Problema:** a busca com `claude-haiku-5-5` fez 4 consultas, pensou e parou no limite de 2000 tokens sem escrever
+  a resposta ("a resposta não trouxe JSON").
+- **Solução:** pendente (no B): subir `max_tokens` ou limitar o raciocínio.

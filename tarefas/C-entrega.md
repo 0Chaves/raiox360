@@ -26,7 +26,7 @@
 - [x] **C2.1** Planilha final, uma linha por linha original: id, status, motivo, notas, alertas com a fonte, squad e justificativa, posição na fila e as quatro lentes.
 - [x] **C2.2** Desafio 01 na saída: aba "fit por produto", com os leads que mais ganham com cada um e o porquê.
 - [x] **C2.3** Desafio 02 na saída: aba "percepção" com canais, temas, tendência, exemplos e endereços.
-- [ ] **C2.4** Tela: quatro lentes, alertas com link da fonte, divergências e fit completo.
+- [x] **C2.4** Tela: quatro lentes, alertas com link da fonte, divergências e fit completo.
 - [ ] **C2.5** Modo ao vivo: colar 3 URLs de uma vez, ver o progresso e onde cada uma entraria na fila das 100.
 - [ ] **C2.6** Rascunho de `docs/METODOLOGIA.md` com as partes do A e do B, para mostrar no checkpoint.
 

@@ -122,6 +122,26 @@ def test_percepcao():
     assert linhas[1]["reputação"] == "não verificado" and linhas[1]["tendência"] == "sem dados"
 
 
+def test_tela_mostra_lentes_alertas_e_fit():
+    from streamlit.testing.v1 import AppTest
+
+    r = _raio("4", "C", 80, 60)
+    r.avaliacao.sinais = [Sinal(eixo="risco", descricao="Domínio novo", peso=20, evidencia="40 dias", fonte="https://registro.br/x"),
+                          Sinal(eixo="risco", descricao="Truque", peso=5, fonte="javascript:alert(1)")]
+    r.avaliacao.divergencias = ["site diz CNPJ ativo; base pública diz baixado"]
+    r.avaliacao.fit = [Fit(produto="Antifraude Appmax", nota=80, porque="risco", sinais=["domínio novo"])]
+    r.enriquecimento.reputacao = Reputacao(verificada=True, nota=6.0, canais=[Canal(nome="Reclame Aqui", url="https://reclameaqui.com.br/x")])
+    tela = AppTest.from_file("../ui/painel.py", default_timeout=30)
+    tela.session_state["raio"] = r
+    tela.run()
+    assert not tela.exception
+    textos = " ".join(m.value for m in tela.markdown)
+    assert "[fonte](https://registro.br/x)" in textos and "(javascript:" not in textos
+    assert "[Reclame Aqui](https://reclameaqui.com.br/x)" in textos
+    assert any("Fontes discordam" in w.value for w in tela.warning)
+    assert {"Comercial", "CS", "Suporte", "Risco", "Fit (desafio 01)", "Percepção (desafio 02)"} <= {t.label for t in tela.tabs}
+
+
 def test_pipeline_e_cache(loja):
     primeiro = analisar(loja)
     assert primeiro.coleta.status == "ok" and not primeiro.erros
