@@ -365,6 +365,16 @@ def test_nota_exibida_pela_loja():
     assert [e["valor"] for e in dados["evidencias"] if e["campo"] == "selo_de_avaliacao"] == ["Trustvox"]
 
 
+@pytest.mark.parametrize("trecho,cnpj", [
+    ('"text":"Curitiba - PR CNPJ: 13.986.197\\u002F0001-21","blockClass"', "13986197000121"),  # Electrolux (VTEX)
+    ('"text":"HOPE DO NORDESTE LTDA | CNPJ: 03.007.414\\u002F0001-30"', "03007414000130"),
+    ('{"rodape":"CNPJ 64.731.433\\/0001-08"}', "64731433000108"),
+    ("ZISSOU S.A. | CNPJ: 24.878.066/000147<br/>", "24878066000147"),  # sem o hífen
+])
+def test_cnpj_em_json_escapado_e_sem_hifen(trecho, cnpj):
+    assert achar_cnpjs(trecho) == [cnpj]
+
+
 def test_padroes_corrigidos_na_conferencia_a31():
     """Conferência de 15 lojas contra o site (A3.1), trechos reais."""
     from app.coleta.extracao import extrair, faixa_de_preco, nome_do_endereco

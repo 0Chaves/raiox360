@@ -87,8 +87,15 @@ Levantado pelo Claude B a partir do `status/A.md` em 05/12; o Claude A confirma 
 - **Problema:** na conferência da planilha (A4.2, 12:45), 7 lojas que saíram "ok" às 12:13 (Melissa, Max Titanium,
   Probiótica, Leroy Merlin, Petlove, Terabyte, CVC) passaram a responder 403 do Cloudflare a qualquer pedido
   automatizado do mesmo IP. O resultado do lote depende de quantas vezes a rede já rodou.
-- **Solução:** não contornamos. Recomendação ao C: lote final de uma rede que rodou pouco e com o cache ligado,
-  para que o que já saiu "ok" não volte ao site.
+- **Solução:** não contornamos (trocar de rede para fugir do bloqueio também seria contornar). Lote final uma vez só,
+  com o cache ligado, para que o que já saiu "ok" não volte ao site; o resto sai "bloqueada" com o motivo.
+
+### CNPJ no rodapé, mas a leitura não via
+- **Problema:** 23 lojas "ok" saíam sem CNPJ e caíam em R (pedido do Daniel). Em 4 o CNPJ estava na página: a VTEX
+  guarda o rodapé em JSON com a barra escapada (`13.986.197/0001-21`: Electrolux, Hope, PB Kids) e a Zissou
+  escreve sem hífen (`24.878.066/000147`).
+- **Solução:** a leitura desfaz a barra escapada e aceita o hífen ausente; o dígito verificador continua conferindo
+  (A4.1, com teste). As outras 19 não trazem a palavra CNPJ no HTML lido (KaBuM!, Amaro, Vivara, lojas em JavaScript).
 
 ## Claude B · Inteligência e desafios (Daniel)
 

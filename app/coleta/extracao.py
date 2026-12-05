@@ -198,8 +198,10 @@ def cnpj_valido(valor: str) -> bool:
 
 
 def achar_cnpjs(texto: str) -> list[str]:
-    t = texto.upper()
-    achados = re.findall(r"(?<![0-9A-Z])[0-9A-Z]{2}\.[0-9A-Z]{3}\.[0-9A-Z]{3}\s?/\s?[0-9A-Z]{4}\s?-\s?\d{2}(?!\d)", t)
+    # Rodapé dentro de JSON (VTEX: Electrolux, Hope, PB Kids) traz a barra escapada: 13.986.197/0001-21.
+    t = texto.upper().replace("\\U002F", "/").replace("\\/", "/")
+    # O hífen às vezes falta (Zissou: 24.878.066/000147); o dígito verificador confere do mesmo jeito.
+    achados = re.findall(r"(?<![0-9A-Z])[0-9A-Z]{2}\.[0-9A-Z]{3}\.[0-9A-Z]{3}\s?/\s?[0-9A-Z]{4}\s?-?\s?\d{2}(?!\d)", t)
     achados += re.findall(r"(?<!\d)\d{8}/\d{4}-\d{2}(?!\d)", t)
     achados += re.findall(r"CNPJ\W{0,20}?(\d{14})(?!\d)", t)
     limpos = (re.sub(r"[^0-9A-Z]", "", a) for a in achados)

@@ -4,9 +4,14 @@ Atualizado: 05/12 12:50, etapa 3 concluída; A4.2 em prévia
 
 ## ⚠ Alexandre, antes do lote final das 13:45 (leia primeiro)
 
-1. **Rode o lote final uma vez só, de uma rede que rodou pouco** (4G de alguém, por exemplo), com o cache ligado.
-   O Cloudflare já recusa o nosso IP: 7 lojas que saíram "ok" às 12:13 hoje dão 403 (ids 18, 32, 35, 38, 41, 44, 60).
-   Cada rodada a mais das 100 pela mesma rede tende a aumentar as "bloqueadas".
+1. **Rode o lote final uma vez só, com o cache ligado.** O Cloudflare já recusa o nosso IP: 7 lojas que saíram "ok"
+   às 12:13 hoje dão 403 (ids 18, 32, 35, 38, 41, 44, 60). Com o cache, o que já saiu "ok" não volta ao site.
+   **Correção:** tirei a sugestão de trocar de rede (4G). Trocar de IP para fugir de um bloqueio é contornar, e a regra
+   do time não deixa. O que ficar bloqueado sai "bloqueada", com o motivo.
+1b. **Daniel, CNPJ (seu pedido):** 2 erros de leitura corrigidos, com teste. Rodapé em JSON da VTEX com a barra escapada
+   (`13.986.197/0001-21`) e CNPJ sem hífen (`24.878.066/000147`). Electrolux (7), Hope (20), PB Kids (52) e
+   Zissou (56) passam a ter CNPJ. KaBuM! (3, 88), Amaro, Vivara e as lojas em JavaScript não trazem a palavra CNPJ
+   no HTML da página inicial; ficam sem, com a página lida apontada.
 2. **O lote precisa ser rodado de novo de qualquer jeito**: a `saida/` atual é anterior à plataforma corrigida
    (ids 6, 21, 59, 64), ao Procon-SP (91 a 96) e ao Safe Browsing. Detalhes na seção abaixo.
 3. "CS: oferecer depois" está vazia nas 100: confira se é esperado.
@@ -23,9 +28,8 @@ Ainda não há lote final (sem tag `entrega`). Refaço a conferência quando ele
   Nuvemshop); Procon-SP nos ids 91 a 96 e o Safe Browsing não aparecem porque a planilha é anterior.
 - **Atenção para o lote das 13:45: o Cloudflare passou a recusar o nosso IP.** 7 lojas que saíram "ok" às 12:13
   hoje respondem 403 a qualquer pedido automatizado: Melissa (18), Max Titanium (32), Probiótica (35), Leroy Merlin (38),
-  Petlove (41), Terabyte (44) e CVC (60). Não é bug: é o IP repetindo as 100 muitas vezes. Sugestões: não rodar o lote
-  várias vezes antes das 13:45; rodar o lote final de outra rede (4G, por exemplo) ou da máquina que menos rodou.
-  O cache do pipeline ajuda: o que já saiu "ok" e está em cache não volta ao site.
+  Petlove (41), Terabyte (44) e CVC (60). Não é bug: é o IP repetindo as 100 muitas vezes. Sugestão: não rodar o lote
+  várias vezes antes das 13:45. O cache do pipeline ajuda: o que já saiu "ok" e está em cache não volta ao site.
 - id 96 (gelniche) às 12:13 era "erro" (certificado); agora "quebrada" (o servidor derruba a conexão). Os dois
   estão certos: o site não abre.
 
