@@ -1,36 +1,35 @@
 # Evidências do teste em lote
 
-Gerado em 05/12/2026 10:43.
+Gerado em 05/12/2026 11:21.
 
 - Entradas analisadas: **100**
 - Acesso: 66 ok, 20 bloqueada, 11 quebrada, 2 sem_site, 1 erro
 - Linhas do mesmo parceiro de outra linha (analisadas uma vez): 5
 - Entradas corrigidas ou desembrulhadas: 18
 - Perfis e agregadores: 3, com site encontrado em 1
-- CNPJ achado no site: 43, confirmado na base pública: 43
+- CNPJ achado no site: 42, confirmado na base pública: 42
 - Reputação verificada com fontes: 0
 - Análise escrita por IA: 0
 - Entradas com algum erro interno: 0
-- Tempo médio por entrada: 2.3s
+- Tempo médio por entrada: 2.1s
 
 ## Segmentos (lojas analisadas)
 
 | segmento | lojas |
 |---|---|
-| Enterprise | 42 |
+| Enterprise | 41 |
 | Growth | 18 |
-| Long tail | 5 |
+| Long tail | 6 |
 | Digital | 1 |
 
 ## Prioridade
 
 | prioridade | entradas |
 |---|---|
+| R - revisar à mão | 51 |
 | A - ir atrás | 44 |
-| R - revisar à mão | 38 |
-| C - só com análise de risco | 11 |
-| D - não prospectar | 4 |
 | B - vale em escala | 3 |
+| C - só com análise de risco | 2 |
 
 ## Ir atrás primeiro
 
@@ -39,6 +38,7 @@ Gerado em 05/12/2026 10:43.
 - LUPO: potencial 100, risco 5 (https://www.lupo.com.br)
 - SUPLEY LABORATORIO DE ALIMENTOS E SUPLEMENTOS NUTRICIONAIS LTDA: potencial 100, risco 5 (https://www.maxtitanium.com.br)
 - COBASI: potencial 100, risco 5 (https://www.cobasi.com.br)
+- TERABYTE SHOP: potencial 100, risco 5 (https://www.terabyteshop.com.br)
 - SUPER 25 COMERCIO ELETRONICO DE OCULOS E ACESSORIOS LTDA: potencial 100, risco 5 (https://loja.chillibeans.com.br)
 - RI HAPPY: potencial 100, risco 5 (https://www.rihappy.com.br)
 - FILA BR: potencial 100, risco 5 (https://www.fila.com.br)
@@ -48,7 +48,6 @@ Gerado em 05/12/2026 10:43.
 - SUPLEY LABORATORIO DE ALIMENTOS E SUPLEMENTOS NUTRICIONAIS LTDA: potencial 100, risco 15 (https://www.probiotica.com.br)
 - TOK & STOK: potencial 88, risco 5 (https://www.tokstok.com.br)
 - AVENUE HOCHE COMERCIO VAREJISTA DE PRODUTOS LTDA: potencial 86, risco 5 (https://www.sephora.com.br)
-- SALLVE COMERCIO DE COSMETICOS LTDA.: potencial 86, risco 5 (https://www.sallve.com.br)
 
 ## Não analisadas, com o motivo
 
@@ -58,6 +57,7 @@ Gerado em 05/12/2026 10:43.
 | HTTPS://WWW.MARISA.COM.BR | bloqueada | o site recusou acesso automatizado (HTTP 403): proteção contra robôs, não contornamos |
 | https://www.zattini.com.br/ | bloqueada | o site recusou acesso automatizado (HTTP 403): proteção contra robôs, não contornamos |
 | https://www.netshoes.com.br/ | bloqueada | o site recusou acesso automatizado (HTTP 403): proteção contra robôs, não contornamos |
+| usereserva.com | bloqueada | o site recusou acesso automatizado (HTTP 403): proteção contra robôs, não contornamos |
 | centauro.com.br | bloqueada | o site recusou acesso automatizado (HTTP 403): proteção contra robôs, não contornamos |
 | www.insectashoes.com | quebrada | o domínio redireciona para outro site sem relação com a loja (fveap.org): a loja não está mais neste endereço |
 | https://www.belezanaweb.com.br/ | bloqueada | o site recusou acesso automatizado (HTTP 403): proteção contra robôs, não contornamos |
@@ -66,17 +66,16 @@ Gerado em 05/12/2026 10:43.
 | https://www.quemdisseberenice.com.br/ | bloqueada | o site recusou acesso automatizado (HTTP 403): proteção contra robôs, não contornamos |
 | https://www.leroymerlin.com.br/black-friday | bloqueada | o site recusou acesso automatizado (HTTP 403): proteção contra robôs, não contornamos |
 | www.petz.com.br | bloqueada | o site recusou acesso automatizado (HTTP 403): proteção contra robôs, não contornamos |
-| http://terabyteshop.com.br | bloqueada | o site recusou acesso automatizado (HTTP 403): proteção contra robôs, não contornamos |
+| https://www.petlove.com.br/feminino/novidades | bloqueada | o site recusou acesso automatizado (HTTP 403): proteção contra robôs, não contornamos |
 | https://www.nike.com.br/?utm_source=instagram&utm_medium=bio&utm_campaign=bf26 | bloqueada | o site recusou acesso automatizado (HTTP 403): proteção contra robôs, não contornamos |
 | http://drogasil.com.br | bloqueada | o site recusou acesso automatizado (HTTP 403): proteção contra robôs, não contornamos |
 | https://www.drogaraia.com.br/?utm_source=instagram&utm_medium=bio&utm_campaign=bf26 | bloqueada | o site recusou acesso automatizado (HTTP 403): proteção contra robôs, não contornamos |
 | https://www.nuuvem.com/?utm_source=instagram&utm_medium=bio&utm_campaign=bf26 | bloqueada | o site recusou acesso automatizado (HTTP 403): proteção contra robôs, não contornamos |
-| cvc.com.br/ | bloqueada | o site recusou acesso automatizado (HTTP 403): proteção contra robôs, não contornamos |
 | https://www.decolar.com/ | bloqueada | o site recusou acesso automatizado (HTTP 403): proteção contra robôs, não contornamos |
 | HTTPS://WWW.BLACKLISTLOJA.COM.BR | quebrada | o domínio não existe ou não resolve (DNS) |
 | https://www.lustresgenesis.com.br/ | quebrada | o domínio aponta para um endereço fora da internet pública: ninguém de fora acessa |
-| instagram.com/magazineluiza | sem_site | não achei um site próprio a partir deste perfil (o provável, http://www.magazineluiza.com.br/, bloqueia robôs e não deu para confirmar a ligação) |
-| https://www.instagram.com/oboticario/ | sem_site | não achei um site próprio a partir deste perfil (o provável, https://www.boticario.com.br/, bloqueia robôs e não deu para confirmar a ligação) |
+| instagram.com/magazineluiza | sem_site | a rede social não mostra este perfil sem login, e não achei site ligado a ele (o provável, http://www.magazineluiza.com.br/, bloqueia robôs e não deu para confirmar a ligação) |
+| https://www.instagram.com/oboticario/ | sem_site | a rede social não mostra este perfil sem login, e não achei site ligado a ele (o provável, https://www.boticario.com.br/, bloqueia robôs e não deu para confirmar a ligação) |
 | https://www.petz.com.br/cachorro/racao | bloqueada | o site recusou acesso automatizado (HTTP 403): proteção contra robôs, não contornamos |
 | netshoes.com.br/ | bloqueada | o site recusou acesso automatizado (HTTP 403): proteção contra robôs, não contornamos |
 | https://123importados.com | quebrada | o domínio redireciona para outro site sem relação com a loja (novelinhas.tv): a loja não está mais neste endereço |

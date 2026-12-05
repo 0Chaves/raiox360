@@ -1,6 +1,6 @@
 # Status C · Alexandre
 
-Atualizado: 05/12, etapa 1 completa; C2.1 a C2.5 feitos; C0.3 pendente
+Atualizado: 05/12, etapas 1 e 2 completas; C0.3 pendente
 Feito:
 - C0.2: planilha do kit (pág. 18) em `dados/urls.csv`: 100 linhas, colunas `id,url_bruta`, ids 1 a 100.
   O link de exportação pede login do Google; li pela conta do Alexandre.
@@ -40,7 +40,12 @@ Feito:
   squad, notas e "entraria na posição N de M da fila das 100" (`relatorio.lugar_na_fila`, contra saida/raiox.json),
   ou "não analisável: vai ao fim" com o motivo; avisa quando já é parceiro de uma linha da lista. Ensaio real sem IA:
   havaianas, @reserva, osklen e kabum em 4 s; @reserva = linha 16, kabum = linha 3.
-Fazendo: C2.6 (rascunho de docs/METODOLOGIA.md com as partes do A e do B).
+- C2.6: rascunho de `docs/METODOLOGIA.md` para o checkpoint: hipóteses (H1 a H6), fontes e confiança, critérios
+  (passos, notas, prioridade, squad, fila, desafios 01 e 02) e limites, com os números do lote das 11:21 (sem IA).
+  O que falta de vocês está marcado `[pendente: item]`: A2.9 (limites e termos), A2.4 a A2.7, B2.2, B2.5 a B2.7,
+  B3.1, A3.4 e B3.4. Quando fecharem esses itens, atualizem a sua parte em `docs/metodologia/` que eu junto.
+  Lote refeito com o fit do B: 457 de 457 sinais com fonte; fit nas 66 analisadas; 44 A, 3 B, 2 C, 0 D, 51 R.
+Fazendo: C3.1 (checkpoint das 13:00: lote, uma URL ao vivo e metodologia).
 Preciso de (de quem):
 - **Daniel: o time decidiu usar a chave da Anthropic** (`LLM_PROVIDER=anthropic`, `RAIOX_BUSCA=anthropic`).
   Testei no Mac do Alexandre com `scripts.testar_llm "Insider Store"`: a chave vale e o modelo `claude-haiku-5-5`
@@ -53,7 +58,6 @@ Preciso de (de quem):
      fez 4 buscas e parou em `stop_reason: max_tokens` (2000) sem escrever o texto. Conteúdo:
      thinking, server_tool_use x4, web_search_tool_result x4, thinking. Sugestão: subir `max_tokens`
      (8000?) em `reputacao._anthropic` ou limitar o thinking.
-- Marks e Daniel: `fonte` (endereço) nos sinais e alertas. Hoje todos saem "[fonte: sem endereço registrado]".
 - Daniel (B2.5) e Marks (A2.4): `reputacao` (canais, exemplos, tendência) e `avaliacao_no_site` estão vazios
   nas 100; a aba "percepção" do desafio 02 depende deles.
 - Daniel: estes campos chegam vazios à planilha: `comercial`, `oferecer_depois`, `pontos_de_atencao`,

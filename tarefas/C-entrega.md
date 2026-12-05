@@ -28,7 +28,7 @@
 - [x] **C2.3** Desafio 02 na saída: aba "percepção" com canais, temas, tendência, exemplos e endereços.
 - [x] **C2.4** Tela: quatro lentes, alertas com link da fonte, divergências e fit completo.
 - [x] **C2.5** Modo ao vivo: colar 3 URLs de uma vez, ver o progresso e onde cada uma entraria na fila das 100.
-- [ ] **C2.6** Rascunho de `docs/METODOLOGIA.md` com as partes do A e do B, para mostrar no checkpoint.
+- [x] **C2.6** Rascunho de `docs/METODOLOGIA.md` com as partes do A e do B, para mostrar no checkpoint.
 
 ## Etapa 3 · Checkpoint e ensaio (13:00 a 13:45)
 
