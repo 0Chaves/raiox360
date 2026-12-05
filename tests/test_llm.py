@@ -171,3 +171,14 @@ def test_o_produto_nao_usa_a_openai():
     assert not achados, f"a OpenAI saiu do produto (a IA é a Anthropic), mas ainda aparece em: {achados}"
     requisitos = (RAIZ / "requirements.txt").read_text(encoding="utf-8")
     assert not re.search(r"^\s*openai\b", requisitos, re.I | re.M), "openai saiu do requirements.txt"
+
+
+def test_uso_soma_tokens_e_buscas_da_resposta():
+    from app import llm
+    antes = llm.uso_atual()
+    llm._somar_uso({"usage": {"input_tokens": 100, "output_tokens": 7, "server_tool_use": {"web_search_requests": 3}}})
+    llm._somar_uso({"sem": "usage"})
+    llm._somar_uso(None)  # medir nunca derruba
+    depois = llm.uso_atual()
+    assert depois["entrada"] - antes["entrada"] == 100 and depois["saida"] - antes["saida"] == 7
+    assert depois["buscas"] - antes["buscas"] == 3 and depois["chamadas"] - antes["chamadas"] == 2

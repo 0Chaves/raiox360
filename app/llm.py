@@ -7,6 +7,7 @@ A mensagem do erro diz o motivo e nunca traz a chave.
 import json
 import os
 import re
+import threading
 import time
 from types import SimpleNamespace
 
@@ -23,6 +24,28 @@ REPETE_SE_STATUS = {408, 409, 429, 500, 502, 503, 504, 529}  # 529 é o "sobreca
 
 class ErroDeIA(RuntimeError):
     """A chamada à IA falhou. O texto diz o motivo e nunca traz a chave."""
+
+
+_TRAVA_USO = threading.Lock()
+USO = {"chamadas": 0, "entrada": 0, "saida": 0, "buscas": 0}  # soma do uso lido da resposta; serve para medir custo (B1.2)
+
+
+def _somar_uso(dados) -> None:
+    try:
+        uso = dados.get("usage") or {}
+        buscas = (uso.get("server_tool_use") or {}).get("web_search_requests") or 0
+        with _TRAVA_USO:
+            USO["chamadas"] += 1
+            USO["entrada"] += int(uso.get("input_tokens") or 0)
+            USO["saida"] += int(uso.get("output_tokens") or 0)
+            USO["buscas"] += int(buscas)
+    except Exception:  # medir nunca derruba a chamada
+        pass
+
+
+def uso_atual() -> dict:
+    with _TRAVA_USO:
+        return dict(USO)
 
 
 def _dormir(segundos: float) -> None:
@@ -63,9 +86,11 @@ def pedir(url: str, chave: str, corpo: dict | None = None, *, tempo: float | Non
         else:
             if resposta.is_success:
                 try:
-                    return resposta.json()
+                    dados = resposta.json()
                 except ValueError as falha:
                     raise ErroDeIA("a Anthropic respondeu algo que não é JSON") from falha
+                _somar_uso(dados)
+                return dados
             erro = ErroDeIA(_motivo(resposta, chave))
             if resposta.status_code not in REPETE_SE_STATUS:
                 raise erro

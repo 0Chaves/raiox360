@@ -59,8 +59,8 @@ Feito:
   estão sem CNPJ lido (13 viram R) e das 43 com CNPJ, 42 saem A; KaBuM!, Electrolux e Zissou ficam em R só por isso.
   Mudei um peso: domínio com mais de 5 anos soma -10 no risco (Amaro passa de C para A; 10/14 na prioridade). O CNPJ ausente
   não foi afrouxado. Detalhes em `docs/metodologia/B-criterios-e-desafios.md`.
-Fazendo: nada em andamento. Reavaliar o gabarito depois do B2.2 (sessão na nuvem). Próximo: B1.2 (medir 5 leads), liberado
-pelo B0.3.
+- B1.2: medi 5 lojas com a chave real (`python -m scripts.medir`, contador de uso em `app/llm.py`). Lida (2 chamadas: busca + narrativa): 48 s e 43 s, 77 a 80 mil tokens de entrada, 7 a 9 mil de saída, 4 buscas na web. Não lida (3 de 5, coleta com status erro nesta rede): 17 a 38 s, 59 a 69 mil de entrada, 1 a 7 mil de saída, 4 buscas, só 1 chamada: **a busca paga roda mesmo sem a loja ter sido lida.** Estimativa para as 100 (uns 67 lidas e 33 não lidas, como no lote salvo): ~7,4 mi de tokens de entrada, ~0,7 mi de saída e ~400 buscas na web; ~66 min em série e ~17 min com `--paralelo 4`. A chave não tem limite (B0.3), mas o teto de 150 buscas pagas cobre as 100 com folga (cada loja gasta 1 busca paga, com 4 usos da ferramenta). Rodar o lote com IA uma vez, de uma rede que a coleta consiga ler; as buscas ficam guardadas 24 h. Ideia, não feita: pular a busca quando a loja não foi lida e não tem nome para pesquisar, economiza ~1/3.
+Fazendo: nada em andamento. Reavaliar o gabarito depois do B2.2 (sessão na nuvem). Próximo: B3.2 (ler 10 raios-x) e B3.3 (tempo ao vivo), cada um só com o OK do Daniel.
 Recebi do C: 44 de 70 lojas viraram Enterprise e muitas saem com potencial 100 e risco 5. A regra de squad é o B2.2 (sessão
 na nuvem); os pesos eu confiro depois, no B3.1.
 Sessão na nuvem, fora do checklist: item não encontrado, sozinho, não leva mais uma loja a C nem D; vai para "revisar à
