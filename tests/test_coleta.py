@@ -1,4 +1,5 @@
 """Testes do módulo A. Cada ruído novo das 100 URLs vira uma linha aqui."""
+import httpx
 import pytest
 
 from app.coleta import coletar
@@ -61,6 +62,48 @@ def test_loja_completa(loja):
     assert c.cnpjs == ["11222333000181"] and c.whatsapp
     assert {"privacidade", "troca e devolução"} <= set(c.politicas)
     assert "Meta Pixel" in c.marketing and "instagram" in c.redes
+
+
+@pytest.mark.parametrize("inicio,fim,status", [
+    ("https://www.insectashoes.com", "https://www.fveap.org/", "quebrada"),  # domínio que virou de outro (planilha, id 22)
+    ("https://123importados.com", "https://novelinhas.tv/", "quebrada"),
+    ("https://www.hopelingerie.com.br", "https://www.hopeoficial.com.br/", "ok"),  # mesma marca, domínio novo
+    ("https://www.maismu.com.br", "https://lojamaismu.com.br/", "ok"),
+    ("https://www.electrolux.com.br/x", "https://loja.electrolux.com.br/", "ok"),
+    ("https://bit.ly/abc", "https://www.lojaxyz.com.br/", "ok"),  # encurtador existe para redirecionar
+])
+def test_redirecionamento_para_outro_dono(inicio, fim, status):
+    assert diagnosticar(Baixado(fim, 200, "<p>página</p>", cadeia=[inicio]))[0] == status
+
+
+def test_embrulho_nao_vira_alternativa():
+    alvo = limpar("https://www.google.com/url?q=https%3A%2F%2Fnao-existe.invalid%2F&sa=D")
+    assert alvo.url == "https://nao-existe.invalid"
+    assert not any("google." in a for a in alvo.alternativas)
+    assert coletar("https://www.google.com/url?q=https%3A%2F%2Fnao-existe.invalid%2F&sa=D").status == "quebrada"
+
+
+def test_dominio_que_aponta_para_ip_reservado(monkeypatch):
+    from app import config
+    from app.coleta import acesso
+    monkeypatch.setattr(config, "PERMITIR_LOCAL", False)
+    monkeypatch.setattr(acesso.socket, "getaddrinfo", lambda *a, **k: [(2, 1, 6, "", ("203.0.113.250", 0))])
+    b = acesso.baixar("https://www.lustresgenesis.com.br", httpx.Client())  # planilha, id 77
+    assert (b.erro, diagnosticar(b)[0]) == ("reservado", "quebrada")
+    assert acesso._problema_no_host("127.0.0.1") == "privado"  # IP digitado continua bloqueado
+
+
+def test_429_tenta_de_novo_uma_vez(monkeypatch):
+    from app import config
+    from app.coleta import acesso
+    monkeypatch.setattr(config, "PERMITIR_LOCAL", True)
+    monkeypatch.setattr(acesso.time, "sleep", lambda s: None)
+    respostas = iter([httpx.Response(429, headers={"retry-after": "1"}), httpx.Response(200, text="<p>loja</p>")])
+    cliente = httpx.Client(transport=httpx.MockTransport(lambda req: next(respostas)))
+    b = acesso.baixar("http://127.0.0.1/", cliente)
+    assert (b.status, diagnosticar(b)[0]) == (200, "ok")
+    sempre = httpx.Client(transport=httpx.MockTransport(lambda req: httpx.Response(429)))
+    assert diagnosticar(acesso.baixar("http://127.0.0.1/", sempre))[0] == "bloqueada"
 
 
 def test_quebrada_bloqueada_e_endereco_interno(loja, monkeypatch):

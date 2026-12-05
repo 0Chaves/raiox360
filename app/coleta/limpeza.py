@@ -19,6 +19,8 @@ RASTREIO = {"fbclid", "gclid", "ttclid", "msclkid", "igsh", "igshid", "mc_cid", 
             "gad_source", "gbraid", "wbraid", "ref", "ref_src", "hsa_acc"}
 PARAMETROS_DESTINO = {"url", "u", "q", "target", "redirect", "redirect_url", "redirect_uri", "dest", "destination",
                       "link", "to", "next", "continue", "out", "r"}
+ENCURTADORES = ("bit.ly", "tinyurl.com", "cutt.ly", "goo.gl", "t.co", "encurtador.com.br", "rebrand.ly", "is.gd",
+                "ow.ly", "shorturl.at", "s.id", "abre.ai", "l.ead.me", "tiny.cc", "rb.gy")
 REDIRECIONADORES = ("google.", "l.instagram.com", "l.facebook.com", "lm.facebook.com", "safelinks", "urldefense",
                     "vpn", "proxy", "gateway", "redirect", "away.", "out.", "/url", "/l.php")
 
@@ -35,6 +37,19 @@ def dominio_raiz(host: str) -> str:
     partes = host.lower().removeprefix("www.").split(".")
     composto = len(partes) >= 3 and len(partes[-1]) == 2 and partes[-2] in {"com", "net", "org", "co", "art", "eco", "app", "dev", "log", "blog"}
     return ".".join(partes[-3:] if composto else partes[-2:])
+
+
+def _marca(host: str) -> str:
+    nome = re.sub(r"[^a-z0-9]", "", dominio_raiz(host).split(".")[0])
+    return re.sub(r"(oficial|official|store|loja|br)$", "", re.sub(r"^loja", "", nome)) or nome
+
+
+def mesma_marca(host_a: str, host_b: str) -> bool:
+    """Dois endereços parecem do mesmo dono: mesmo domínio raiz ou um nome contém o outro (hopelingerie -> hopeoficial)."""
+    if dominio_raiz(host_a) == dominio_raiz(host_b):
+        return True
+    a, b = _marca(host_a), _marca(host_b)
+    return len(a) >= 3 and len(b) >= 3 and (a in b or b in a)
 
 
 def _preparar(texto: str) -> tuple[str, list[str]]:
@@ -164,8 +179,9 @@ def limpar(entrada: str) -> Alvo:
         embrulho = (partes.hostname or "").endswith(".translate.goog") or any(
             m in f"{partes.hostname}{partes.path.lower()}" for m in REDIRECIONADORES)
         if dentro and embrulho:
+            # O embrulho não entra nas alternativas: se o site de dentro não abrir, abrir o
+            # redirecionador (Google, proxy) analisaria o site errado.
             notas.append(f"desembrulhei o endereço que estava dentro de {partes.hostname}")
-            alternativas.append(principal)
             principal = dentro[0]
         else:
             alternativas = dentro + alternativas

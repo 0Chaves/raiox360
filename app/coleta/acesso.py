@@ -4,12 +4,14 @@ Não contorna CAPTCHA, login nem proteção anti-robô: marca como bloqueada e s
 """
 import ipaddress
 import socket
+import time
 from dataclasses import dataclass, field
 from urllib.parse import urljoin, urlsplit
 
 import httpx
 
 from .. import config
+from .limpeza import ENCURTADORES, mesma_marca, pertence
 
 CABECALHOS = {
     "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0 Safari/537.36 RaioX360/0.1",
@@ -30,7 +32,7 @@ class Baixado:
     url: str
     status: int | None = None
     texto: str = ""
-    erro: str = ""  # dns | privado | conexao | certificado | tempo | outro
+    erro: str = ""  # dns | privado | reservado | conexao | certificado | tempo | outro
     cadeia: list[str] = field(default_factory=list)
 
 
@@ -38,8 +40,21 @@ def novo_cliente() -> httpx.Client:
     return httpx.Client(headers=CABECALHOS, timeout=config.TIMEOUT_SITE, follow_redirects=False)
 
 
+def _eh_ip(host: str) -> bool:
+    try:
+        ipaddress.ip_address(host.strip("[]"))
+        return True
+    except ValueError:
+        return False
+
+
 def _problema_no_host(host: str) -> str:
-    """Protege contra endereço interno vindo da planilha (SSRF) e já identifica domínio inexistente."""
+    """Protege contra endereço interno vindo da planilha (SSRF) e já identifica domínio inexistente.
+
+    IP interno digitado na planilha é "privado" (bloqueada: não acessamos). Domínio cujo DNS aponta para fora da
+    internet pública (127.0.0.1, 10.x, faixa de documentação 203.0.113.x...) é "reservado": ninguém de fora chega
+    nele, então a loja está fora do ar. Nos dois casos não fazemos a requisição.
+    """
     try:
         infos = socket.getaddrinfo(host, None)
     except (OSError, UnicodeError):
@@ -47,12 +62,23 @@ def _problema_no_host(host: str) -> str:
     if config.PERMITIR_LOCAL:
         return ""
     publicos = all(ipaddress.ip_address(i[4][0].split("%")[0]).is_global for i in infos)
-    return "" if publicos else "privado"
+    if publicos:
+        return ""
+    return "privado" if _eh_ip(host) else "reservado"
+
+
+def _pausa(retry_after: str | None) -> float:
+    """Quanto esperar antes de tentar de novo depois de um 429: o que o site pedir, entre 1 e 5 segundos."""
+    try:
+        return min(max(float(retry_after or 2), 1.0), 5.0)
+    except ValueError:
+        return 2.0
 
 
 def baixar(url: str, cliente: httpx.Client) -> Baixado:
     cadeia: list[str] = []
-    for _ in range(7):  # redirecionamentos seguidos à mão, para conferir cada salto
+    repetiu = False
+    for _ in range(8):  # redirecionamentos seguidos à mão, para conferir cada salto
         try:
             host = urlsplit(url).hostname or ""
         except ValueError:
@@ -64,6 +90,11 @@ def baixar(url: str, cliente: httpx.Client) -> Baixado:
                 if r.is_redirect and r.headers.get("location"):
                     cadeia.append(url)
                     url = urljoin(url, r.headers["location"])
+                    continue
+                if r.status_code == 429 and not repetiu:
+                    # Limite de acessos: esperar o que o site pede e tentar uma única vez mais.
+                    repetiu = True
+                    time.sleep(_pausa(r.headers.get("retry-after")))
                     continue
                 corpo = b""
                 for pedaco in r.iter_bytes():
@@ -90,6 +121,7 @@ def diagnosticar(b: Baixado) -> tuple[str, str]:
         return {
             "dns": ("quebrada", "o domínio não existe ou não resolve (DNS)"),
             "privado": ("bloqueada", "endereço de rede interna: não acessamos"),
+            "reservado": ("quebrada", "o domínio aponta para um endereço fora da internet pública: ninguém de fora acessa"),
             "conexao": ("quebrada", "o servidor recusou ou derrubou a conexão"),
             "certificado": ("erro", "certificado de segurança inválido"),
             "tempo": ("erro", "o site não respondeu a tempo"),
@@ -105,6 +137,11 @@ def diagnosticar(b: Baixado) -> tuple[str, str]:
         return "quebrada", f"o servidor respondeu com erro (HTTP {b.status})"
     if marca := next((m for m in ESTACIONADO if m in amostra), None):
         return "quebrada", f"domínio estacionado ou loja fora do ar ({marca.removeprefix('<title>')})"
+    if b.cadeia:
+        inicio = (urlsplit(b.cadeia[0]).hostname or "").removeprefix("www.")
+        fim = (urlsplit(b.url).hostname or "").removeprefix("www.")
+        if inicio and fim and not pertence(inicio, ENCURTADORES) and not mesma_marca(inicio, fim):
+            return "quebrada", f"o domínio redireciona para outro site sem relação com a loja ({fim}): a loja não está mais neste endereço"
     return "ok", ""
 
 
