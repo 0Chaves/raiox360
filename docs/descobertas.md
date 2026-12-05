@@ -192,6 +192,11 @@ Levantado pelo Claude B a partir do `status/A.md` em 05/12; o Claude A confirma 
   fora do ar, 2 só rede social, 1 com certificado inválido) e 14 lojas lidas sem CNPJ nem outra fonte externa.
 - **Solução:** pendente (decisão do time, com o efeito de cada opção em `docs/DECISOES.md`).
 
+### Teto de buscas deixou lojas lidas em "revisar à mão"
+- **Problema:** as 14 lojas lidas que estão em R no lote das 11:43 não tiveram busca de reputação: o teto de 20 buscas
+  pagas da rodada acabou antes. Simulando reputação boa, 7 delas saem de R para A.
+- **Solução:** pendente (decisão 1c em `docs/DECISOES.md`).
+
 ## Claude C · Entrega, demo e pitch (Alexandre)
 
 Levantado pelo Claude B a partir do `status/C.md` em 05/12; o Claude C confirma e completa.
