@@ -104,3 +104,33 @@ def no_lote(resultados: list[RaioX]) -> list[dict]:
     linhas = [{"eixo": e, "sinal": g, "pontos": ", ".join(f"{p:+d}" for p in sorted(pontos[(e, g)])), "lojas": len(ids)}
               for (e, g), ids in lojas.items()]
     return sorted(linhas, key=lambda x: (x["eixo"] != "potencial", -x["lojas"], x["sinal"]))
+
+
+def conta(r: RaioX, eixo: str) -> dict:
+    """A conta de uma loja num eixo: base + cada sinal gravado = nota (limitada a 0 a 100)."""
+    sinais = sorted((s for s in r.avaliacao.sinais if s.eixo == eixo), key=lambda s: -abs(s.peso))
+    soma = BASE[eixo] + sum(s.peso for s in sinais)
+    return {"base": BASE[eixo], "sinais": sinais, "soma": soma, "nota": max(0, min(100, soma))}
+
+
+def motivo_da_prioridade(r: RaioX) -> str:
+    """Qual regra da prioridade levou à letra, na ordem do código (app/inteligencia/pontuacao.py)."""
+    a = r.avaliacao
+    if any(s.critico for s in a.sinais):
+        return "D: há um sinal crítico (marcado com ⛔), que barra a loja."
+    if r.coleta.status != "ok":
+        return f"R: a loja não pôde ser analisada ({r.coleta.status})."
+    if a.risco >= 50:
+        return f"{a.prioridade}: risco {a.risco}, 50 ou mais; " + ("potencial 55 ou mais, então só com análise de risco." if a.potencial >= 55
+                                                                     else "potencial abaixo de 55, então não prospectar.")
+    if any(s.descricao.startswith("Política da Appmax pede análise") for s in a.sinais):
+        return "C: o que a loja vende pede análise pela política da Appmax."
+    if a.prioridade == "A":
+        return f"A: potencial {a.potencial} (55 ou mais) e {a.confianca}% verificado (50% ou mais)."
+    if a.prioridade == "B":
+        return f"B: potencial {a.potencial} (abaixo de 55) e {a.confianca}% verificado (35% ou mais)."
+    if a.potencial >= 55 and a.confianca < 50:
+        return f"R: potencial {a.potencial} daria A, mas só {a.confianca}% foi verificado (precisa de 50%)."
+    if a.potencial < 55 and a.confianca < 35:
+        return f"R: só {a.confianca}% foi verificado (precisa de 35%)."
+    return "R: falta conferir algo antes de decidir (itens básicos não encontrados ou matriz do CNPJ): revisar à mão."

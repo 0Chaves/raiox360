@@ -238,6 +238,26 @@ def test_glossario_explica_toda_coluna(loja):
     assert not tela.exception and "Glossário" in {t.label for t in tela.tabs}
 
 
+def test_raio_x_mostra_a_conta_da_nota():
+    from streamlit.testing.v1 import AppTest
+    from ui import criterios
+
+    r = _raio("1", "B", 45, 20)
+    r.avaliacao.confianca = 65
+    r.avaliacao.sinais = [Sinal(eixo="potencial", descricao="Plataforma de grande operação (VTEX)", peso=25, evidencia="código"),
+                          Sinal(eixo="risco", descricao="Site sem HTTPS", peso=15, evidencia="http://x"),
+                          Sinal(eixo="risco", descricao="Empresa ativa há mais de 5 anos", peso=-10, evidencia="abertura")]
+    assert criterios.conta(r, "potencial")["soma"] == 45 and criterios.conta(r, "risco")["soma"] == 20
+    tela = AppTest.from_file("../ui/painel.py", default_timeout=30)
+    tela.session_state["raio"] = r
+    tela.run()
+    textos = " ".join(m.value for m in tela.markdown)
+    assert not tela.exception
+    assert ":green[**+25**] Plataforma de grande operação" in textos and ":green[**-10**] Empresa ativa" in textos
+    assert ":red[**+15**] Site sem HTTPS" in textos and "**= 45**" in textos and "**= 20**" in textos
+    assert "B: potencial 45 (abaixo de 55) e 65% verificado" in textos
+
+
 def test_pipeline_e_cache(loja):
     primeiro = analisar(loja)
     assert primeiro.coleta.status == "ok" and not primeiro.erros

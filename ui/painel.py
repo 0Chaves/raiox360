@@ -72,6 +72,23 @@ def mostrar(r: RaioX) -> None:
     colunas[2].metric("Potencial", a.potencial if medido else "-")
     colunas[3].metric("Risco", a.risco if medido else "-")
     colunas[4].metric("Verificado", f"{a.confianca}%")
+    with st.expander("Como a nota foi calculada", expanded=medido):
+        st.markdown(f"**Prioridade** · {seguro(criterios.motivo_da_prioridade(r))}")
+        if medido:
+            eixos = st.columns(2)
+            for coluna, eixo, cor_soma in ((eixos[0], "potencial", "green"), (eixos[1], "risco", "red")):
+                conta = criterios.conta(r, eixo)
+                with coluna:
+                    st.markdown(f"**{eixo.capitalize()}: {conta['nota']}/100**")
+                    st.markdown(f"- `{conta['base']:+d}` ponto de partida")
+                    for s in conta["sinais"]:
+                        cor = "gray" if not s.peso else cor_soma if s.peso > 0 else ("red" if cor_soma == "green" else "green")
+                        marca = " ⛔" if s.critico else ""
+                        st.markdown(f"- :{cor}[**{s.peso:+d}**] {seguro(s.descricao)}{marca}  \n"
+                                    f"  <small>{seguro(s.evidencia[:160])}</small>", unsafe_allow_html=True)
+                    limite = f" → limitado a {conta['nota']}" if conta["soma"] != conta["nota"] else ""
+                    st.markdown(f"**= {conta['soma']}{limite}**")
+            st.caption("Verde ajuda a loja, vermelho pesa contra. Os pontos de cada critério estão na aba Critérios.")
     for d in a.divergencias:
         st.warning(f"Fontes discordam: {seguro(d)}")
     perguntas = [("Vale a pena ir atrás?", a.vale_a_pena), ("Quem vai cuidar?", a.quem_cuida),
