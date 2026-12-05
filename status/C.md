@@ -63,6 +63,9 @@ Feito:
 - Ensaio do checkpoint (12:20): a tela sobe; uma URL nova ao vivo com IA (havaianas.com.br com utm) levou 55 s:
   Alpargatas, A, Enterprise, P81 R15, entraria na posição 19 de 65, fit Pagamentos 75. Mas a busca de reputação
   falhou de novo no teto: "a busca parou no limite de 8000 tokens antes de escrever o JSON".
+- Pedido do Alexandre: na aba Lote da tela, a tabela mostra a empresa no lugar do id (e o parceiro pelo nome) e o
+  gráfico potencial x risco mostra a empresa ao passar o mouse. Na planilha, o id fica (o kit pede) e a coluna
+  "loja" vem logo depois dele.
 Fazendo: C3.1 (checkpoint das 13:00: lote, uma URL ao vivo e metodologia).
 Preciso de (de quem):
 - **Daniel: a busca de reputação ainda para no teto de 8000 tokens** em loja nova (havaianas, 12:20). Na demo ao vivo

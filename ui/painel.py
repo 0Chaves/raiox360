@@ -159,6 +159,33 @@ def mostrar(r: RaioX) -> None:
     st.download_button("Baixar JSON", r.model_dump_json(indent=2), "raiox.json", key=f"json-{r.id}-{r.entrada}")
 
 
+def tabela_da_tela(resultados: list[RaioX]) -> pd.DataFrame:
+    """A tabela do lote na tela: o nome da empresa no lugar do id (o id continua na planilha baixada)."""
+    nomes = {r.id: nome_da_loja(r) for r in resultados}
+    linhas = []
+    for r in ordenar(resultados):
+        d = linha(r)
+        parceiro = d.pop("mesmo parceiro que")
+        d.pop("id")
+        d = {"posição na fila": d.pop("posição na fila"), "empresa": d.pop("loja"),
+             "mesmo parceiro que": nomes.get(parceiro, parceiro) if parceiro else "", **d}
+        linhas.append(d)
+    return pd.DataFrame(linhas)
+
+
+def matriz(medidas: pd.DataFrame):
+    """Potencial × risco, com o nome da empresa ao passar o mouse."""
+    import altair as alt
+
+    cores = alt.Scale(domain=["A", "B", "C", "D", "R"], range=["#2e7d32", "#1565c0", "#ef6c00", "#c62828", "#757575"])
+    return alt.Chart(medidas).mark_circle(size=90, opacity=0.8).encode(
+        x=alt.X("potencial:Q", scale=alt.Scale(domain=[0, 100])),
+        y=alt.Y("risco:Q", scale=alt.Scale(domain=[0, 100])),
+        color=alt.Color("prioridade:N", scale=cores),
+        tooltip=["empresa:N", "prioridade:N", "squad:N", "potencial:Q", "risco:Q", "posição na fila:Q"],
+    )
+
+
 @st.cache_data(show_spinner=False)
 def _fila_das_100(caminho: str, alterado: float) -> list[dict]:
     import json
@@ -255,13 +282,14 @@ with varias:
         else:
             st.warning("Envie um arquivo ou cole as URLs.")
     if resultados := st.session_state.get("lote"):
-        tabela = pd.DataFrame([linha(r) for r in ordenar(resultados)])
+        planilha = pd.DataFrame([linha(r) for r in ordenar(resultados)])
+        tabela = tabela_da_tela(resultados)
         medidas = tabela.dropna(subset=["potencial", "risco"])
         if len(medidas):
-            st.markdown("**Matriz: potencial (para a direita) × risco (para cima)**")
-            st.scatter_chart(medidas, x="potencial", y="risco", color="prioridade")
+            st.markdown("**Matriz: potencial (para a direita) × risco (para cima).** Passe o mouse num ponto para ver a empresa.")
+            st.altair_chart(matriz(medidas), use_container_width=True)
         st.dataframe(tabela, hide_index=True)
-        st.download_button("Baixar CSV", tabela.to_csv(index=False, sep=";").encode("utf-8-sig"), "raiox.csv")
+        st.download_button("Baixar CSV", planilha.to_csv(index=False, sep=";").encode("utf-8-sig"), "raiox.csv")
         st.download_button("Baixar evidências", evidencias(resultados), "evidencias.md")
         escolha = st.selectbox("Abrir uma loja", range(len(resultados)), format_func=lambda i: nome_da_loja(resultados[i])[:80])
         if st.toggle("Mostrar o raio-x completo"):

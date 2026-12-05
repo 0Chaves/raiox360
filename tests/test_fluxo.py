@@ -191,6 +191,23 @@ def test_lote_analisa_o_topo_da_fila_primeiro(loja, monkeypatch, tmp_path):
     assert chamadas == ["a", "b", "c.invalid", "nova"] and [r.entrada for r in resultados] == entradas
 
 
+def test_tela_do_lote_mostra_a_empresa(loja):
+    from streamlit.testing.v1 import AppTest
+
+    a, b = _raio("1", "A", 90), _raio("2", "A", 90, parceiro="1")
+    a.coleta.titulo = b.coleta.titulo = "Loja Boa"
+    numerar([a, b])
+    tela = AppTest.from_file("../ui/painel.py", default_timeout=30)
+    tela.session_state["lote"] = [a, b]
+    tela.run()
+    assert not tela.exception
+    tabela = tela.dataframe[0].value
+    assert "id" not in tabela.columns and list(tabela.columns[:3]) == ["posição na fila", "empresa", "mesmo parceiro que"]
+    assert list(tabela["empresa"]) == ["Loja Boa", "Loja Boa"] and list(tabela["mesmo parceiro que"]) == ["", "Loja Boa"]
+    assert tela.get("arrow_vega_lite_chart") or tela.get("vega_lite_chart")
+    assert list(linha(a))[:3] == ["posição na fila", "id", "loja"]
+
+
 def test_pipeline_e_cache(loja):
     primeiro = analisar(loja)
     assert primeiro.coleta.status == "ok" and not primeiro.erros

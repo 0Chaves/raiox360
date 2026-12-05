@@ -146,8 +146,8 @@ def linha(r: RaioX) -> dict:
     fit = [f"{f.produto} ({f.nota}): {f.porque}" for f in a.fit[:5]] or [f"{p.produto}: {p.porque}" for p in a.produtos]
     dados = {
         # o que o kit pede, nesta ordem
-        "posição na fila": r.posicao_na_fila, "id": r.id, "url_bruta": r.entrada, "status": c.status, "motivo": c.motivo,
-        "mesmo parceiro que": r.mesmo_parceiro_que, "loja": nome_da_loja(r), "site analisado": c.url_final,
+        "posição na fila": r.posicao_na_fila, "id": r.id, "loja": nome_da_loja(r), "url_bruta": r.entrada,
+        "status": c.status, "motivo": c.motivo, "mesmo parceiro que": r.mesmo_parceiro_que, "site analisado": c.url_final,
         "como chegou ao site": c.origem_do_site,
         "prioridade": a.prioridade, "o que fazer": PRIORIDADES[a.prioridade],
         "potencial": a.potencial if medido else None, "risco": a.risco if medido else None, "verificado %": a.confianca,
