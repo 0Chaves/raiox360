@@ -2,7 +2,14 @@
 
 Atualizado: 05/12 14:03, A4.2 pronto (lote final conferido)
 
+## Alexandre: número do `docs/PITCH.md` que não bate com a planilha entregue
+
+O bloco 2 diz "32 lojas não puderam ser lidas: 18 bloqueiam robôs...". Na `saida/raiox.xlsx` da tag `entrega` são
+**34 não lidas: 20 bloqueadas**, 11 quebradas, 2 sem_site e 1 erro (66 ok). Confira qual vale antes de falar.
+
 ## A5.1: fala do Marks no pitch (2 min, números do lote final)
+
+No `docs/PITCH.md` o Marks tem 1 minuto (1:15 a 2:15). Versão curta: itens 2, 4 e 5 abaixo.
 
 1. **O problema (15 s):** "A planilha chega como na vida real: maiúsculas, rastreio de anúncio, página interna,
    Instagram, encurtador, site fora do ar. Antes de analisar, é preciso saber qual é a loja."
