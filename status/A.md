@@ -1,6 +1,6 @@
 # Status A · Marks
 
-Atualizado: 05/12, A1.2 e A1.5 concluídos
+Atualizado: 05/12, A1.2, A1.3 e A1.5 concluídos
 
 ## Recado para o Alexandre (C)
 
@@ -42,9 +42,17 @@ Atualizado: 05/12, A1.2 e A1.5 concluídos
     (instável: antes certificado inválido, agora conexão recusada); lustresgenesis no navegador dá certificado
     inválido (outro resolvedor, mesmo resultado prático); petlove `/feminino/novidades` é 404 até no navegador.
 
+- A1.3: os 5 formatos da pág. 20 do kit e 11 ruídos das 100 viraram teste (`test_ruidos_do_kit_e_da_planilha`).
+  Todos já eram limpos certo; o que mudou foi o registro e o endereço final:
+  - `limpezas` agora diz o que saiu: "removi parâmetros de rastreio (utm_source, ...)", "removi o trecho #home",
+    "padronizei maiúsculas e minúsculas" (antes maiúsculas apareciam como "corrigi digitação ou ofuscação").
+  - `url_final` sem `:443` (dafiti) e sem parâmetros de afiliado que o redirecionamento acrescenta (kabum, id 88).
+  - Página interna que não existe cai na página inicial da loja (teste com a loja falsa).
+  - 100 de novo: ok 60 · bloqueada 26 · quebrada 11 · sem_site 2 · erro 1 (gelniche oscila entre erro e quebrada).
+
 ## Fazendo
 
-A1.3: formatos da pág. 20 do kit e ruídos novos.
+A1.4: redes sociais sem site.
 
 ## Para conferir em A3.1
 

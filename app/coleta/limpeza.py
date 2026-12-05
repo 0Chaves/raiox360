@@ -16,7 +16,8 @@ WHATSAPP = ("wa.me", "whatsapp.com", "wa.link")
 MARKETPLACES = ("mercadolivre.com.br", "mercadolibre.com", "shopee.com.br", "amazon.com.br", "magazineluiza.com.br",
                 "magazinevoce.com.br", "olx.com.br", "elo7.com.br", "aliexpress.com", "enjoei.com.br")
 RASTREIO = {"fbclid", "gclid", "ttclid", "msclkid", "igsh", "igshid", "mc_cid", "mc_eid", "srsltid", "_ga",
-            "gad_source", "gbraid", "wbraid", "ref", "ref_src", "hsa_acc"}
+            "gad_source", "gbraid", "wbraid", "ref", "ref_src", "hsa_acc",
+            "awc", "aw_affid", "sv1", "sv_campaign_id", "utm", "afiliado", "affiliate_id", "aff_id", "click_id"}
 PARAMETROS_DESTINO = {"url", "u", "q", "target", "redirect", "redirect_url", "redirect_uri", "dest", "destination",
                       "link", "to", "next", "continue", "out", "r"}
 ENCURTADORES = ("bit.ly", "tinyurl.com", "cutt.ly", "goo.gl", "t.co", "encurtador.com.br", "rebrand.ly", "is.gd",
@@ -62,7 +63,11 @@ def _preparar(texto: str) -> tuple[str, list[str]]:
     t = re.sub(r"(?i),(com|net|org)\b", r".\1", t)
     t = re.sub(r"(?i)\s+\.\s*(?=(?:com|net|org|br)\b)", ".", t)
     t = re.sub(r"(?i)(?<=\.)\s+(?=(?:com|net|org|br)\b)", "", t)
-    return t, (["corrigi digitação ou ofuscação"] if t != original else [])
+    if t == original:
+        return t, []
+    if t.lower() == original.lower():
+        return t, ["padronizei maiúsculas e minúsculas"]
+    return t, ["corrigi digitação ou ofuscação"]
 
 
 def _candidatos(texto: str) -> list[str]:
@@ -78,10 +83,29 @@ def normalizar(url: str) -> str:
     host = (partes.hostname or "").strip(".")
     if not host or "." not in host:
         raise ValueError("sem domínio")
-    porta = f":{partes.port}" if partes.port else ""
-    consulta = [(k, v) for k, v in parse_qsl(partes.query, keep_blank_values=True)
-                if not (k.lower().startswith("utm_") or k.lower() in RASTREIO)]
-    return urlunsplit((partes.scheme.lower(), host + porta, partes.path.rstrip("/"), urlencode(consulta), ""))
+    esquema = partes.scheme.lower()
+    padrao = {"https": 443, "http": 80}.get(esquema)
+    porta = f":{partes.port}" if partes.port and partes.port != padrao else ""
+    consulta = [(k, v) for k, v in parse_qsl(partes.query, keep_blank_values=True) if not _eh_rastreio(k)]
+    return urlunsplit((esquema, host + porta, partes.path.rstrip("/"), urlencode(consulta), ""))
+
+
+def _eh_rastreio(chave: str) -> bool:
+    return chave.lower().startswith("utm_") or chave.lower() in RASTREIO
+
+
+def _notas_de_ruido(achado: str) -> list[str]:
+    """O que a padronização tirou do endereço, para aparecer no raio-x."""
+    notas = []
+    try:
+        partes = urlsplit(achado if re.match(r"(?i)^https?://", achado) else "https://" + achado)
+    except ValueError:
+        return notas
+    if rastreio := sorted({k for k, _ in parse_qsl(partes.query, keep_blank_values=True) if _eh_rastreio(k)}):
+        notas.append(f"removi parâmetros de rastreio ({', '.join(rastreio)})")
+    if partes.fragment:
+        notas.append(f"removi o trecho #{partes.fragment}")
+    return notas
 
 
 def _base64(valor: str) -> str:
@@ -203,6 +227,7 @@ def limpar(entrada: str) -> Alvo:
         return alvo
     if achados[0] != texto:
         notas.append("extraí e padronizei o endereço")
+    notas += _notas_de_ruido(achados[0])
     urls = list(dict.fromkeys(urls))
     principal = next((u for u in urls if classificar(u)[0] in ("site", "marketplace")), urls[0])
     alternativas = [u for u in urls if u != principal]

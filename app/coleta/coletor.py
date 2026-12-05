@@ -4,12 +4,17 @@ from urllib.parse import urlsplit
 from ..modelos import Coleta
 from .acesso import abrir, baixar, diagnosticar, novo_cliente
 from .extracao import contar_produtos, extrair, juntar, preco_mediano
-from .limpeza import chave_parceiro, dominio_raiz, limpar
+from .limpeza import chave_parceiro, dominio_raiz, limpar, normalizar
 from .social import site_do_perfil
 
 
 def coletar(entrada: str) -> Coleta:
     coleta = _coletar(entrada)
+    if coleta.url_final:
+        try:  # o redirecionamento pode trazer :443 e parâmetros de afiliado (kabum, id 88): mostrar limpo
+            coleta.url_final = normalizar(coleta.url_final)
+        except ValueError:
+            pass
     # Só confia no destino quando a loja abriu: domínio que redireciona para outro dono fica com a chave da entrada.
     coleta.chave_parceiro = chave_parceiro(coleta.alvo, coleta.url_final if coleta.status == "ok" else "")
     return coleta

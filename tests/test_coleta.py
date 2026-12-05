@@ -32,6 +32,46 @@ def test_limpeza(entrada, url, tipo):
     assert (alvo.url, alvo.tipo) == (url, tipo)
 
 
+@pytest.mark.parametrize("entrada,url,tipo,nota", [
+    # formatos da pág. 20 do kit
+    ("https://www.lojaexemplo.com.br/", "https://www.lojaexemplo.com.br", "site", None),
+    ("LOJAEXEMPLO.COM.BR/?utm_source=ig", "https://lojaexemplo.com.br", "site", "removi parâmetros de rastreio (utm_source)"),
+    ("www.lojaexemplo.com.br/produto/123", "https://www.lojaexemplo.com.br/produto/123", "site", None),
+    ("instagram.com/lojaexemplo", "https://instagram.com/lojaexemplo", "rede_social", None),
+    ("lojaexemplo-oficial.shop", "https://lojaexemplo-oficial.shop", "site", None),
+    # ruídos vistos nas 100 (id entre parênteses)
+    ("HTTPS://WWW.MARISA.COM.BR", "https://www.marisa.com.br", "site", "padronizei maiúsculas e minúsculas"),  # (5)
+    ("https://melissa.com.br/#home", "https://melissa.com.br", "site", "removi o trecho #home"),  # (18)
+    ("https://www.hopelingerie.com.br/?utm_source=instagram&utm_medium=bio&utm_campaign=bf26",
+     "https://www.hopelingerie.com.br", "site", "removi parâmetros de rastreio (utm_campaign, utm_medium, utm_source)"),  # (20)
+    ("http://maxtitanium.com.br", "http://maxtitanium.com.br", "site", None),  # (32): as variações tentam https
+    ("dafiti.com.br/", "https://dafiti.com.br", "site", None),  # (12)
+    ("loja.goodvibres.com.br", "https://loja.goodvibres.com.br", "site", None),  # (83)
+    ("https://www.instagram.com/oboticario/", "https://www.instagram.com/oboticario", "rede_social", None),  # (85)
+    ("@sallve", "https://www.instagram.com/sallve", "rede_social", "a entrada era um @: tratei como perfil do Instagram"),  # (86)
+    ("atendimento@insiderstore.com.br", "https://insiderstore.com.br", "site", "só havia um e-mail: usei o domínio dele"),  # (87)
+    ("KABUM.COM.BR/?utm_source=google&utm_medium=cpc", "https://kabum.com.br", "site", "removi parâmetros de rastreio (utm_medium, utm_source)"),  # (88)
+    ("minha-loja.invalid/produto?id=1&utm_source=fb", "https://minha-loja.invalid/produto?id=1", "site", "removi parâmetros de rastreio (utm_source)"),  # (99)
+])
+def test_ruidos_do_kit_e_da_planilha(entrada, url, tipo, nota):
+    alvo = limpar(entrada)
+    assert (alvo.url, alvo.tipo) == (url, tipo)
+    if nota:
+        assert nota in alvo.limpezas, alvo.limpezas
+
+
+def test_endereco_final_sem_porta_nem_afiliado():
+    from app.coleta.limpeza import normalizar
+    assert normalizar("https://www.dafiti.com.br:443/") == "https://www.dafiti.com.br"
+    assert normalizar("https://www.kabum.com.br:443/?aw_affid=1&sv1=affiliate&sv_campaign_id=2&awc=x") == "https://www.kabum.com.br"
+    assert normalizar("http://loja.com.br:8080/x") == "http://loja.com.br:8080/x"
+
+
+def test_pagina_interna_inexistente_cai_na_raiz(loja):
+    c = coletar(f"{loja}/produto/12345")  # (65): página interna; a loja falsa dá 404 nela
+    assert c.status == "ok" and c.url_final == loja
+
+
 def test_cnpj_numerico_e_alfanumerico():
     assert cnpj_valido("11.222.333/0001-81")
     assert not cnpj_valido("11.222.333/0001-80")
