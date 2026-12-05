@@ -35,6 +35,17 @@ Feito:
   Hoje as 63 saem "não verificado": sem chave não há busca. Enche sozinha com o B2.5 e a chave.
 Fazendo: C2.4 (tela: quatro lentes, alertas com link da fonte, divergências e fit).
 Preciso de (de quem):
+- **Daniel: o time decidiu usar a chave da Anthropic** (`LLM_PROVIDER=anthropic`, `RAIOX_BUSCA=anthropic`).
+  Testei no Mac do Alexandre com `scripts.testar_llm "Insider Store"`: a chave vale e o modelo `claude-haiku-5-5`
+  existe. Dois problemas, nos seus arquivos:
+  1. **IA dá 404 se o terminal tiver `ANTHROPIC_BASE_URL`** (o Claude Code define essa variável, sem `/v1`).
+     `config._montar` lê `{NOME}_BASE_URL` e o `load_dotenv` não sobrescreve o que já existe. Sem a variável
+     (`env -u ANTHROPIC_BASE_URL ...`) a IA responde OK. Sugestão: ler um nome próprio do projeto, como
+     `RAIOX_ANTHROPIC_BASE_URL` (config.py é compartilhado).
+  2. **Busca de reputação volta sem JSON** ("a resposta não trouxe JSON"): o haiku 5.5 pensa antes de responder,
+     fez 4 buscas e parou em `stop_reason: max_tokens` (2000) sem escrever o texto. Conteúdo:
+     thinking, server_tool_use x4, web_search_tool_result x4, thinking. Sugestão: subir `max_tokens`
+     (8000?) em `reputacao._anthropic` ou limitar o thinking.
 - Marks e Daniel: `fonte` (endereço) nos sinais e alertas. Hoje todos saem "[fonte: sem endereço registrado]".
 - Daniel (B2.5) e Marks (A2.4): `reputacao` (canais, exemplos, tendência) e `avaliacao_no_site` estão vazios
   nas 100; a aba "percepção" do desafio 02 depende deles.
