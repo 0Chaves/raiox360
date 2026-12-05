@@ -31,4 +31,7 @@ def test_faq_sem_leads_nao_quebra():
     r.enriquecimento.reputacao.alertas_autenticidade = ["Reclamação sem resposta: só 0% foram respondidas."]
     r.enriquecimento.reputacao.nota, r.enriquecimento.reputacao.avaliacoes, r.enriquecimento.reputacao.tendencia = None, None, "piorando"
     assert "| não verificado | não verificado | Reclamação sem resposta" in faq.tabela_de_alertas([r])
+    assert "nenhuma** loja" in faq.sobre_os_alertas([r])
+    r.enriquecimento.reputacao.alertas_autenticidade.append("Texto repetido: 1 par(es) de exemplos quase idênticos.")
+    assert faq.sobre_os_alertas([r]).endswith("d.com.br.")
     assert faq.tendencias([r]) == "1 piorando (d.com.br); 0 melhorando; 0 estável; 0 sem dados"

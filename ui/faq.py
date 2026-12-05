@@ -135,6 +135,15 @@ def tendencias(lojas: list[RaioX]) -> str:
     return "; ".join(grupos)
 
 
+def sobre_os_alertas(lojas: list[RaioX]) -> str:
+    """Separa o que põe a opinião em dúvida do que é só reclamação sem resposta."""
+    duvida = [r for r in lojas if any(not a.startswith("Reclamação sem resposta") for a in r.enriquecimento.reputacao.alertas_autenticidade)]
+    if not duvida:
+        return ("Neste lote **nenhuma** loja disparou alerta de nota máxima, só elogio, rajada de elogios ou texto repetido; "
+                "os alertas abaixo são de reclamação sem resposta.")
+    return "Opinião a conferir (nota máxima, só elogio, rajada ou texto repetido): " + seguro(", ".join(dominio(r) for r in duvida)) + "."
+
+
 def tabela_de_alertas(lojas: list[RaioX]) -> str:
     md = ["| Lead | Nota (de 10) | Avaliações | O que conferir |", "|---|---|---|---|"]
     for r in lojas:
@@ -165,7 +174,7 @@ def mostrar() -> None:
                 "lidas e as repetidas; empates seguem a ordem da fila.")
     linhas = ranking(lista)
     st.markdown(tabela_de_fit(linhas))
-    st.caption("* Loja em \"revisar à mão\": confirmar antes de abordar.")
+    st.caption("\\* Loja em \"revisar à mão\": confirmar antes de abordar.")
     com_leads = [x for x in linhas if x["leads"]]
     if com_leads:
         nomes = [x["produto"] for x in com_leads]
@@ -203,6 +212,7 @@ def mostrar() -> None:
         st.subheader("Opinião real ou falsa?")
         com_alerta = [r for r in ver if r.enriquecimento.reputacao.alertas_autenticidade]
         if com_alerta:
+            st.markdown(sobre_os_alertas(com_alerta))
             st.markdown(f"Lojas com alerta: **{len(com_alerta)} de {len(ver)}**. Alerta não prova fraude: é o que uma pessoa "
                         "confere no endereço antes de abordar, principalmente quando a amostra é pequena ou não aparece.")
             st.markdown(tabela_de_alertas(com_alerta))
