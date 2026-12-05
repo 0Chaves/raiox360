@@ -15,7 +15,7 @@
 
 ## Etapa 1 · As 100 rodando (10:15 a 11:15)
 
-- [ ] **A1.1** `python -m scripts.coletar dados/urls.csv` (depois do C0.2). Pronto quando: contagem por status anotada em `status/A.md`.
+- [x] **A1.1** `python -m scripts.coletar dados/urls.csv` (depois do C0.2). Pronto quando: contagem por status anotada em `status/A.md`.
 - [ ] **A1.2** Abrir no navegador cada linha "quebrada", "erro", "bloqueada" e "inválida". Bug vira teste em `test_coleta.py` e correção. Pronto quando: todo motivo foi conferido.
 - [ ] **A1.3** Formatos do kit (pág. 20) e ruídos novos: maiúsculas, rastreio, página interna, rede social, fora do ar. Pronto quando: um teste por ruído encontrado.
 - [ ] **A1.4** Redes sociais sem site: melhorar `social.py` (metadados públicos, link da bio), sem login e sem contornar bloqueio. Pronto quando: cada perfil tem site ligado a ele ou motivo claro.
