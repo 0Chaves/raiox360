@@ -1,6 +1,6 @@
 # Status C · Alexandre
 
-Atualizado: 05/12, C2.1 feito; C1.3 bloqueado (A1.5); C0.3 pendente
+Atualizado: 05/12, C2.2 feito; C1.3 bloqueado (A1.5); C0.3 pendente
 Feito:
 - C0.2: planilha do kit (pág. 18) em `dados/urls.csv`: 100 linhas, colunas `id,url_bruta`, ids 1 a 100.
   O link de exportação pede login do Google; li pela conta do Alexandre.
@@ -20,7 +20,12 @@ Feito:
   notas, squad e justificativa, "alertas (com fonte)" e as quatro lentes (colunas "comercial:", "CS:",
   "suporte:", "risco:"). Lente comercial usa o campo do B; vazio, cai no que a coleta leu; sem dado, "não verificado".
   Lote refeito com o A1.2: 66 ok, 20 bloqueada, 11 quebrada, 2 sem_site, 1 erro.
-Fazendo: C2.2 (aba "fit por produto"), depende do B2.1. C1.3 espera a `chave_parceiro` (A1.5).
+- C2.2: aba "fit por produto" (`relatorio.fit_por_produto`): para cada produto do catálogo, até 10 leads que mais
+  ganham, com o porquê. Usa a nota do `fit` (B2.1) quando existir; até lá, a ordem da recomendação (top 3). Fora:
+  não analisáveis, prioridade D e repetidos (o mesmo site conta uma vez). Produto sem lead aparece com o aviso.
+  Hoje 6 produtos ficam sem lead (Split, Cashback, Conta Max, Checkout, Internacional): só o fit do B vai mostrá-los.
+  Lote refeito com o A1.2 completo: 67 ok, 19 bloqueada, 11 quebrada, 2 sem_site, 1 erro.
+Fazendo: C2.3 (aba "percepção"), sobre o contrato; enche quando o B2.5 e a chave chegarem.
 Preciso de (de quem):
 - Marks (A1.5): `chave_parceiro` preenchida, para o C1.3.
 - Marks e Daniel: `fonte` (endereço) nos sinais e alertas. Hoje todos saem "[fonte: sem endereço registrado]".

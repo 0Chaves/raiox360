@@ -4,9 +4,9 @@ from fastapi.testclient import TestClient
 
 from app.api import app
 from app.entrada import ler_linhas, ler_urls
-from app.modelos import AlertaPolitica, Alvo, Avaliacao, Coleta, RaioX, Sinal
+from app.modelos import AlertaPolitica, Alvo, Avaliacao, Coleta, Fit, RaioX, Recomendacao, Sinal
 from app.pipeline import analisar
-from app.relatorio import linha, numerar, ordenar
+from app.relatorio import fit_por_produto, linha, numerar, ordenar
 from scripts.lote import rodar, salvar
 
 
@@ -66,6 +66,23 @@ def test_linha_tem_o_formato_do_kit():
     assert fora["motivo"] == "HTTP 403" and fora["squad"] == "" and fora["comercial: o que vende"] == ""
 
 
+def test_fit_por_produto():
+    a, b, c, d = _raio("1", "A", 90), _raio("2", "B", 40), _raio("3", "A", 70), _raio("4", "D")
+    a.avaliacao.fit = [Fit(produto="Antifraude Appmax", nota=60, porque="ticket alto", sinais=["preço R$ 400"])]
+    b.avaliacao.fit = [Fit(produto="Antifraude Appmax", nota=85, porque="sinais de risco")]
+    c.avaliacao.produtos = [Recomendacao(produto="Link de pagamentos", porque="vende no WhatsApp")]
+    d.avaliacao.fit = [Fit(produto="Antifraude Appmax", nota=99)]
+    numerar([a, b, c, d])
+    linhas = fit_por_produto([a, b, c, d])
+    antifraude = [l for l in linhas if l["produto"] == "Antifraude Appmax"]
+    assert [(l["id"], l["nota de fit"]) for l in antifraude] == [("2", 85), ("1", 60)]  # D fica de fora
+    assert antifraude[1]["sinais"] == "preço R$ 400"
+    link = [l for l in linhas if l["produto"] == "Link de pagamentos"]
+    assert link[0]["id"] == "3" and link[0]["como foi medido"] == "recomendado em 1º"
+    vazios = [l for l in linhas if l["id"] == ""]
+    assert vazios and all(l["por quê"].startswith("nenhum lead") for l in vazios)
+
+
 def test_pipeline_e_cache(loja):
     primeiro = analisar(loja)
     assert primeiro.coleta.status == "ok" and not primeiro.erros
@@ -80,6 +97,7 @@ def test_lote_gera_evidencias(loja, tmp_path):
     tabela = pd.read_excel(tmp_path / "raiox.xlsx")
     assert len(tabela) == 5 and tabela.iloc[0]["prioridade"] == "A"
     assert list(tabela["posição na fila"]) == [1, 2, 3, 4, 5] and sorted(tabela["id"]) == [1, 2, 3, 4, 5]
+    assert "fit por produto" in pd.ExcelFile(tmp_path / "raiox.xlsx").sheet_names
     assert "Entradas analisadas: **5**" in (tmp_path / "evidencias.md").read_text(encoding="utf-8")
 
 

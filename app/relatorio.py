@@ -148,6 +148,53 @@ def linha(r: RaioX) -> dict:
     return {k: _celula(v) for k, v in dados.items()}
 
 
+def _catalogo() -> list[dict]:
+    try:
+        from .inteligencia.produtos import catalogo
+        return catalogo()
+    except Exception:
+        return []
+
+
+def fit_por_produto(lista: list[RaioX], por_produto: int = 10) -> list[dict]:
+    """Desafio 01 visto ao contrário: para cada produto, os leads que mais ganham com ele, e por quê.
+
+    Usa a nota de fit do B (0 a 100). Enquanto ela não existe, usa a recomendação (os 3 primeiros produtos do lead):
+    quem tem o produto mais no alto da lista vem antes. Fora: não analisáveis, linhas repetidas e prioridade D.
+    """
+    candidatos, vistos = [], set()
+    for r in ordenar(lista):
+        site = r.coleta.url_final.split("://")[-1].removeprefix("www.").split("/")[0].split(":")[0].lower()
+        if analisavel(r) and not r.mesmo_parceiro_que and r.avaliacao.prioridade != "D" and (not site or site not in vistos):
+            candidatos.append(r)  # o mesmo site em duas linhas conta uma vez, mesmo antes do C1.3
+            vistos.add(site)
+    por_nome: dict[str, list[tuple]] = {}
+    for r in candidatos:
+        a = r.avaliacao
+        if a.fit:
+            for f in a.fit:
+                por_nome.setdefault(f.produto, []).append((-f.nota, r.posicao_na_fila or 0, r, f.nota, f.porque, _juntar(f.sinais), "nota de fit"))
+        else:
+            for lugar, p in enumerate(a.produtos, 1):
+                por_nome.setdefault(p.produto, []).append((lugar - 100, r.posicao_na_fila or 0, r, None, p.porque, "", f"recomendado em {lugar}º"))
+    nomes = [p["nome"] for p in _catalogo()]
+    nomes += sorted(n for n in por_nome if n not in nomes)
+    saida = []
+    for nome in nomes:
+        leads = sorted(por_nome.get(nome, []), key=lambda x: (x[0], x[1]))[:por_produto]
+        if not leads:
+            saida.append({"produto": nome, "posição": None, "id": "", "loja": "", "nota de fit": None,
+                          "como foi medido": "", "por quê": "nenhum lead analisado com sinal para este produto",
+                          "sinais": "", "prioridade": "", "squad": "", "posição na fila": None, "site": ""})
+        for posicao, (_, _, r, nota, porque, sinais, medida) in enumerate(leads, 1):
+            a = r.avaliacao
+            saida.append({"produto": nome, "posição": posicao, "id": r.id, "loja": nome_da_loja(r), "nota de fit": nota,
+                          "como foi medido": medida, "por quê": porque, "sinais": sinais, "prioridade": a.prioridade,
+                          "squad": f"{a.segmento} - {NOMES_SEGMENTO[a.segmento]}", "posição na fila": r.posicao_na_fila,
+                          "site": r.coleta.url_final})
+    return [{k: _celula(v) for k, v in linha.items()} for linha in saida]
+
+
 def evidencias(lista: list[RaioX]) -> str:
     """Resumo em Markdown do teste em lote: é a evidência para a banca."""
     total = len(lista) or 1
