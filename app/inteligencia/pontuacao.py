@@ -15,6 +15,7 @@ from .provas import (endereco_cnpj, endereco_dominio, endereco_reputacao, empres
 
 # O que a leitura não achou pode existir e ter escapado (rodapé ou menu em JavaScript): junto, não vira risco alto.
 TETO_NAO_ACHADO = 25
+DOMINIO_ANTIGO_ANOS, PESO_DOMINIO_ANTIGO = 5, -10  # espelha "empresa ativa há mais de 5 anos"; PESO 0 desliga (calibração B3.1)
 CORTE = f"Itens não encontrados pesam no máximo {TETO_NAO_ACHADO} juntos"
 REGRA = "regra do time: docs/metodologia/B-criterios-e-desafios.md"
 # Política de produtos: o que pede uma pessoa, e quanto os indícios soltos (fora do título e do CNPJ) pesam juntos.
@@ -120,6 +121,9 @@ def sinais(c: Coleta, e: Enriquecimento, achados: list[politica.Achado] | None =
     if e.dominio and e.dominio.idade_dias is not None and e.dominio.idade_dias < 365:
         novo = e.dominio.idade_dias < 180
         risco("Domínio com menos de 6 meses" if novo else "Domínio com menos de 1 ano", 25 if novo else 10, f"registrado em {e.dominio.registrado_em}",
+              fonte=endereco_dominio(e.dominio.dominio))
+    elif e.dominio and e.dominio.idade_dias is not None and e.dominio.idade_dias >= DOMINIO_ANTIGO_ANOS * 365 and PESO_DOMINIO_ANTIGO:
+        risco(f"Domínio registrado há mais de {DOMINIO_ANTIGO_ANOS} anos", PESO_DOMINIO_ANTIGO, f"registrado em {e.dominio.registrado_em}",
               fonte=endereco_dominio(e.dominio.dominio))
 
     if legivel:

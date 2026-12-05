@@ -48,15 +48,17 @@ Feito:
   prioridade, política, fit, lentes Comercial e Suporte (B2.3), percepção (B2.5 a B2.7), o que descartamos e onde a regra
   erra. **A seção "Squad" está vazia: é do B2.2 (sessão na nuvem).** Acertei também o corte de ticket das lentes para os
   mesmos R$ 100 e R$ 300 do fit.
-- B3.1 (metade): `dados/gabarito.csv` tem 14 lojas variadas do lote das 100, com fatos lidos e as colunas de julgamento
-  vazias. O julgamento é do time e não pode vir da solução. `python -m scripts.avaliar dados/gabarito.csv --lote
-  saida/raiox.json` compara sem rede e sem gastar a chave (modo novo). Visto no lote com IA (c01af82): das 64 lojas lidas, 44 saem
-  com prioridade A e 42 em Enterprise; é isso que o gabarito deve calibrar.
 - Sessão na nuvem, a pedido do Daniel: queixa de golpe ou não entrega só pesa quando a reputação não segura. O lote salvo
   (`saida/`, do C) foi reavaliado sem rede com as regras atuais: coleta, fontes e textos da IA intactos; prioridades
   iguais (A 46, B 3, C 4, R 47); risco menor em 6 lojas A, com "vale a pena" e "confiança" dessas 6 reescritas pela
   regra (o texto da IA citava o número antigo); divergências do B2.7 passam de 1 para 13 linhas.
-Fazendo: B3.1 parado esperando o julgamento do time. B2.2 fica com a sessão na nuvem. O B1.2 (medir 5 leads)
+- B3.1: o gabarito de 14 lojas (`dados/gabarito.csv`) foi julgado pelo Claude B só com os fatos lidos e aprovado pelo Daniel
+  (Americanas em A). `python -m scripts.avaliar dados/gabarito.csv --lote saida/raiox.json` compara sem rede e sem gastar a
+  chave. No lote salvo: segmento 8/13, prioridade 8/14, produto 5/11. **A causa principal é a coleta:** das 64 lojas lidas, 21
+  estão sem CNPJ lido (13 viram R) e das 43 com CNPJ, 42 saem A; KaBuM!, Electrolux e Zissou ficam em R só por isso.
+  Mudei um peso: domínio com mais de 5 anos soma -10 no risco (Amaro passa de C para A; 9/14 na prioridade). O CNPJ ausente
+  não foi afrouxado. Detalhes em `docs/metodologia/B-criterios-e-desafios.md`.
+Fazendo: nada em andamento. Reavaliar o gabarito depois do B2.2 (sessão na nuvem). O B1.2 (medir 5 leads)
 espera o limite da chave.
 Recebi do C: 44 de 70 lojas viraram Enterprise e muitas saem com potencial 100 e risco 5. A regra de squad é o B2.2 (sessão
 na nuvem); os pesos eu confiro depois, no B3.1.
@@ -80,8 +82,10 @@ Preciso de (de quem):
 - Marks (A) e Alexandre (C): dar `git pull`, reler o `CLAUDE.md` (regra de descobertas e IA só da Anthropic) e conferir a
   própria seção de `docs/descobertas.md`. Não precisa instalar nada: do `requirements.txt` só saiu o `openai`.
 - Daniel: perguntar ao mentor o limite de uso da chave e se a busca na web está liberada (B0.3).
-- Daniel, Marks e Alexandre: preencher `segmento` (E, G, D ou L), `prioridade` (A, B, C, D ou R) e, se souberem, `produto` em
-  `dados/gabarito.csv`, olhando a loja e a coluna "fatos", sem abrir o raio-x da solução. Basta uma pessoa por linha.
+- Marks (A): 21 das 64 lojas lidas ficam sem CNPJ lido (KaBuM!, Electrolux, Zissou, Amaro...) e por isso caem em R ou C;
+  conferir se o CNPJ está no rodapé ou numa página institucional que a coleta não abre.
+- Daniel: a Good Vibres foi julgada R por falta de fatos, mas a descrição lida diz "sex shop" e a solução a manda para C
+  (produto adulto, zona cinzenta). Dizer se a linha do gabarito muda para C.
 Mudei em arquivo compartilhado: `CLAUDE.md`, seção Git (puxar antes de commitar e conferir conflitos) e seção nova
 Descobertas; arquivo novo `docs/descobertas.md`; `app/modelos.py` ganhou `Enriquecimento.matriz` (padrão vazio).
 Também mudei em arquivo compartilhado (avisar o Marks e o Alexandre): `app/config.py` (só a Anthropic; sem `BUSCA_URLS` nem

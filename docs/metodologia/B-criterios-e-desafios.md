@@ -22,7 +22,7 @@ produtos +8 / +15 / +25; ticket a partir de R$ 150 / 500 +7 / +12; anúncios +8 
 1 milhão +5 / +10; 100 / 1000 avaliações +6 / +12.
 
 Risco começa em 15: CNPJ não ativo +60 (barra); empresa com menos de 1 / 2 anos +20 / +8; ativa há mais de 5 anos
--10; sem CNPJ no site +20; MEI com catálogo enorme +8; domínio com menos de 6 meses / 1 ano +25 / +10; sem
+-10; sem CNPJ no site +20; MEI com catálogo enorme +8; domínio com menos de 6 meses / 1 ano +25 / +10, com mais de 5 anos -10; sem
 privacidade +8; sem troca +10; sem contato +10; sem HTTPS +15; desconto a partir de 70% +15; política de produtos
 (seção própria, abaixo); nota abaixo de 6 / 7,5 +25 / +10; boa e respondida -10; menos de 70%
 respondidas +15; quase só elogio +10; relato de golpe, fraude ou não entrega +20.
@@ -153,6 +153,30 @@ resposta paga fica guardada por 24 h (B1.1) e cada rodada faz no máximo 20 busc
   respostas simuladas. Sem exemplos datados a tendência fica "sem dados" e os alertas de rajada e texto repetido não
   disparam. Idade e nome divergem por motivos comuns (marca antiga que mudou de CNPJ, razão social diferente da marca):
   no último lote salvo, 9 de 66 lojas lidas divergiram no nome, todas marcas conhecidas, por isso o texto diz "conferir".
+
+## Calibração com o gabarito (B3.1)
+
+Gabarito: 14 lojas variadas do lote das 100 (`dados/gabarito.csv`), julgadas pelo Claude B só a partir dos fatos lidos e
+do critério do kit, sem olhar o veredito da solução, e aprovadas pelo Daniel com um ajuste (Americanas, de C para A).
+Não é verdade absoluta: são o julgamento de uma IA e de uma pessoa sobre 14 lojas, e serve para achar onde a regra erra.
+`python -m scripts.avaliar dados/gabarito.csv --lote saida/raiox.json` compara sem rede e sem gastar a chave.
+
+Resultado no lote salvo de 05/12: segmento 8 de 13, prioridade 8 de 14 (9 de 14 com a mudança abaixo, simulada sobre o
+mesmo lote), produto 5 de 11.
+
+- **Prioridade:** o erro principal vem da coleta, não do peso. Das 64 lojas lidas, 21 ficaram sem CNPJ lido (13 viram R, 3
+  C, 3 B, 2 A) e das 43 com CNPJ, 42 saem A e 1 C. KaBuM!, Electrolux e Zissou, que o gabarito põe em A, ficam em R só
+  porque o CNPJ não foi achado nas páginas lidas.
+- **Squad:** VTEX leva a Enterprise e potencial a partir de 45 leva a Growth, o que põe lojas pequenas em Growth (Oli Cafés,
+  Pipó) e uma de porte médio em Enterprise (Rennova). A regra de squad é o B2.2.
+- **Produto:** lojas pequenas recebem carrinho abandonado e Pix, e o gabarito pede checkout e link de pagamento.
+- **Mudança feita:** domínio registrado há mais de 5 anos soma -10 no risco, espelho de "empresa ativa há mais de 5 anos"
+  e da hipótese 3. No lote muda uma loja (Amaro, de C para A). O efeito é pequeno porque só 5 das 64 lojas têm a idade do
+  domínio lida (a consulta ao RDAP quase nunca responde), e a evidência é fraca.
+- **Não mudamos:** o peso do CNPJ ausente. Afrouxar faria uma loja que esconde o CNPJ virar A; o certo é a coleta achá-lo.
+  Também o desconto agressivo (+15): são 5 de 64 lojas, em época de promoção, sem dado para decidir.
+- **Erro do gabarito:** a Good Vibres foi julgada R porque os fatos vinham vazios; a descrição lida diz "sex shop", e a
+  solução acertou ao mandar para análise (C, zona cinzenta de produto adulto). A linha só muda no gabarito com o OK do Daniel.
 
 ## O que testamos e descartamos
 

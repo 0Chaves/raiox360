@@ -122,7 +122,7 @@ def test_item_nao_encontrado_sozinho_nao_leva_a_c_nem_d():
     novo = avaliar_por_regras(_loja_de(**grande), Enriquecimento(dominio=Dominio(dominio="x.com.br", idade_dias=30)))
     assert novo.risco >= 50 and novo.prioridade == "C"  # com um risco de verdade junto, pesa
     pouco = avaliar_por_regras(_loja_de(**grande, cnpjs=["11.222.333/0001-81"], emails=["a@x.com.br"]), antigo)
-    assert pouco.prioridade == "A" and not any(s.eixo == "risco" and s.peso < 0 for s in pouco.sinais)  # abaixo do teto
+    assert pouco.prioridade == "A" and not any(s.descricao.startswith("Itens não encontrados") for s in pouco.sinais)  # abaixo do teto
 
 
 def _com_fonte(a):
@@ -678,3 +678,16 @@ def test_avaliar_com_lote_salvo_nao_usa_rede_e_ignora_linha_sem_julgamento(tmp_p
     saida = capsys.readouterr().out
     assert "segmento: 1/1 (100%)" in saida and "prioridade: 0/1 (0%)" in saida
     assert "ausente.com.br: não está no lote" in saida and "1 linha(s) ainda sem julgamento" in saida
+
+# --- B3.1: calibração com o gabarito ---------------------------------------------------------------------------------
+def test_dominio_antigo_reduz_o_risco_e_pode_ser_desligado(monkeypatch):
+    from app.inteligencia import pontuacao
+    c = _loja_lente()
+    antigo = Enriquecimento(dominio=Dominio(dominio="x.com.br", registrado_em="1996-05-01", idade_dias=11000))
+    novo = Enriquecimento(dominio=Dominio(dominio="x.com.br", registrado_em="2025-12-01", idade_dias=300))
+    sinal = lambda e: [s for s in avaliar_por_regras(c, e).sinais if s.descricao.startswith("Domínio")]
+    assert [(s.peso, s.fonte.endswith("x.com.br")) for s in sinal(antigo)] == [(-10, True)]
+    assert [s.peso for s in sinal(novo)] == [10]  # domínio novo continua somando risco
+    assert sinal(Enriquecimento(dominio=Dominio(dominio="x.com.br", registrado_em="2020-01-01", idade_dias=1000))) == []
+    monkeypatch.setattr(pontuacao, "PESO_DOMINIO_ANTIGO", 0)
+    assert sinal(antigo) == []

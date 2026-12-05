@@ -199,8 +199,16 @@ Levantado pelo Claude B a partir do `status/A.md` em 05/12; o Claude A confirma 
 ### Prioridade A em quase dois terços das lojas
 - **Problema:** no lote das 100 com IA, das 64 lojas lidas (sem repetir parceiro) 44 saem com prioridade A, 13 R, 4 C e 3 B,
   e 42 caem em Enterprise. Uma fila em que quase tudo é "ir atrás" não ajuda a escolher.
-- **Solução:** pendente. O gabarito do time (14 lojas em `dados/gabarito.csv`) mostrará onde a regra erra e o B3.1 ajusta os
-  pesos; o squad é do B2.2.
+- **Solução:** parcial (B3.1). Com o gabarito de 14 lojas a causa apareceu: das 64 lojas, 21 estão sem CNPJ lido (13 R, 3 C, 3 B,
+  2 A) e das 43 com CNPJ, 42 saem A e 1 C; a prioridade depende quase só de o CNPJ ter sido achado. Domínio com mais de 5 anos
+  agora reduz o risco. O resto é da coleta (achar o CNPJ) e do squad (B2.2); sem isso os
+  pesos não resolvem.
+
+### Gabarito julgado com fatos incompletos
+- **Problema:** a Good Vibres foi julgada R porque a coluna de fatos estava vazia, mas a descrição que a coleta leu diz que é
+  um sex shop, e a solução já a mandava para análise (C). O julgador não via o que a solução via.
+- **Solução:** o gabarito mostra só fatos, e o erro foi registrado na metodologia (B3.1). Antes de usar o gabarito para
+  mexer em peso, conferir se cada divergência é da regra ou do gabarito.
 
 ### Queixa de entrega derrubava loja bem avaliada
 - **Problema:** no primeiro lote com IA, "relato de golpe ou não entrega" (+20) disparava em 15 das 22 linhas com
