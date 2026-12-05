@@ -43,7 +43,8 @@
 ## Etapa 4 · Entregar (13:45 a 14:30)
 
 - [ ] **B4.1** Revisar os 10 primeiros da fila e todos os alertas de política.
-- [ ] **B4.2** Conferir que a chave não está em nenhum arquivo do repositório.
+- [x] **B4.2** Conferir que a chave não está em nenhum arquivo do repositório.
+- [x] **B4.3** Aba FAQ na tela com as respostas dos dois desafios sobre o lote final (pedido do Daniel).
 
 ## Etapa 5 · Pitch (depois das 14:30, sem mexer no código)
 

@@ -260,6 +260,13 @@ Levantado pelo Claude B a partir do `status/A.md` em 05/12; o Claude A confirma 
   exemplo de página que não é de avaliação e não cita a loja; (3) o padrão do ramo não casa mais "bolsa/mochila camera bag";
   (4) temas em minúscula; (5) pendente: o "Confiável" por regra deveria citar a reputação ruim.
 
+### Número de reputação apoiado em pouca coisa
+- **Problema:** no lote final, Cacau Show (46) e Rommanel (49) mostram como fonte do número a página de uma única
+  reclamação, e 5 das 6 lojas com alerta de "reclamação sem resposta" não têm nota verificada (`saida/raiox.json`; o
+  Alexandre também viu, em `status/C.md`).
+- **Solução:** pendente. A aba FAQ mostra nota e volume ao lado de cada alerta e manda conferir no endereço; a regra
+  não mudou depois do congelamento.
+
 ## Claude C · Entrega, demo e pitch (Alexandre)
 
 Levantado pelo Claude B a partir do `status/C.md` em 05/12; o Claude C confirma e completa.

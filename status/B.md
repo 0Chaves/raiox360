@@ -9,6 +9,9 @@
 - Resposta ao "Daniel, para olhar": Cacau Show (46) e Rommanel (49) mostram como fonte do número uma reclamação só.
   Arezzo (17) aponta uma lista de reclamações; o resumo da busca atribui os 0% ao perfil da empresa. Não abri as páginas
   e não mudei a regra depois do congelamento: conferir à mão antes de abordar essas lojas.
+- 14h07: as duas respostas estão em `docs/metodologia/B-criterios-e-desafios.md`. A aba FAQ usa os mesmos números
+  da seção 5 do `docs/PITCH.md` (78 das 100 linhas, 73 lojas, 6 alertas, El Gato piorando) e serve para apresentá-la.
+- B4.2: nenhuma chave nos arquivos nem no histórico (só o valor falso de teste em `tests/test_llm.py`).
 
 Atualizado: 05/12 12h10, regra de golpe/não entrega ajustada e lote salvo reavaliado pela sessão na nuvem
 Feito:

@@ -80,6 +80,31 @@ Os indícios de categorias e produtos somam no máximo 15.
 
 ## Desafio 01: fit com o portfólio (B2.1)
 
+### Resposta: quais leads têm mais fit com cada produto da Appmax, e por quê?
+
+Lote final (`saida/raiox.json`, 05/12, 13:39 a 13:54); a aba FAQ da tela mostra o mesmo. Entre parênteses, o id da
+planilha; * = loja em "revisar à mão". Ficam fora lojas não lidas, repetidas e prioridade D; empate segue a fila.
+
+| Produto | Leads com mais fit (0 a 100) | O que o produto procura | Lojas com 25+ |
+|---|---|---|---|
+| Pagamentos (cartão, Pix e boleto) | Electrolux (7) 95 · HOPE (20) 95 · Cobasi (40) 85 | venda on-line, plataforma, porte e volume | 60 |
+| Antifraude com IA | Electrolux (7) 100 · Terabyte (44) 100 · Ri Happy (51) 90 | compra de valor alto, produto visado, volume | 56 |
+| Recuperação de carrinho abandonado | Electrolux (7) 100 · Not-Me (66) 100 · Muskinha (76) 100 | pixel de anúncio, loja on-line e WhatsApp | 58 |
+| Recuperação de negados no cartão | Alura (58) 85 · Not-Me (66) 80 · Colombo (100) 80 | valor alto, cartão e parcelamento | 57 |
+| Recuperação de Pix | Amaro (13) 95 · Probiótica (35) 95 · Maperia (78) 95 (5 empatados) | Pix, pixel de anúncio e venda on-line | 58 |
+| Store Credits (cashback) | Ri Happy (51) 95 · Farm Rio (14) 95 · Sallve (28) 95 (14 empatados) | compra que se repete e desconto | 59 |
+| Assinaturas | TAG Livros (62) 65 · Ri Happy (51) 35 · Cobasi (40) 35 | venda recorrente ou produto que se recompra | 25 |
+| Recuperação de chargeback | Alura (58) 100 · Terabyte (44) 95 · Ri Happy (51) 90 | digital ou visado, valor alto, queixa de estorno | 53 |
+| Checkout e link de pagamento | Liv Up (55) 55 · KaBuM! (3) 40* · Nerd Universe (68) 35 | rede social ou marketplace, sem plataforma, WhatsApp | 36 |
+| Antecipação, split e Compra Protegida | Ri Happy (51) 90 · Colombo (100) 90 · Dafiti (12) 70 | vários recebedores, parcelamento, valor alto | 37 |
+
+**Por quê:** cada produto tem sinais observáveis com pontos, somados por código; a IA só escreve a abordagem. Exemplo,
+Terabyte em Antifraude = 100: preço típico de R$ 1.553 (+30), informática no CNPJ (+30), vende on-line (+15), cerca de
+12,7 mil produtos (+15) e Mercado Pago no código (+10). Em Assinaturas só a TAG mostra assinatura; Checkout e link de
+pagamento tem o topo mais fraco (55), com lojas sem plataforma identificada, que podem ter sistema próprio.
+
+### Como a nota é feita
+
 Cada produto tem uma lista de sinais observáveis, cada um com pontos e com a lógica que liga o sinal ao produto
 (`conhecimento/produtos_appmax.json`). A nota é a soma dos pontos dos sinais que o lead tem, limitada a 0 e 100;
 o raio-x mostra os sinais, os pontos e o porquê, então outra pessoa refaz a conta. A IA não muda nota nem ordem,
@@ -129,6 +154,30 @@ verificado".
 
 ## Desafio 02: percepção dos usuários (B2.5 a B2.7)
 
+### Resposta: que abordagem você usaria para medir a percepção dos usuários sobre um lead?
+
+1. **Ouvir fora do site:** busca na web por Reclame Aqui, Google, redes sociais e consumidor.gov.br, sem contornar
+   bloqueio nem login.
+2. **Medir:** nota, volume, reclamações respondidas e resolvidas, temas de queixa e de elogio, trechos com data e
+   endereço. Tendência só com dois períodos datados.
+3. **Desconfiar:** sem fonte é "não verificado", nunca "boa". O código procura excesso de nota máxima, rajada de
+   elogios, texto repetido e menos de 50% de reclamações respondidas.
+4. **Decidir, por código:** a reputação soma ou tira risco (nota, % respondida, queixa de golpe ou de não entrega).
+
+| Lead (lote final) | Nota (avaliações) | Respondidas / resolvidas | Queixas principais | Tendência |
+|---|---|---|---|---|
+| [Sallve (28)](https://www.reclameaqui.com.br/empresa/sallve/lista-reclamacoes/) | 8,8 (454) | 99% / 93,2% | reação na pele; atraso ou não entrega | sem dados |
+| [Terabyte (44)](https://www.reclameaqui.com.br/empresa/terabyte-shop/) | 7,3 (1.879) | 99,4% / 81,1% | atraso; rastreio "entregue" sem receber | estável |
+| [El Gato (64)](https://www.reclameaqui.com.br/empresa/el-gato-store/) | 5,7 (28) | 82,5% / 75% | atraso; qualidade e tamanho diferente | piorando (6,7, 5,8, 5,7) |
+
+**No lote final:** 73 lojas com reputação verificada, sem as repetidas (78 das 100 linhas; 56 das 63 lojas lidas).
+Tendência: 9 piorando, 2 melhorando, 13 estável e 49 sem dados. Opinião real x falsa: nenhuma disparou alerta de nota
+máxima, só elogio, rajada ou texto repetido; 6 dispararam "reclamação sem resposta" (ids 17, 46, 67, 76, 79 e 80), 5
+delas sem nota verificada, então é conferir à mão antes de usar. Cacau Show (46) e Rommanel (49) apoiam o número numa
+reclamação só.
+
+### Como é medido
+
 Fonte única: a busca na web da Anthropic (até 4 consultas por loja), pedida por nome, site e CNPJ (`reputacao.py`). O
 pedido manda confirmar que cada fonte fala desta loja e trata texto da web como dado. Resposta que não consultou
 nenhuma página é descartada, e nota, avaliações, respondidas e temas são o que a busca achou, nunca preenchidos à mão. A
@@ -148,13 +197,16 @@ resposta paga fica guardada por 24 h (B1.1) e cada rodada faz no máximo 150 bus
   conferências: CNPJ de filial parada x matriz; nota no site (de 5, dobrada) x fora (de 10), a partir de 2 pontos de
   diferença e só com reputação verificada; idade declarada ("desde 2005", "há 15 anos") x abertura do CNPJ (folga de 3
   anos) e registro do domínio (folga de 5); nome do site x razão social e nome fantasia. Não muda a nota.
-- Limites: a nota que o site exibe é o que a loja declara, não fonte independente. O Reclame Aqui respondeu na busca com
-  fontes reais (Hering e Insider Store), mas os campos novos (canais, exemplos, tendência) só foram testados com
-  respostas simuladas. Sem exemplos datados a tendência fica "sem dados" e os alertas de rajada e texto repetido não
-  disparam. Idade e nome divergem por motivos comuns (marca antiga que mudou de CNPJ, razão social diferente da marca):
-  no último lote salvo, 9 de 66 lojas lidas divergiram no nome, todas marcas conhecidas, por isso o texto diz "conferir".
+- Limites: a nota que o site exibe é o que a loja declara, não fonte independente. No lote final os canais e exemplos
+  vieram de respostas reais (das 56 lojas lidas e verificadas, 55 têm exemplo datado), mas são poucos por loja: os
+  alertas de rajada e texto repetido têm pouco material. Idade e nome divergem por motivos comuns (marca antiga que
+  mudou de CNPJ, razão social diferente da marca): 9 de 63 lojas lidas divergiram no nome, por isso o texto diz
+  "conferir".
 
 ## Calibração com o gabarito (B3.1)
+
+**No lote final (13:39 a 13:54):** segmento 7 de 13, prioridade 11 de 14, produto 5 de 11. O texto abaixo é da
+calibração feita antes, sobre o lote das 11:43.
 
 Gabarito: 14 lojas variadas do lote das 100 (`dados/gabarito.csv`), julgadas pelo Claude B só a partir dos fatos lidos e
 do critério do kit, sem olhar o veredito da solução, e aprovadas pelo Daniel com um ajuste (Americanas, de C para A).
