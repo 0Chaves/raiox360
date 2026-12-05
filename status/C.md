@@ -58,8 +58,15 @@ Feito:
 - Daniel: alerta de política duplicado corrigido (`relatorio.alerta_de_risco` pula o sinal "Política da Appmax",
   na planilha e na tela); planilha regenerada do raiox.json salvo, sem rede. Fila: mantive R depois de D, como no C1.4
   (D é decisão tomada; R ainda pede alguém olhar). `docs/DECISOES.md` ainda não está no repositório.
+- Metodologia: entrou o A2.9 (limites e termos de cada fonte, Wayback, Procon-SP com 6 das 100 na lista, Safe
+  Browsing, por que não acessamos Reclame Aqui e consumidor.gov.br direto, links de VPN).
+- Ensaio do checkpoint (12:20): a tela sobe; uma URL nova ao vivo com IA (havaianas.com.br com utm) levou 55 s:
+  Alpargatas, A, Enterprise, P81 R15, entraria na posição 19 de 65, fit Pagamentos 75. Mas a busca de reputação
+  falhou de novo no teto: "a busca parou no limite de 8000 tokens antes de escrever o JSON".
 Fazendo: C3.1 (checkpoint das 13:00: lote, uma URL ao vivo e metodologia).
 Preciso de (de quem):
+- **Daniel: a busca de reputação ainda para no teto de 8000 tokens** em loja nova (havaianas, 12:20). Na demo ao vivo
+  isso vira "não verificado". Subir o padrão de `RAIOX_BUSCA_MAX_TOKENS` ou limitar o pensamento antes das 13:00?
 - Daniel, sobre as 20 buscas pagas do lote: (1) foram para as primeiras linhas a terminar (ids 1 a 20), não para as
   melhores: só 7 das 40 lojas A ficaram com reputação; (2) 7 das 22 foram para linhas bloqueadas, que nem entram na
   fila; (3) as 65 que bateram no teto ganham o aviso "falha na busca...", e por isso o raio-x não vai ao cache: cada

@@ -1,6 +1,6 @@
 # Metodologia do RaioX360 (vale 35 pontos)
 
-**Rascunho para o checkpoint das 13:00 (C2.6, atualizado com o B2.8).** Junta as partes do Marks
+**Rascunho para o checkpoint das 13:00 (C2.6, atualizado com o B2.8 e o A2.9).** Junta as partes do Marks
 ([A-fontes-e-coleta.md](metodologia/A-fontes-e-coleta.md)) e do Daniel
 ([B-criterios-e-desafios.md](metodologia/B-criterios-e-desafios.md)) com o que o código faz hoje. Os números são do
 lote das 100 rodado às 11:43, **com a IA e a busca de reputação da Anthropic**. O que ainda não existe aparece como
@@ -32,11 +32,14 @@ Nenhuma hipótese foi provada: os pesos são um chute informado do time, e a cal
 |---|---|---|---|
 | Site da loja | oferta, categorias, preços, plataforma, meios de pagamento, pixels, políticas, contatos, CNPJ | média: é a loja falando de si | até 5 páginas por loja, tempo limite por acesso, sem login, sem contornar proteção contra robôs |
 | Nota exibida no próprio site | o que a loja declara (dados estruturados e serviços de avaliação) | baixa: não é independente | aparece separada, como "declarada pela própria loja"; comparada com a nota de fora |
-| BrasilAPI (base pública do CNPJ) | situação, abertura, porte, capital, atividade; matriz quando o CNPJ é de filial | alta | só o CNPJ achado no site `[pendente: limites e termos, A2.9]` |
-| RDAP (Registro.br e rdap.org) | data de registro do domínio | alta | `[pendente: limites e termos, A2.9]` |
+| BrasilAPI (base pública do CNPJ) | situação, abertura, porte, capital, atividade; matriz quando o CNPJ é de filial | alta | serviço gratuito que pede "não abuse" e proíbe varredura em massa: só os CNPJs achados nos sites, no máximo 2 por loja |
+| RDAP (Registro.br e rdap.org) | data de registro do domínio | alta | rdap.org aceita até 10 consultas em 10 s; fazemos 1 por loja |
 | Perfil de rede social | link da bio, quando a rede mostra sem login | baixa: muitas redes escondem o perfil | não fazemos login; sem bio legível, a linha sai "sem site" com o motivo |
 | Busca na web da Anthropic | reputação: canais, nota, % respondidas, temas, exemplos datados com endereço | média: só fica canal ou exemplo cujo endereço a busca de fato leu | até 4 consultas por loja, no máximo 20 buscas pagas por rodada, resposta guardada por 24 h |
-| Wayback Machine, Procon-SP, Google Safe Browsing | histórico, reclamações, site malicioso | — | `[pendente: A2.5 a A2.7]` |
+| Wayback Machine (Internet Archive) | primeira captura do site; em loja fora do ar, a última em que respondia | alta para datas | termos: "estudo e pesquisa", sem sobrecarga; 1 consulta por loja. Uso em produção pela Appmax precisa de confirmação com o Archive |
+| Procon-SP ("Evite esses sites") | site na lista oficial de sites a evitar, com CNPJ e data | alta | a lista inteira num pedido só, guardada por 6 horas, cruzada por domínio e CNPJ. **6 das 100 estão na lista** (ids 91 a 96) |
+| Google Safe Browsing | site marcado como golpe ou malicioso | alta quando consultada | a API gratuita é só para uso não comercial; o uso comercial é o Web Risk (pago). Sem essa chave, sai "não verificado" com o link do relatório público |
+| Reclame Aqui e consumidor.gov.br, direto | — | — | **não usamos direto:** o Reclame Aqui responde com desafio anti-robô (Cloudflare) e o consumidor.gov.br pede login gov.br. Passar por isso seria contornar proteção; entram pela busca da IA |
 
 **Quando duas fontes discordam,** o raio-x mostra as duas versões, com o endereço de cada uma, e não muda a nota. São
 quatro conferências: CNPJ de filial parado x matriz; nota no site x nota de fora (a partir de 2 pontos de diferença);
@@ -50,8 +53,10 @@ instrução para a IA.
 
 O caminho de cada linha da planilha é sempre o mesmo:
 
-1. **Limpeza:** corrige digitação e maiúsculas, tira rastreio (`utm_`), desembrulha redirecionamento e links de VPN
-   de empresa, transforma `@perfil` e e-mail em endereço. Nas 100: 18 entradas corrigidas ou desembrulhadas.
+1. **Limpeza:** corrige digitação e maiúsculas, tira rastreio e afiliado (`utm_`, `fbclid`...), desembrulha
+   redirecionamento, encurtador e **links copiados de dentro de VPN ou proxy de empresa** (Fortinet, Palo Alto, Pulse,
+   Cisco, Zscaler: só lemos o endereço escrito no link, não acessamos a VPN), transforma `@perfil` e e-mail em
+   endereço. Nas 100: 18 entradas corrigidas ou desembrulhadas.
 2. **Acesso:** cada linha termina em um status com motivo: `ok`, `bloqueada`, `quebrada`, `sem_site`, `invalida` ou `erro`.
 3. **Leitura e fontes externas:** o que a loja mostra, mais BrasilAPI, RDAP e a busca de reputação.
 4. **Sinais:** cada observação vira um sinal com eixo (potencial ou risco), peso, evidência e fonte.
@@ -176,6 +181,10 @@ Texto da IA em 88 linhas. Tempo médio: 17,6 s por linha com IA (2,1 s sem IA). 
   por rodada, o cache de 24 h e a ordem pela fila (na primeira rodada, 7 das 20 buscas foram para lojas bloqueadas).
 - **Domínio que hoje é de outro dono saía "ok":** insectashoes.com leva a um site de apostas. Passou a "quebrada".
 - **Bloqueio passageiro contado como definitivo:** HTTP 429 ganhou uma nova tentativa, respeitando o site.
+- **Marcador de texto solto:** "pix" casava com `pixelId` (54 lojas com Pix, só 21 com a palavra) e "vindi" com
+  "Reivindique". Trocado por palavra inteira, com teste.
+- **Abrir as lojas com navegador de verdade (JavaScript):** descartado, por ser lento e contornar proteções em parte
+  das lojas. Lojas VTEX e Shopify sem preço no HTML ficam com preço "não verificado".
 - **Linha vazia sumia da saída** e **parceiro repetido copiava a falha de uma página interna:** corrigidos no lote.
 - A lista completa, com problema e solução de cada um, está em [descobertas.md](descobertas.md).
 
