@@ -24,7 +24,7 @@ PROCURA = {
     "Checkout e link de pagamento": "venda por rede social ou marketplace, sem plataforma de loja, WhatsApp",
     "Antecipação, split e Compra Protegida": "mais de um recebedor, parcelamento, valor alto ou loja nova",
 }
-EXEMPLOS = ("sallve.com.br", "fila.com.br", "terabyteshop.com.br")
+EXEMPLOS = ("sallve.com.br", "terabyteshop.com.br", "elgatostore.com.br")
 
 
 def seguro(texto) -> str:
@@ -94,7 +94,8 @@ def tabela_de_fit(linhas: list[dict]) -> str:
 
 
 def verificadas(lista: list[RaioX]) -> list[RaioX]:
-    return [r for r in lista if analisavel(r) and not r.mesmo_parceiro_que and r.enriquecimento.reputacao.verificada]
+    """Uma vez por loja. Entra também a bloqueada: a reputação vem de fora do site (mesma base do pitch)."""
+    return [r for r in lista if not r.mesmo_parceiro_que and r.enriquecimento.reputacao.verificada]
 
 
 def exemplos(lista: list[RaioX], quantos: int = 3) -> list[RaioX]:
@@ -197,7 +198,7 @@ def mostrar() -> None:
         "4. **Decidir, por código, no risco:** nota abaixo de 6 soma 25; de 6 até menos de 7,5 soma 10; 8 ou mais com 80% "
         "respondidas tira 10; menos de 70% respondidas soma 15; 98% ou mais de avaliações positivas (em 20 ou mais) soma 10; "
         "queixa de golpe ou de não entrega soma 20, mas não pesa com nota 7,5 ou mais e pelo menos 70% respondidas.")
-    ver, lidas = verificadas(lista), [r for r in lista if analisavel(r) and not r.mesmo_parceiro_que]
+    ver, unicas = verificadas(lista), [r for r in lista if not r.mesmo_parceiro_que]
     if ver:
         st.subheader("Aplicado aos leads")
         mostrados = exemplos(lista)
@@ -219,10 +220,11 @@ def mostrar() -> None:
         else:
             st.markdown("Nenhuma loja verificada disparou alerta neste lote.")
     st.subheader("Limites")
-    sem = [r for r in lidas if not r.enriquecimento.reputacao.verificada]
-    falhas = sum(r.enriquecimento.reputacao.resumo.startswith("A busca de reputação falhou") for r in sem)
-    st.markdown(f"- **{len(ver)} das {len(lidas)} lojas lidas** têm reputação verificada. Nas outras {len(sem)}, a busca falhou "
-                f"({falhas}) ou não achou página que desse para ligar à loja ({len(sem) - falhas}): saem como \"não verificado\".\n"
+    lidas = [r for r in unicas if analisavel(r)]
+    linhas_ver = sum(r.enriquecimento.reputacao.verificada for r in lista)
+    st.markdown(f"- **{len(ver)} lojas** têm reputação verificada, sem contar as repetidas ({linhas_ver} das {len(lista)} linhas); "
+                f"entre as {len(lidas)} lidas, são {sum(r in ver for r in lidas)}. Nas outras {len(unicas) - len(ver)}, a busca falhou, "
+                "não rodou ou não achou página que desse para ligar à loja: saem como \"não verificado\".\n"
                 "- A fonte é uma busca na web: há número que vem de amostra pequena ou de uma página só. Por isso cada um tem "
                 "endereço.\n"
                 "- Tendência só aparece com dois períodos datados.\n"
