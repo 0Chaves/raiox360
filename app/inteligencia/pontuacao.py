@@ -8,6 +8,9 @@ from datetime import date
 from ..modelos import NOMES_SEGMENTO, Avaliacao, Coleta, Enriquecimento, Reputacao, Sinal
 from .produtos import ANUNCIOS, calcular_fit, recomendar
 
+# O que a leitura não achou pode existir e ter escapado (rodapé ou menu em JavaScript): junto, não vira risco alto.
+TETO_NAO_ACHADO = 25
+CORTE = f"Itens não encontrados pesam no máximo {TETO_NAO_ACHADO} juntos"
 ENTERPRISE = {"VTEX", "Salesforce Commerce Cloud"}
 PRONTAS = {"Shopify", "Nuvemshop", "Tray", "Loja Integrada", "Wake", "Bagy", "WooCommerce", "Magento", "Yampi", "CartPanda", "Wix"}
 DIGITAIS = {"Hotmart", "Kiwify", "Eduzz", "Monetizze", "Braip"}
@@ -50,6 +53,12 @@ def sinais(c: Coleta, e: Enriquecimento) -> list[Sinal]:
     def risco(descricao, peso, evidencia="", critico=False):
         lista.append(Sinal(eixo="risco", descricao=descricao, peso=peso, evidencia=evidencia, critico=critico))
 
+    nao_achados: list[int] = []
+
+    def falta(descricao, peso, evidencia):  # item que a leitura não achou
+        risco(descricao, peso, evidencia)
+        nao_achados.append(peso)
+
     n = c.produtos_estimados or 0
     preco = c.preco_mediano or 0
     if c.plataforma in ENTERPRISE:
@@ -90,7 +99,7 @@ def sinais(c: Coleta, e: Enriquecimento) -> list[Sinal]:
         if empresa.mei and n >= 1000:
             risco("MEI com catálogo muito grande: porte não combina", 8, empresa.fonte)
     elif legivel and not c.cnpjs:
-        risco("Nenhum CNPJ nas páginas visitadas", 20, ", ".join(c.paginas[:3]))
+        falta("Nenhum CNPJ nas páginas visitadas", 20, ", ".join(c.paginas[:3]))
 
     if e.dominio and e.dominio.idade_dias is not None and e.dominio.idade_dias < 365:
         novo = e.dominio.idade_dias < 180
@@ -98,11 +107,14 @@ def sinais(c: Coleta, e: Enriquecimento) -> list[Sinal]:
 
     if legivel:
         if "privacidade" not in c.politicas:
-            risco("Sem política de privacidade visível", 8, "links da página")
+            falta("Sem política de privacidade visível", 8, "links da página")
         if "troca e devolução" not in c.politicas:
-            risco("Sem política de troca ou devolução visível", 10, "links da página")
+            falta("Sem política de troca ou devolução visível", 10, "links da página")
         if not c.emails and not c.telefones:
-            risco("Sem e-mail nem telefone: contato difícil", 10, "páginas visitadas")
+            falta("Sem e-mail nem telefone: contato difícil", 10, "páginas visitadas")
+    if (soma := sum(nao_achados)) > TETO_NAO_ACHADO:
+        risco(f"{CORTE}: não achar na leitura não prova que não existe", TETO_NAO_ACHADO - soma,
+              f"os itens não encontrados somariam {soma}")
     if c.status == "ok" and c.url_final.startswith("http://"):
         risco("Site sem HTTPS", 15, c.url_final)
     if (c.maior_desconto or 0) >= 70:
@@ -140,7 +152,7 @@ def confianca(c: Coleta, e: Enriquecimento) -> int:
     return site + 25 * bool(e.empresa) + 25 * e.reputacao.verificada + 10 * bool(e.dominio)
 
 
-def prioridade(potencial: int, risco: int, verificado: int, status: str, critico: bool) -> str:
+def prioridade(potencial: int, risco: int, verificado: int, status: str, critico: bool, incompleto: bool = False) -> str:
     """Regra do desafio: potencial baixo com risco baixo (B) vale mais que potencial alto com risco alto (C)."""
     if critico:
         return "D"
@@ -148,6 +160,8 @@ def prioridade(potencial: int, risco: int, verificado: int, status: str, critico
         return "R"
     if risco >= 50:
         return "C" if potencial >= 55 else "D"
+    if incompleto:  # só não é risco alto porque o que falta pode ter escapado: nem acusar, nem recomendar
+        return "R"
     if potencial >= 55:
         return "A" if verificado >= 50 else "R"  # não existe "A" sem nenhuma verificação externa
     return "B" if verificado >= 35 else "R"  # página que não deu para ler não vira recomendação
@@ -234,7 +248,9 @@ def avaliar_por_regras(c: Coleta, e: Enriquecimento) -> Avaliacao:
     potencial, risco = nota(20, "potencial"), nota(15, "risco")
     critico = any(s.critico for s in lista)
     verificado = confianca(c, e)
-    prio = prioridade(potencial, risco, verificado, c.status, critico)
+    corte = -sum(s.peso for s in lista if s.descricao.startswith(CORTE))
+    incompleto = risco < 50 <= risco + corte  # sem o teto, seria risco alto
+    prio = prioridade(potencial, risco, verificado, c.status, critico, incompleto)
     seg, motivo = segmento(c, e, potencial)
     principais = lambda eixo: [s.descricao.lower() for s in sorted(lista, key=lambda s: -s.peso) if s.eixo == eixo and s.peso > 0][:3]
     if c.status == "ok":
@@ -242,6 +258,8 @@ def avaliar_por_regras(c: Coleta, e: Enriquecimento) -> Avaliacao:
         if principais("potencial"):
             vale += " A favor: " + ", ".join(principais("potencial")) + "."
         confiavel = veredito_confianca(risco, critico, c.status, verificado)
+        if incompleto and not critico:
+            confiavel = "Não dá para afirmar: faltam itens básicos nas páginas lidas, confirmar à mão."
         if principais("risco"):
             confiavel += " Pesa: " + ", ".join(principais("risco")) + "."
         if verificado < 65:

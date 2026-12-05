@@ -10,7 +10,7 @@ from app.coleta import coletar
 from app.inteligencia import avaliar, enriquecer, reputacao
 from app.inteligencia.pontuacao import avaliar_por_regras, prioridade
 from app.inteligencia.produtos import catalogo
-from app.modelos import Alvo, Coleta, Enriquecimento, Reputacao
+from app.modelos import Alvo, Coleta, Dominio, Enriquecimento, Reputacao
 
 
 def test_matriz_do_desafio():
@@ -102,6 +102,21 @@ def test_lead_barrado_nao_recebe_oferta():
 def test_url_quebrada_nao_ganha_fit():
     a = avaliar_por_regras(Coleta(alvo=Alvo(entrada="x"), status="quebrada", motivo="domínio não existe"), Enriquecimento())
     assert a.fit == [] and a.produtos == []
+
+
+def test_item_nao_encontrado_sozinho_nao_leva_a_c_nem_d():
+    grande = dict(plataforma="VTEX", produtos_estimados=5000, marketing=["Meta Pixel", "Google Ads"], texto="Eletro." + " ." * 200)
+    antigo = Enriquecimento(dominio=Dominio(dominio="x.com.br", idade_dias=4000))
+    a = avaliar_por_regras(_loja_de(**grande), antigo)  # sem CNPJ, políticas nem contato nas páginas lidas
+    assert a.risco < 50 and a.prioridade == "R" and a.confiavel.startswith("Não dá para afirmar")
+    assert a.risco == 15 + sum(s.peso for s in a.sinais if s.eixo == "risco")  # o teto também aparece como sinal
+    assert len([s for s in a.sinais if s.eixo == "risco" and s.peso > 0]) == 4  # os itens continuam à mostra
+    pequena = avaliar_por_regras(_loja_de(texto=grande["texto"]), antigo)
+    assert pequena.potencial < 55 and pequena.prioridade == "R"
+    novo = avaliar_por_regras(_loja_de(**grande), Enriquecimento(dominio=Dominio(dominio="x.com.br", idade_dias=30)))
+    assert novo.risco >= 50 and novo.prioridade == "C"  # com um risco de verdade junto, pesa
+    pouco = avaliar_por_regras(_loja_de(**grande, cnpjs=["11.222.333/0001-81"], emails=["a@x.com.br"]), antigo)
+    assert pouco.prioridade == "A" and not any(s.eixo == "risco" and s.peso < 0 for s in pouco.sinais)  # abaixo do teto
 
 
 def test_reputacao_ruim_sobe_o_risco():

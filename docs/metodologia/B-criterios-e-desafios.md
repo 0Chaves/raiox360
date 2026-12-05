@@ -21,10 +21,13 @@ privacidade +8; sem troca +10; sem contato +10; sem HTTPS +15; desconto a partir
 +50 (barra); categoria sensível +30; nota abaixo de 6 / 7,5 +25 / +10; boa e respondida -10; menos de 70%
 respondidas +15; quase só elogio +10; relato de golpe ou não entrega +20.
 
+O que a leitura não achou (CNPJ, privacidade, troca, contato) soma no máximo 25; o excesso sai num sinal à parte,
+então a conta continua fechando. Não achar não prova que não existe.
+
 ## Prioridade e fila
 
-Sinal que barra: D. Site não lido: R. Risco a partir de 50: C se potencial a partir de 55, senão D. Potencial a
-partir de 55: A se pelo menos 50% verificado, senão R. Demais: B se pelo menos 35% verificado, senão R.
+Sinal que barra: D. Site não lido: R. Risco a partir de 50: C se potencial a partir de 55, senão D. Risco abaixo
+de 50 só por causa do teto dos itens não encontrados: R, sem acusar e sem recomendar. Potencial a partir de 55: A se pelo menos 50% verificado, senão R. Demais: B se pelo menos 35% verificado, senão R.
 
 ## Squad (B2.2)
 
@@ -65,5 +68,8 @@ JavaScript dá poucos sinais e notas baixas; reclamações só entram quando a b
 ## Desafio 02: percepção dos usuários (B2.5 a B2.7)
 
 ## O que testamos e descartamos
+
+- Somar sem limite o que a coleta não achava: 12 das 15 linhas em C ou D do lote das 10:44 estavam lá só por isso,
+  entre elas Electrolux, Vivara, Mobly e KaBuM!. Trocado pelo teto de 25 com envio para revisão à mão.
 
 ## Onde a regra erra
