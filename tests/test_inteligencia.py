@@ -7,10 +7,11 @@ import pytest
 
 from app import config, llm
 from app.coleta import coletar
-from app.inteligencia import avaliar, enriquecer, reputacao
+from app.coleta.extracao import cnpj_valido
+from app.inteligencia import avaliar, enriquecer, provas, reputacao
 from app.inteligencia.pontuacao import avaliar_por_regras, prioridade
 from app.inteligencia.produtos import catalogo
-from app.modelos import Alvo, Coleta, Dominio, Enriquecimento, Reputacao
+from app.modelos import Alvo, Coleta, Dominio, Empresa, Enriquecimento, Evidencia, Reputacao
 
 
 def test_matriz_do_desafio():
@@ -117,6 +118,78 @@ def test_item_nao_encontrado_sozinho_nao_leva_a_c_nem_d():
     assert novo.risco >= 50 and novo.prioridade == "C"  # com um risco de verdade junto, pesa
     pouco = avaliar_por_regras(_loja_de(**grande, cnpjs=["11.222.333/0001-81"], emails=["a@x.com.br"]), antigo)
     assert pouco.prioridade == "A" and not any(s.eixo == "risco" and s.peso < 0 for s in pouco.sinais)  # abaixo do teto
+
+
+def _com_fonte(a):
+    assert a.sinais and all(s.fonte for s in a.sinais), [s.descricao for s in a.sinais if not s.fonte]
+    for f in a.fit:
+        assert all(" [fonte: " in s and not s.endswith("[fonte: ]") for s in f.sinais), f
+
+
+def test_todo_sinal_diz_onde_se_prova(loja):
+    c = coletar(loja)
+    _com_fonte(avaliar_por_regras(c, enriquecer(c)))
+    voz = Reputacao(verificada=True, nota=5.0, avaliacoes=1500, respondidas_pct=40, positivas_pct=99,
+                    temas_negativos=["golpe", "cobrança indevida"], fontes=["https://exemplo.org/loja"])
+    novo = Dominio(dominio="x.com.br", idade_dias=30, registrado_em="2026-11-05")
+    ruim = avaliar_por_regras(_loja_de(texto="Réplicas de relógio." + " ." * 200, maior_desconto=80),
+                              Enriquecimento(dominio=novo, reputacao=voz))
+    _com_fonte(ruim)
+    assert next(s for s in ruim.sinais if s.descricao.startswith("Domínio")).fonte.endswith("/x.com.br")
+    assert next(s for s in ruim.sinais if "golpe" in s.descricao).fonte == "https://exemplo.org/loja"
+    perfil = Coleta(alvo=Alvo(entrada="@lojinha", url="https://instagram.com/lojinha", tipo="rede_social"), status="sem_site",
+                    redes={"instagram": "https://instagram.com/lojinha"})
+    _com_fonte(avaliar_por_regras(perfil, Enriquecimento()))
+    _com_fonte(avaliar_por_regras(_loja_de(texto="O melhor cassino." + " ." * 200), Enriquecimento()))
+
+
+def test_fonte_usa_a_evidencia_que_a_coleta_guardou():
+    ev = Evidencia(campo="plataforma", valor="VTEX", url="https://x.com.br/produto/1", trecho="vtexassets.com")
+    a = avaliar_por_regras(_loja_de(plataforma="VTEX", evidencias=[ev]), Enriquecimento())
+    sinal = next(s for s in a.sinais if s.descricao.startswith("Plataforma"))
+    assert sinal.fonte == ev.url and "vtexassets.com" in sinal.evidencia
+    pagamentos = next(f for f in a.fit if f.produto == "Pagamentos (cartão, Pix e boleto)")
+    assert any(s.endswith(f"[fonte: {ev.url}]") for s in pagamentos.sinais)
+    cnpj = Evidencia(campo="cnpj", url="https://x.com.br/termos")
+    b = avaliar_por_regras(_loja_de(evidencias=[cnpj]), Enriquecimento(empresa=_cnpj(MATRIZ, "BAIXADA")))
+    assert cnpj.url in next(s for s in b.sinais if s.critico).evidencia
+
+
+FILIAL, MATRIZ = "11222333000262", "11222333000181"
+
+
+def _cnpj(cnpj, situacao):
+    return Empresa(cnpj=cnpj, razao_social="X LTDA", situacao=situacao, abertura="2015-01-01", porte="DEMAIS", capital_social=5_000_000)
+
+
+def test_filial_parada_nao_barra_sem_olhar_a_matriz():
+    loja_ = _loja_de(plataforma="VTEX", produtos_estimados=5000, cnpjs=[FILIAL], politicas=["privacidade", "troca e devolução"],
+                     emails=["a@x.com.br"], texto="Chocolates." + " ." * 200)
+    sem = avaliar_por_regras(loja_, Enriquecimento(empresa=_cnpj(FILIAL, "BAIXADA")))
+    assert sem.prioridade == "R" and sem.produtos and not any(s.critico for s in sem.sinais)
+    assert "matriz não foi conferida" in sem.confiavel and not sem.divergencias
+    viva = avaliar_por_regras(loja_, Enriquecimento(empresa=_cnpj(FILIAL, "BAIXADA"), matriz=_cnpj(MATRIZ, "ATIVA")))
+    assert viva.prioridade == "A" and not any(s.critico for s in viva.sinais)
+    assert FILIAL in viva.divergencias[0] and MATRIZ in viva.divergencias[0]
+    _com_fonte(sem), _com_fonte(viva)
+    morta = avaliar_por_regras(loja_, Enriquecimento(empresa=_cnpj(FILIAL, "BAIXADA"), matriz=_cnpj(MATRIZ, "BAIXADA")))
+    assert morta.prioridade == "D" and not morta.produtos
+    assert avaliar_por_regras(loja_, Enriquecimento(empresa=_cnpj(MATRIZ, "BAIXADA"))).prioridade == "D"
+
+
+def test_matriz_e_consultada_so_para_filial_parada(monkeypatch):
+    pedidos = []
+    monkeypatch.setattr(provas, "consultar_cnpj", lambda cnpj, cliente: pedidos.append(cnpj) or _cnpj(cnpj, "ATIVA"))
+    extra = Enriquecimento(empresa=_cnpj(FILIAL, "BAIXADA"))
+    provas.conferir_matriz(extra)
+    assert pedidos == [MATRIZ] and cnpj_valido(MATRIZ) and extra.matriz.situacao == "ATIVA"
+    for outro in (Enriquecimento(empresa=_cnpj(FILIAL, "ATIVA")), Enriquecimento(empresa=_cnpj(MATRIZ, "BAIXADA")), Enriquecimento()):
+        provas.conferir_matriz(outro)
+    assert len(pedidos) == 1
+    monkeypatch.setattr(provas, "consultar_cnpj", lambda cnpj, cliente: None)
+    sem = Enriquecimento(empresa=_cnpj(FILIAL, "BAIXADA"))
+    provas.conferir_matriz(sem)
+    assert sem.matriz is None and any("matriz" in aviso for aviso in sem.avisos)
 
 
 def test_reputacao_ruim_sobe_o_risco():

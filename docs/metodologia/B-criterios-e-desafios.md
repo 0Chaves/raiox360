@@ -24,10 +24,18 @@ respondidas +15; quase só elogio +10; relato de golpe ou não entrega +20.
 O que a leitura não achou (CNPJ, privacidade, troca, contato) soma no máximo 25; o excesso sai num sinal à parte,
 então a conta continua fechando. Não achar não prova que não existe.
 
+CNPJ de filial (ordem diferente de 0001) que não está ativa não barra sozinho: a solução consulta o estabelecimento
+0001 na BrasilAPI. Matriz ativa: porte, capital e idade vêm dela, o risco ganha +10 e as duas situações aparecem em
+divergências. Matriz também parada: +60 e barra. Sem resposta: +25 e revisão à mão.
+
+Todo sinal que forma nota ou alerta leva a fonte: a evidência guardada pela coleta (endereço e trecho), ou a página
+lida; BrasilAPI para dados do CNPJ; RDAP para o domínio; o endereço consultado para reputação; esta regra para o teto.
+Vale também para cada sinal do fit.
+
 ## Prioridade e fila
 
 Sinal que barra: D. Site não lido: R. Risco a partir de 50: C se potencial a partir de 55, senão D. Risco abaixo
-de 50 só por causa do teto dos itens não encontrados: R, sem acusar e sem recomendar. Potencial a partir de 55: A se pelo menos 50% verificado, senão R. Demais: B se pelo menos 35% verificado, senão R.
+de 50 só por causa do teto dos itens não encontrados, ou com matriz de CNPJ por conferir: R, sem acusar e sem recomendar. Potencial a partir de 55: A se pelo menos 50% verificado, senão R. Demais: B se pelo menos 35% verificado, senão R.
 
 ## Squad (B2.2)
 
@@ -73,3 +81,6 @@ JavaScript dá poucos sinais e notas baixas; reclamações só entram quando a b
   entre elas Electrolux, Vivara, Mobly e KaBuM!. Trocado pelo teto de 25 com envio para revisão à mão.
 
 ## Onde a regra erra
+
+- Sem evidência guardada pela coleta, a fonte de um sinal do site é a página lida, não o trecho exato.
+- A conferência de matriz supõe que o estabelecimento 0001 é a matriz, o que é a regra, mas tem exceção.

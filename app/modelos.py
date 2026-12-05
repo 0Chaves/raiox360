@@ -153,6 +153,7 @@ class Checagem(BaseModel):
 
 class Enriquecimento(BaseModel):
     empresa: Empresa | None = None
+    matriz: Empresa | None = None  # consultada quando o CNPJ do site é de uma filial não ativa
     dominio: Dominio | None = None
     checagens: list[Checagem] = Field(default_factory=list)
     reputacao: Reputacao = Field(default_factory=Reputacao)

@@ -11,7 +11,7 @@ from pydantic import BaseModel, Field
 from .. import config, llm
 from ..modelos import Avaliacao, Coleta, Enriquecimento, Recomendacao, Segmento
 from ..seguranca import mascarar_texto
-from .pontuacao import VEREDITOS, veredito_confianca
+from .pontuacao import VEREDITOS, pendencia, veredito_confianca
 from .produtos import catalogo
 
 EXEMPLOS = config.RAIZ / "conhecimento" / "exemplos.md"
@@ -67,6 +67,7 @@ def refinar(c: Coleta, e: Enriquecimento, base: Avaliacao) -> Avaliacao:
         "voz_do_cliente": texto.voz_do_cliente if e.reputacao.verificada else base.voz_do_cliente,
         "vale_a_pena": f"{VEREDITOS[base.prioridade]} {texto.motivo_vale_a_pena}",
         "quem_cuida": texto.quem_cuida, "trabalho": texto.trabalho,
-        "confiavel": f"{veredito_confianca(base.risco, critico, c.status, base.confianca)} {texto.motivo_confianca}",
+        "confiavel": f"{veredito_confianca(base.risco, critico, c.status, base.confianca, pendencia(e, base.sinais, base.risco))} "
+                     f"{texto.motivo_confianca}",
         "produtos": produtos, "origem": quem,
     })

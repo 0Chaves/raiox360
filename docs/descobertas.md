@@ -41,8 +41,10 @@ Levantado pelo Claude B a partir do `status/A.md` em 05/12; o Claude A confirma 
 
 ### CNPJ de filial baixada barra uma marca conhecida
 - **Problema:** a Cacau Show sai D, "não ofertar": o único CNPJ achado no site é de uma filial (ordem 0002) que consta
-  como BAIXADA na BrasilAPI. A solução não confere a matriz.
-- **Solução:** pendente.
+  como BAIXADA na BrasilAPI. A solução não conferia a matriz.
+- **Solução:** filial parada não barra sozinha. A solução consulta o estabelecimento 0001: ativa, vale a matriz e as duas
+  situações aparecem em divergências; também parada, barra; sem resposta, "revisar à mão". A situação da matriz da Cacau
+  Show só será conhecida na próxima rodada do lote (B2.4).
 
 ### Catálogo de produtos não era o oficial
 - **Problema:** o catálogo tinha sido suposto antes do evento. O kit (pág. 22) traz 10 produtos, e o C relatou
@@ -67,7 +69,13 @@ Levantado pelo Claude B a partir do `status/A.md` em 05/12; o Claude A confirma 
 ### Sinais sem fonte
 - **Problema:** nenhum dos 459 sinais do lote tem `fonte` preenchida; a planilha do C mostra "sem endereço
   registrado", e o kit pede evidência.
-- **Solução:** pendente (B2.4).
+- **Solução:** cada sinal, inclusive os do fit, leva o endereço que o prova (página, BrasilAPI, RDAP, reputação ou a
+  regra do time), e usa a evidência com trecho quando a coleta a guardar. No lote recalculado: 0 de 459 sem fonte (B2.4).
+
+### Com a IA ligada, o "não dá para afirmar" se perdia
+- **Problema:** a narrativa recalculava o veredito de confiança sem saber que a regra pedia revisão à mão, e a frase
+  voltava a ser um "sim com ressalvas". Visto no código, antes de a IA estar funcionando.
+- **Solução:** a narrativa usa a mesma função e a mesma pendência da regra (B2.4).
 
 ### Lojas demais em Enterprise
 - **Problema:** 42 das 66 lojas lidas caem em Enterprise (apontado pelo C, que viu 44 de 70 na primeira versão).

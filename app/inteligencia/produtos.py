@@ -9,11 +9,16 @@ from datetime import date
 
 from ..config import RAIZ
 from ..modelos import Coleta, Enriquecimento, Fit, Recomendacao, Sinal
+from .provas import empresa_vigente, endereco_cnpj, endereco_dominio, endereco_reputacao, endereco_site, prova
 
 CATALOGO = RAIZ / "conhecimento" / "produtos_appmax.json"
 ANUNCIOS = {"Meta Pixel", "Google Ads", "TikTok Pixel"}
 PLATAFORMAS_GRANDES = {"VTEX", "Salesforce Commerce Cloud"}
 ENTRADAS_SOCIAIS = ("rede_social", "agregador", "whatsapp")
+# sinal do fit -> campo das evidências da coleta que o prova
+CAMPOS = {"plataforma": "plataforma", "catalogo": "catalogo", "gateway": "pagamento", "ja_appmax": "pagamento",
+          "pix_a_confirmar": "pagamento", "anuncios": "marketing", "whatsapp": "contato", "desconto": "desconto",
+          "ticket_alto": "preco", "ticket_medio": "preco", "ticket_baixo": "preco"}
 PIX = r"\bpix\b"
 PARCELAS = r"\b\d{1,2}\s?x (?:de|sem juros)\b|\bat[eé] \d{1,2}\s?x\b|\bparcele em\b"
 ASSINATURA = (r"clube de assinatura|assinatura (?:mensal|anual|recorrente)|plano (?:mensal|anual)|cobran[cç]a recorrente"
@@ -45,10 +50,12 @@ def _frase(texto: str) -> str:
     return texto[:1].upper() + texto[1:] + "."
 
 
-def observar(c: Coleta, e: Enriquecimento, digital: bool) -> dict[str, str]:
-    """O que se viu no lead e pode ligar a algum produto, dizendo de onde saiu."""
+def observar(c: Coleta, e: Enriquecimento, digital: bool) -> tuple[dict[str, str], dict[str, str]]:
+    """O que se viu no lead e pode ligar a algum produto, e o endereço que prova cada coisa."""
     s: dict[str, str] = {}
-    empresa, dominio, reputacao = e.empresa, e.dominio, e.reputacao
+    de: dict[str, str] = {}  # só o que não se prova pela própria página
+    empresa, dominio, reputacao = empresa_vigente(e), e.dominio, e.reputacao
+    base = endereco_cnpj(empresa.cnpj) if empresa else ""
     no_marketplace = c.alvo.tipo == "marketplace"
     pagina = c.status == "ok" and not no_marketplace  # a página de um marketplace não fala do lead
     if no_marketplace:
@@ -103,13 +110,23 @@ def observar(c: Coleta, e: Enriquecimento, digital: bool) -> dict[str, str]:
         grande.append(f"cerca de {c.produtos_estimados} produtos")
     if grande:
         s["grande"] = "operação grande: " + ", ".join(grande)
+        if any("BrasilAPI" in parte for parte in grande):
+            de["grande"] = base if len(grande) == 1 else f"{endereco_site(c)} · {base}"
     if empresa and (empresa.mei or "PEQUENO" in empresa.porte or "MICRO" in empresa.porte):
         s["pequena"] = f"empresa pequena no CNPJ ({(empresa.porte or 'MEI').lower()}, BrasilAPI)"
-    if (empresa and _recente(empresa.abertura, 730)) or (dominio and dominio.idade_dias is not None and dominio.idade_dias < 365):
-        s["loja_nova"] = "empresa com menos de 2 anos ou domínio com menos de 1 (BrasilAPI, RDAP)"
+        de["pequena"] = base
+    novidades = []
+    if empresa and _recente(empresa.abertura, 730):
+        novidades.append(("empresa com menos de 2 anos (BrasilAPI)", base))
+    if dominio and dominio.idade_dias is not None and dominio.idade_dias < 365:
+        novidades.append(("domínio com menos de 1 ano (RDAP)", endereco_dominio(dominio.dominio)))
+    if novidades:
+        s["loja_nova"] = " e ".join(texto for texto, _ in novidades)
+        de["loja_nova"] = " · ".join(url for _, url in novidades)
     if reputacao.verificada:
         if tema := next((t for t in reputacao.temas_negativos if re.search(r"cobran|estorno|contest|n[aã]o reconhec", t, re.I)), ""):
-            s["contestacao"] = f'clientes reclamam de "{tema}" ({(reputacao.fontes or ["busca na web"])[0]})'
+            s["contestacao"] = f'clientes reclamam de "{tema}"'
+            de["contestacao"] = endereco_reputacao(reputacao)
     onde = [(empresa.atividade if empresa else "", "atividade no CNPJ, BrasilAPI"),
             (" | ".join(c.categorias + c.produtos_amostra), "lido no site"),
             (f"{c.titulo} {c.descricao}" if pagina else "", "título e descrição do site")]
@@ -117,10 +134,14 @@ def observar(c: Coleta, e: Enriquecimento, digital: bool) -> dict[str, str]:
         for texto, origem in onde:
             if trecho := _achar(ramo["padrao"], texto):
                 s[nome] = f'ramo {ramo["rotulo"]}: "{trecho}" ({origem})'
+                if "BrasilAPI" in origem:
+                    de[nome] = base
                 break
-    if "consumivel" in s:
-        s.setdefault("recompra", s["consumivel"])
-    return s
+    if "consumivel" in s and "recompra" not in s:
+        s["recompra"] = s["consumivel"]
+        if "consumivel" in de:
+            de["recompra"] = de["consumivel"]
+    return s, {nome: de.get(nome) or prova(c, CAMPOS.get(nome, ""))[0] for nome in s}
 
 
 def calcular_fit(c: Coleta, e: Enriquecimento, sinais: list[Sinal], digital: bool) -> list[Fit]:
@@ -129,17 +150,18 @@ def calcular_fit(c: Coleta, e: Enriquecimento, sinais: list[Sinal], digital: boo
         motivo = f"não ofertar: {barrado.descricao[:1].lower()}{barrado.descricao[1:]}"
         if barrado.evidencia:
             motivo += f" ({barrado.evidencia})"
-        return [Fit(produto=p["nome"], nota=0, porque=_frase(motivo), sinais=[f"+0 {motivo}"]) for p in catalogo()]
-    visto = observar(c, e, digital)
+        return [Fit(produto=p["nome"], nota=0, porque=_frase(motivo), sinais=[f"+0 {motivo} [fonte: {barrado.fonte}]"])
+                for p in catalogo()]
+    visto, onde = observar(c, e, digital)
     fit = []
     for produto in catalogo():
-        achados = sorted(((pontos, visto[nome], logica) for nome, (pontos, logica) in produto["sinais"].items() if nome in visto),
-                         key=lambda t: -t[0])
-        razoes = [_frase(f"{visto_}: {logica}") for pontos, visto_, logica in achados if pontos > 0][:2]
-        razoes += [_frase(f"contra, {visto_}: {logica}") for pontos, visto_, logica in achados if pontos < 0]
-        fit.append(Fit(produto=produto["nome"], nota=max(0, min(100, sum(p for p, _, _ in achados))),
+        achados = sorted(((pontos, visto[nome], logica, onde[nome]) for nome, (pontos, logica) in produto["sinais"].items()
+                          if nome in visto), key=lambda t: -t[0])
+        razoes = [_frase(f"{visto_}: {logica}") for pontos, visto_, logica, _ in achados if pontos > 0][:2]
+        razoes += [_frase(f"contra, {visto_}: {logica}") for pontos, visto_, logica, _ in achados if pontos < 0]
+        fit.append(Fit(produto=produto["nome"], nota=max(0, min(100, sum(t[0] for t in achados))),
                        porque=" ".join(razoes) or "Nenhum sinal observado liga a loja a este produto.",
-                       sinais=[f"{pontos:+d} {visto_}" for pontos, visto_, _ in achados]))
+                       sinais=[f"{pontos:+d} {visto_} [fonte: {fonte}]" for pontos, visto_, _, fonte in achados]))
     return sorted(fit, key=lambda f: -f.nota)  # no empate, vale a ordem do catálogo
 
 
