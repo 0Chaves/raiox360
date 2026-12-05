@@ -16,6 +16,24 @@ Atualizado: 05/12 12:50, etapa 3 concluída; A4.2 em prévia
    (ids 6, 21, 59, 64), ao Procon-SP (91 a 96) e ao Safe Browsing. Detalhes na seção abaixo.
 3. "CS: oferecer depois" está vazia nas 100: confira se é esperado.
 
+## Rascunho A5.1: respostas da coleta para o pitch (Alexandre, use à vontade)
+
+- **Link sujo:** limpamos sem rede: maiúsculas, `hxxps`, `[.]`, espaço no domínio, rastreio (utm, fbclid, gclid),
+  embrulho do Google, encurtador e link de VPN web (Palo Alto, Pulse, Cisco). 30 casos em teste. Duas URLs na mesma
+  linha: analisa a primeira e avisa (bug achado pelo Marks na tela, virou teste).
+- **Rede social:** sem login. Lemos os metadados públicos e o link da bio; se o perfil leva ao site, analisamos o site
+  (o @sallve virou sallve.com.br e foi agrupado com a linha 28). Sem prova da ligação, fica "sem_site" com o motivo.
+- **Fora do ar:** "quebrada" com o motivo exato (DNS, certificado, domínio que redireciona para outro dono, como o
+  22, que hoje é site de apostas). A Wayback mostra a última vez em que ele esteve no ar.
+- **O que não contornamos:** CAPTCHA, login e proteção contra robôs. Bloqueada é resultado, com o motivo; 22 das
+  bloqueadas abrem num navegador comum e vão para revisão humana. Nem trocar de IP: quando o Cloudflare passou a recusar
+  a nossa rede, aceitamos o 403.
+- **Quanto confiamos em cada fonte:** o que a loja mostra (CNPJ com dígito verificador, plataforma, pagamentos, preços),
+  com o endereço e o trecho como prova; BrasilAPI e RDAP (oficiais); Procon-SP (lista oficial, achou 6 das 100: ids 91
+  a 96); Wayback (idade do site). Sem acesso permitido: Safe Browsing (uso comercial só pelo Web Risk), Reclame Aqui
+  e consumidor.gov.br. Esses saem "não verificado", nunca "não consta".
+- **Números:** coleta das 100 em menos de 15 s por linha, zero erro interno, 223 testes.
+
 ## A4.2 (prévia, 12:45): conferi a `saida/raiox.xlsx` das 12:13 contra uma coleta nova
 
 Ainda não há lote final (sem tag `entrega`). Refaço a conferência quando ele subir. Na planilha das 12:13:
