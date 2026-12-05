@@ -290,7 +290,12 @@ with varias:
             st.session_state["lote"] = rodar(entradas, 6, usar_cache, avancar, ids)
         else:
             st.warning("Envie um arquivo ou cole as URLs.")
-    if resultados := st.session_state.get("lote"):
+    resultados = st.session_state.get("lote") or fila_das_100()
+    if resultados and "lote" not in st.session_state:
+        gerado = max(r.gerado_em for r in resultados)[:16].replace("T", " às ")
+        st.info(f"Mostrando o lote salvo: {len(resultados)} linhas de saida/raiox.json (última análise em {gerado}). "
+                "Para analisar outro, envie um arquivo ou cole as URLs acima.")
+    if resultados:
         planilha = pd.DataFrame([linha(r) for r in ordenar(resultados)])
         tabela = tabela_da_tela(resultados)
         medidas = tabela.dropna(subset=["potencial", "risco"])

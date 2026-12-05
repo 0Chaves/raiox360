@@ -1,4 +1,6 @@
 """De ponta a ponta: pipeline, lote, planilha e API."""
+from pathlib import Path
+
 import pandas as pd
 from fastapi.testclient import TestClient
 
@@ -267,6 +269,16 @@ def test_bloqueada_mostra_a_copia_do_wayback():
     assert lente_comercial(r)["comercial: o que vende"] == "na cópia de 01/12/2026: vendia: Hardware [fonte: https://web.archive.org/b]"
     assert alertas(r) == ["Procon-SP (Evite esses sites): consta: na lista [fonte: https://procon.sp.gov.br]"]
     assert linha(r)["comercial: o que vende"].endswith("[fonte: https://web.archive.org/b]") and linha(r)["comercial: para quem"] == ""
+
+
+def test_aba_lote_abre_com_o_lote_salvo():
+    from streamlit.testing.v1 import AppTest
+
+    tela = AppTest.from_file("../ui/painel.py", default_timeout=60).run()
+    assert not tela.exception
+    if (Path(__file__).resolve().parent.parent / "saida" / "raiox.json").is_file():
+        assert any("Mostrando o lote salvo" in i.value for i in tela.info)
+        assert len(tela.dataframe[0].value) == 100
 
 
 def test_pipeline_e_cache(loja):
