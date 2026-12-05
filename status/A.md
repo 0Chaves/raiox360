@@ -203,9 +203,24 @@ analisa a loja) e URLs coladas sem espaço. Bateria de 30 entradas em `test_bate
 ou rode o lote de novo; (2) sugestão para a aba "Ao vivo": mostrar `alvo.limpezas` (onde está o aviso), ou separar
 também por espaço e vírgula quando a linha tiver dois sites.
 
+## A3.1: 15 lojas "ok" conferidas contra o site; 5 padrões errados corrigidos
+
+Lojas: fastshop, colcci, lupo, sallve, granado, creamy, gsuplementos, cobasi, vivara, alura, beide, dezoitok,
+olicafes, maperia, happypi. Cada campo suspeito foi conferido no código da página.
+| Loja | Errado | Causa | Agora |
+|---|---|---|---|
+| lupo | plataforma VTEX | 1 banner no VTEX de outra loja; é Shopify (32 marcas) | vence a plataforma com mais marcas |
+| vivara | pagamento Cielo | "Coleção Cielo" é joia | Cielo só por domínio, Braspag ou antifraude |
+| gsuplementos | preço R$ 200 a 250 | "Frete grátis a partir de R$ 200" e "Adicione R$ 250 ao carrinho" | fora dos preços; faixa "não verificado" (preço em JS) |
+| colcci | sem plataforma | Linx Commerce não era conhecida | reconhecida |
+| fastshop | produtos com código ("...ir00c46250pix prd") | nome tirado do endereço do sitemap | códigos do fim tirados |
+Conferido e certo: Mercado Pago da Sallve (plugin instalado), R$ 20 da Olicafes (produto real), CNPJs e políticas
+achados. Sem CNPJ em granado, creamy, dezoitok e happypi: o número não está no HTML (loja em JavaScript), não é erro.
+**Alexandre/Daniel:** o lote precisa rodar de novo para pegar isso (Lupo vira Shopify, o que muda o fit).
+
 ## Fazendo
 
-Etapa 2 concluída. Próximo é A3.1 (conferir 15 lojas "ok" contra o site).
+Próximo é A3.2 (tempo das lojas mais lentas).
 
 ## Para conferir em A3.1
 

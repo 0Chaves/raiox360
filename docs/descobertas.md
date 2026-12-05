@@ -36,6 +36,13 @@ Levantado pelo Claude B a partir do `status/A.md` em 05/12; o Claude A confirma 
 - **Solução:** a limpeza lê o endereço da loja escrito nesses links (no Cisco, hexadecimal de ROT13), sem acessar a
   VPN. Um teste por formato; as 100 não mudam.
 
+### Conferência de 15 lojas: plataforma, pagamento e preço errados
+- **Problema:** Lupo saía VTEX (é Shopify; 1 banner no VTEX de outra loja); Vivara com Cielo ("Coleção Cielo" é
+  joia); Growth com preço R$ 200 a 250 (eram limites de frete grátis); Colcci sem plataforma (Linx Commerce); nomes de
+  produto da Fast Shop com código.
+- **Solução:** A3.1. Plataforma pela maior contagem de marcas; Cielo só por domínio ou gateway; mais frases de frete
+  fora dos preços; Linx Commerce; códigos tirados do nome. Teste com os trechos reais.
+
 ### Dois sites na mesma entrada viravam um raio-x misturado
 - **Problema:** no teste ao vivo, `www.magazineluiza.com.br https://www.fastshop.com.br/` numa linha: o Magalu bloqueou
   e a coleta usou a Fast Shop como alternativa; o raio-x saiu com o nome de um e os dados do outro.

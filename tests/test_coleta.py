@@ -346,6 +346,30 @@ def test_nota_exibida_pela_loja():
     assert [e["valor"] for e in dados["evidencias"] if e["campo"] == "selo_de_avaliacao"] == ["Trustvox"]
 
 
+def test_padroes_corrigidos_na_conferencia_a31():
+    """Conferência de 15 lojas contra o site (A3.1), trechos reais."""
+    from app.coleta.extracao import extrair, faixa_de_preco, nome_do_endereco
+    # Lupo: Shopify com 1 banner no VTEX de outra loja
+    lupo = ('<img src="https://lojatrifil.vtexassets.com/assets/banner.png">'
+            + '<link href="https://cdn.shopify.com/s/files/x.css">' * 5 + '<script>"lupo.myshopify.com"</script>')
+    assert extrair(lupo, "https://www.lupo.com.br")["plataforma"] == "Shopify"
+    # Vivara: "Coleção Cielo" é joia, não maquininha
+    vivara = '<script>{"href":"/colecoes?colecao=cielo","alt":"Coleção Cielo","name":"Cielo"}</script>'
+    assert "Cielo" not in extrair(vivara, "https://www.vivara.com.br")["pagamentos"]
+    assert "Cielo" in extrair('<script src="https://h.online-metrix.net/braspag.js"></script>', "https://x.com.br")["pagamentos"]
+    # Growth: os dois "preços" eram frete
+    growth = ('<p>Frete grátis a partir de R$ 200,00* Consulte condições</p>'
+              '<p>Adicione R$ 250,00 ao carrinho para ter FRETE GRÁTIS</p><p>Whey Protein R$ 89,90</p>')
+    assert faixa_de_preco(extrair(growth, "https://www.gsuplementos.com.br/")["precos"]) == (89.9, 89.9)
+    # Colcci: Linx Commerce
+    colcci = '<script data-src="https://api.rocketsearch.com.br/sdk/linxecommerce/2.0.0/rocket-search.js"></script>'
+    assert extrair(colcci, "https://www.colcci.com.br")["plataforma"] == "Linx Commerce"
+    # Fast Shop: códigos no fim do endereço do sitemap
+    assert nome_do_endereco("https://site.fastshop.com.br/fritadeira-air-fryer-dual-cesto-duplo-00c46250-ir00c46250pix-prd/p") \
+        == "fritadeira air fryer dual cesto duplo"
+    assert nome_do_endereco("https://loja.com.br/products/camiseta-preta-m") == "camiseta preta m"
+
+
 def test_pagamento_sem_falso_positivo():
     """Trechos reais (insiderstore, lupo, beide) que listavam Pix, PayPal e Vindi sem a loja usar."""
     from app.coleta.extracao import extrair

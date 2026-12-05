@@ -30,10 +30,13 @@ PLATAFORMAS = [
     ("Monetizze", ("monetizze",)),
     ("Braip", ("braip.com",)),
     ("Wix", ("wixstatic.com",)),
+    ("Linx Commerce", ("linxecommerce", "linxcommerce")),  # Colcci (A3.1)
 ]
 PAGAMENTOS = {
     "Appmax": ("appmax",), "Mercado Pago": ("mercadopago", "mercado pago"), "PagBank/PagSeguro": ("pagseguro", "pagbank"),
-    "Pagar.me": ("pagar.me", "pagarme"), "Stripe": ("js.stripe.com",), "Cielo": ("cielo",),
+    "Pagar.me": ("pagar.me", "pagarme"), "Stripe": ("js.stripe.com",),
+    # "Coleção Cielo" (Vivara) é joia: só domínio, gateway (Braspag) ou o antifraude da Cielo.
+    "Cielo": (re.compile(r"cielo\.com\.br|cieloecommerce|braspag|antifraude cielo"),),
     "Asaas": ("asaas",), "Pagaleve": ("pagaleve",), "Boleto": ("boleto",),
     # Palavra inteira: "pixelId" e "Web Pixels" não são Pix; "Reivindique" não é Vindi; a chave de recurso
     # "ShopifyPaypalV4VisibilityTracking" existe em toda loja Shopify, com ou sem PayPal.
@@ -68,7 +71,8 @@ _PRECO = re.compile(r"R\$\s?(\d{1,3}(?:\.\d{3})+,\d{2}|\d+,\d{2})")
 # Valores em R$ que não são preço de produto: parcela ("3 x de R$ 26,66"), frete, cashback, economia.
 _NAO_PRECO = re.compile(
     r"(?i)\d{1,2}\s?x\s?(?:de\s?)?R\$\s?[\d.,]+"
-    r"|(?:frete gr[aá]tis|compras|pedidos|acima)\s+(?:acima\s+)?de\s+R\$\s?[\d.,]+"
+    r"|(?:frete gr[aá]tis|compras|pedidos|acima)\s+(?:acima\s+|a\s+partir\s+)?de\s+R\$\s?[\d.,]+"
+    r"|adicione\s+(?:mais\s+)?R\$\s?[\d.,]+|R\$\s?[\d.,]+\s+(?:ao carrinho|em produtos|para (?:ter|ganhar) frete)"
     r"|(?:economize|ganhe|cashback(?: de)?|desconto de|cupom de|b[oô]nus de|faltam(?: apenas)?)\s+R\$\s?[\d.,]+")
 # Itens de menu que não dizem o que a loja vende: conta, ajuda, institucional, campanhas e promoções.
 _NAO_CATEGORIA = re.compile(
@@ -344,7 +348,9 @@ def extrair(pagina: str, url: str) -> dict:
     telefones += re.findall(r"\(\d{2}\)\s?9?\d{4}[- ]?\d{4}", texto)
     minusculo = f"{titulo} {texto}".lower()
     descontos = [int(d) for d in re.findall(r"(\d{2})\s?%\s?(?:off|de desconto)", minusculo)]
-    plataforma = next((nome for nome, marcas in PLATAFORMAS if any(m in bruto for m in marcas)), "")
+    # A que tem mais marcas vence: a Lupo é Shopify (32 marcas), com 1 banner hospedado no VTEX de outra loja.
+    contagem = {nome: sum(bruto.count(m) for m in marcas) for nome, marcas in PLATAFORMAS}
+    plataforma = max((nome for nome, _ in PLATAFORMAS if contagem[nome]), key=lambda n: contagem[n], default="")
     pagamentos = [n for n, marcas in PAGAMENTOS.items() if any(_achar(m, bruto) for m in marcas)]
     marketing = [n for n, marcas in MARKETING.items() if any(m in bruto for m in marcas)]
     cnpjs = achar_cnpjs(f"{texto} {pagina}")
@@ -466,7 +472,14 @@ def nome_do_endereco(url: str) -> str:
     trechos = [t for t in urlsplit(url).path.split("/") if t]
     if trechos and trechos[-1].lower() == "p":
         trechos = trechos[:-1]
-    return _de_slug(trechos[-1]) if trechos else ""
+    if not trechos:
+        return ""
+    # Códigos no fim do endereço não são nome: "...-cesto-duplo-00c46250-ir00c46250pix-prd" (Fast Shop, A3.1)
+    partes = re.split(r"[-_]", re.sub(r"(?i)\.(html?|aspx|php)$", "", trechos[-1]))
+    while len(partes) > 2 and (partes[-1].lower() in ("prd", "p", "sku") or
+                               (len(partes[-1]) >= 7 and re.search(r"\d", partes[-1]) and re.search(r"[a-z]", partes[-1], re.I))):
+        partes.pop()
+    return _de_slug("-".join(partes))
 
 
 def contar_produtos(raiz: str, cliente, amostra: list[str] | None = None) -> int | None:
