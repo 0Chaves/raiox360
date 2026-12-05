@@ -160,8 +160,11 @@ def sinais(c: Coleta, e: Enriquecimento, achados: list[politica.Achado] | None =
             risco("Reclamações sem resposta", 15, f"só {r.respondidas_pct:.0f}% respondidas · {fonte}", fonte=fonte)
         if (r.positivas_pct or 0) >= 98 and (r.avaliacoes or 0) >= 20:
             risco("Quase só avaliação positiva: conferir se é espontânea", 10, f"{r.positivas_pct:.0f}% positivas · {fonte}", fonte=fonte)
-        if any(re.search(r"golpe|fraude|n[ãa]o (entreg|receb)", t, re.I) for t in r.temas_negativos):
-            risco("Relatos de golpe ou de não entrega", 20, fonte, fonte=fonte)
+        if tema := next((t for t in r.temas_negativos if re.search(r"golpe|fraude|n[ãa]o (entreg|receb)", t, re.I)), ""):
+            # Quase toda loja grande tem queixa de entrega: com nota boa e reclamações respondidas, o relato aparece sem pesar.
+            segura = r.nota is not None and r.nota >= 7.5 and (r.respondidas_pct is None or r.respondidas_pct >= 70)
+            risco("Relatos de golpe ou de não entrega" + (" (não pesam: nota boa e reclamações respondidas)" if segura else ""),
+                  0 if segura else 20, f'"{tema}" · {fonte}', fonte=fonte)
         if (r.avaliacoes or 0) >= 100:
             pot("Muitos clientes avaliando", 12 if r.avaliacoes >= 1000 else 6, f"{r.avaliacoes} avaliações", fonte=fonte)
     return lista

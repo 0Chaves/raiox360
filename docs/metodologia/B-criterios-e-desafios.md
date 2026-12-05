@@ -25,7 +25,10 @@ Risco começa em 15: CNPJ não ativo +60 (barra); empresa com menos de 1 / 2 ano
 -10; sem CNPJ no site +20; MEI com catálogo enorme +8; domínio com menos de 6 meses / 1 ano +25 / +10; sem
 privacidade +8; sem troca +10; sem contato +10; sem HTTPS +15; desconto a partir de 70% +15; política de produtos
 (seção própria, abaixo); nota abaixo de 6 / 7,5 +25 / +10; boa e respondida -10; menos de 70%
-respondidas +15; quase só elogio +10; relato de golpe ou não entrega +20.
+respondidas +15; quase só elogio +10; relato de golpe, fraude ou não entrega +20.
+
+Esse último não pesa quando a nota é 7,5 ou mais e não há menos de 70% das reclamações respondidas: o relato aparece no
+raio-x, com o tema e a fonte, com zero ponto. Sem nota nenhuma, pesa.
 
 Potencial e risco ficam entre 0 e 100 e são a base mais a soma dos pesos, então qualquer nota se refaz somando os
 sinais do raio-x. Sem CNPJ conferido e com o site fora do ar (ou sem nenhum sinal) não há nota, e os dois ficam em 0: a base não pode parecer medição.
@@ -155,6 +158,8 @@ resposta paga fica guardada por 24 h (B1.1) e cada rodada faz no máximo 20 busc
 
 - Somar sem limite o que a coleta não achava: 12 das 15 linhas em C ou D do lote das 10:44 estavam lá só por isso,
   entre elas Electrolux, Vivara, Mobly e KaBuM!. Trocado pelo teto de 25 com envio para revisão à mão.
+- Pesar toda queixa de não entrega como relato de golpe: no primeiro lote com IA, o sinal disparava em 15 das 22 linhas
+  com reputação, e a KaBuM! saía D com nota 8,1 e 94,8% respondidas. Passou a pesar só quando a reputação não segura.
 - Pesar igual a palavra achada em qualquer lugar da página: a Sallve virava "medicamentos" por citar farmácias onde é
   vendida, e pingente banhado a ouro virava metal precioso. Trocado pelo peso conforme o lugar, negação e atenuante.
 - Tratar a divergência de nome (site x razão social) como alerta de risco: 9 das 66 lojas lidas divergiam e todas eram

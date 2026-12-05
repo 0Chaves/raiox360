@@ -175,6 +175,23 @@ Levantado pelo Claude B a partir do `status/A.md` em 05/12; o Claude A confirma 
 - **Solução:** pendente. O gabarito do time (14 lojas em `dados/gabarito.csv`) mostrará onde a regra erra e o B3.1 ajusta os
   pesos; o squad é do B2.2.
 
+### Queixa de entrega derrubava loja bem avaliada
+- **Problema:** no primeiro lote com IA, "relato de golpe ou não entrega" (+20) disparava em 15 das 22 linhas com
+  reputação, porque quase toda loja grande tem queixa de entrega. A KaBuM! saía D, "não agora", com nota 8,1 e 94,8% das
+  reclamações respondidas.
+- **Solução:** o relato só pesa quando a nota é menor que 7,5, menos de 70% são respondidas ou não há nota; com reputação
+  boa ele aparece sem pesar. Recalculando aquele lote, D caiu de 2 linhas para 0 e a Amaro saiu de C para A.
+
+### Nenhum domínio .br com data de registro
+- **Problema:** no lote das 11:43, nenhuma das 62 lojas .br lidas tem a idade do domínio; a consulta ao RDAP volta vazia
+  sem aviso. A loja perde 10 pontos de verificação e a solução não percebe domínio .br recém-criado.
+- **Solução:** pendente (A: ver a resposta do `rdap.registro.br` e avisar quando falhar).
+
+### Quase metade do lote em "revisar à mão"
+- **Problema:** no lote das 11:43, 47 das 100 linhas estão em R: 33 sites que não puderam ser lidos (19 bloqueados, 11
+  fora do ar, 2 só rede social, 1 com certificado inválido) e 14 lojas lidas sem CNPJ nem outra fonte externa.
+- **Solução:** pendente (decisão do time, com o efeito de cada opção em `docs/DECISOES.md`).
+
 ## Claude C · Entrega, demo e pitch (Alexandre)
 
 Levantado pelo Claude B a partir do `status/C.md` em 05/12; o Claude C confirma e completa.

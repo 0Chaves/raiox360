@@ -250,6 +250,19 @@ def test_politica_nao_acusa_a_toa():
     assert avaliar_por_regras(quebrada, Enriquecimento()).alertas_politica == []
 
 
+def test_relato_de_entrega_so_pesa_quando_a_reputacao_nao_segura():
+    def com(nota, respondidas, tema="atraso ou não recebimento de pedidos"):
+        voz = Reputacao(verificada=True, nota=nota, respondidas_pct=respondidas, temas_negativos=[tema],
+                        fontes=["https://exemplo.org/loja"])
+        a = avaliar_por_regras(_loja_de(), Enriquecimento(reputacao=voz))
+        return next(s for s in a.sinais if "golpe" in s.descricao)
+
+    boa = com(8.1, 94.8, "multa do Procon por não entrega")
+    assert boa.peso == 0 and "não pesam" in boa.descricao and "Procon" in boa.evidencia and boa.fonte
+    assert com(7.5, 70).peso == 0 and com(8.0, None).peso == 0
+    assert com(7.4, 99).peso == com(8.5, 60).peso == com(None, 95).peso == 20  # sem nota, não dá para dizer que é boa
+
+
 def test_reputacao_ruim_sobe_o_risco():
     c = Coleta(alvo=Alvo(entrada="x", url="https://x.com.br", tipo="site"), status="ok", url_final="https://x.com.br")
     boa = avaliar_por_regras(c, Enriquecimento())
