@@ -24,8 +24,12 @@ Feito:
   das 10:44. A outra sessão pula esses dois itens.
 - B2.4 e CNPJ de filial (sessão na nuvem): todo sinal, inclusive os do fit, tem fonte; usa as evidências do A quando
   existirem. Filial parada não barra sozinha: a solução consulta a matriz (estabelecimento 0001).
-Fazendo: nada em andamento. Próximo: B2.3 (lentes Comercial e Suporte); B1.4 e B2.2 ficam com a sessão na nuvem.
-O B1.2 (medir 5 leads) espera o limite da chave.
+- B2.3: `app/inteligencia/lentes.py` preenche `comercial` (o que vende, para quem, faixa de preço, tamanho, presença digital) e
+  `pontos_de_atencao` (integração, volume de pedidos, cliente final, dúvidas, trocas, temas de reclamação) por regra, sem IA.
+  O que é leitura do dado e não medição diz "estimado" ou "inferido"; sem dado o campo fica vazio ("não verificado" na tela).
+  **Alexandre: rodar o lote de novo para a planilha e a tela trazerem as duas lentes.**
+Fazendo: nada em andamento. Próximo: B2.5 (desafio 02: canais, tendência e exemplos), que mexe em `reputacao.py`; B1.4 e B2.2
+ficam com a sessão na nuvem. O B1.2 (medir 5 leads) espera o limite da chave.
 Recebi do C: 44 de 70 lojas viraram Enterprise e muitas saem com potencial 100 e risco 5. A regra de squad é o B2.2 (sessão
 na nuvem); os pesos eu confiro depois, no B3.1.
 Sessão na nuvem, fora do checklist: item não encontrado, sozinho, não leva mais uma loja a C nem D; vai para "revisar à

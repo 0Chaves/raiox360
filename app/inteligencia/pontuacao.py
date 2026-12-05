@@ -6,6 +6,7 @@ import re
 from datetime import date
 
 from ..modelos import NOMES_SEGMENTO, Avaliacao, Coleta, Enriquecimento, Reputacao, Sinal
+from .lentes import DIGITAIS, ENTERPRISE, PRONTAS, comercial, pontos_de_atencao
 from .produtos import ANUNCIOS, calcular_fit, recomendar
 from .provas import (endereco_cnpj, endereco_dominio, endereco_reputacao, empresa_vigente, filial_parada,
                      matriz_pendente, prova)
@@ -14,9 +15,6 @@ from .provas import (endereco_cnpj, endereco_dominio, endereco_reputacao, empres
 TETO_NAO_ACHADO = 25
 CORTE = f"Itens não encontrados pesam no máximo {TETO_NAO_ACHADO} juntos"
 REGRA = "regra do time: docs/metodologia/B-criterios-e-desafios.md"
-ENTERPRISE = {"VTEX", "Salesforce Commerce Cloud"}
-PRONTAS = {"Shopify", "Nuvemshop", "Tray", "Loja Integrada", "Wake", "Bagy", "WooCommerce", "Magento", "Yampi", "CartPanda", "Wix"}
-DIGITAIS = {"Hotmart", "Kiwify", "Eduzz", "Monetizze", "Braip"}
 BARRADAS = {
     "apostas e cassino": r"\bcassino\b|\bcasino\b|\bapostas? esportivas?\b|fortune tiger|jogo do tigrinho",
     "cigarro eletrônico": r"\bvapes?\b|cigarro eletr[oô]nico|pod descart[aá]vel",
@@ -321,4 +319,5 @@ def avaliar_por_regras(c: Coleta, e: Enriquecimento) -> Avaliacao:
         quem_cuida=QUEM[seg] if c.status == "ok" else "Ninguém ainda: primeiro confirmar o endereço e o acesso.",
         trabalho=_trabalho(c, seg, risco), confiavel=confiavel,
         produtos=recomendar(fit), fit=fit, sinais=lista, divergencias=divergencias(e),
+        comercial=comercial(c, e), pontos_de_atencao=pontos_de_atencao(c, e, eh_digital(c), risco),
     )

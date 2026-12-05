@@ -438,3 +438,50 @@ def test_busca_guardada_sobrevive_a_outra_versao_do_codigo(loja, monkeypatch):
     segunda = pipeline.analisar(loja, usar_cache=False)
     assert primeira.enriquecimento.reputacao.verificada and segunda.enriquecimento.reputacao.verificada
     assert len(chamadas) == 1
+
+# --- B2.3: lentes Comercial e Suporte -------------------------------------------------------------------------------
+def _loja_lente(**campos):
+    base = dict(alvo=Alvo(entrada="x.com.br", url="https://x.com.br", dominio="x.com.br", tipo="site"), status="ok",
+                plataforma="Shopify", produtos_estimados=300, preco_mediano=299.9, preco_minimo=29.9, preco_maximo=899.0,
+                categorias=["Tênis", "Moletons"], produtos_amostra=["Tênis Run"], redes={"instagram": "https://i/x"},
+                marketing=["Meta Pixel"], politicas=["trocas e devoluções"])
+    base.update(campos)
+    return Coleta(**base)
+
+
+def test_lente_comercial_vem_dos_dados_e_diz_quando_infere():
+    c = _loja_lente()
+    e = Enriquecimento(empresa=Empresa(cnpj="1", porte="EMPRESA DE PEQUENO PORTE", capital_social=150000, abertura="2017-03-10"))
+    com = avaliar_por_regras(c, e).comercial
+    assert com.o_que_vende.startswith("Tênis, Moletons") and "Tênis Run" in com.o_que_vende
+    assert "R$ 29,90 a R$ 899,00" in com.faixa_de_preco and "ticket médio" in com.faixa_de_preco
+    assert "inferido" in com.para_quem and "não verificado" in com.para_quem
+    assert "cerca de 300 produtos" in com.tamanho_estimado and "empresa de pequeno porte" in com.tamanho_estimado
+    assert "estimado" in com.tamanho_estimado and "instagram" in com.presenca_digital and "Shopify" in com.presenca_digital
+
+
+def test_lente_comercial_sem_dado_fica_vazia_e_sem_site_nao_inventa():
+    vazio = avaliar_por_regras(_loja_lente(categorias=[], produtos_amostra=[], preco_mediano=None, preco_minimo=None,
+                                           preco_maximo=None, produtos_estimados=None, redes={}, marketing=[], plataforma="",
+                                           descricao=""), Enriquecimento()).comercial
+    assert vazio.faixa_de_preco == "" and vazio.para_quem == "" and vazio.tamanho_estimado == "" and vazio.presenca_digital == ""
+    fora = avaliar_por_regras(_loja_lente(status="quebrada", motivo="DNS"), Enriquecimento())
+    assert fora.comercial.o_que_vende == "" and fora.pontos_de_atencao == []
+
+
+def test_pontos_de_atencao_cobrem_integracao_volume_cliente_e_duvidas():
+    c = _loja_lente(plataforma="VTEX", produtos_estimados=5000, preco_mediano=900.0, politicas=[])
+    e = Enriquecimento(reputacao=Reputacao(verificada=True, temas_negativos=["atraso na entrega"]))
+    texto = " | ".join(avaliar_por_regras(c, e).pontos_de_atencao)
+    assert "Integração: VTEX pede time especializado" in texto
+    assert "Volume de pedidos: estimado alto" in texto
+    assert "ticket alto" in texto and "Trocas e devoluções: política não encontrada" in texto
+    assert "atraso na entrega" in texto
+
+
+def test_pontos_de_atencao_de_loja_pequena_e_produto_digital():
+    pequena = " | ".join(avaliar_por_regras(_loja_lente(preco_mediano=39.9), Enriquecimento()).pontos_de_atencao)
+    assert "tem integração pronta" in pequena and "estimado baixo a médio" in pequena and "ticket baixo" in pequena
+    assert "Trocas e devoluções" not in pequena
+    digital = " | ".join(avaliar_por_regras(_loja_lente(plataforma="Hotmart"), Enriquecimento()).pontos_de_atencao)
+    assert "produto digital" in digital and "reembolso" in digital
