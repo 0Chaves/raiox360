@@ -1,53 +1,54 @@
 # Evidências do teste em lote
 
-Gerado em 05/12/2026 12:43.
+Gerado em 05/12/2026 13:56.
 
 - Entradas analisadas: **100**
-- Acesso: 67 ok, 19 bloqueada, 11 quebrada, 2 sem_site, 1 erro
+- Acesso: 66 ok, 20 bloqueada, 11 quebrada, 2 sem_site, 1 erro
 - Linhas do mesmo parceiro de outra linha (analisadas uma vez): 5
 - Entradas corrigidas ou desembrulhadas: 18
 - Perfis e agregadores: 3, com site encontrado em 1
-- CNPJ achado no site: 44, confirmado na base pública: 44
-- Reputação verificada com fontes: 13
+- CNPJ achado no site: 46, confirmado na base pública: 52
+- Reputação verificada com fontes: 78
 - Análise escrita por IA: 88
 - Entradas com algum erro interno: 0
-- Tempo médio por entrada: 17.6s
+- Tempo médio por entrada: 34.2s
 
 ## Segmentos (lojas analisadas)
 
 | segmento | lojas |
 |---|---|
-| Enterprise | 43 |
-| Growth | 18 |
-| Long tail | 5 |
+| Enterprise | 42 |
+| Growth | 17 |
+| Long tail | 6 |
 | Digital | 1 |
 
 ## Prioridade
 
 | prioridade | entradas |
 |---|---|
-| R - revisar à mão | 47 |
-| A - ir atrás | 46 |
-| C - só com análise de risco | 4 |
+| A - ir atrás | 47 |
+| R - revisar à mão | 36 |
+| C - só com análise de risco | 12 |
 | B - vale em escala | 3 |
+| D - não prospectar | 2 |
 
 ## Ir atrás primeiro
 
 - RI HAPPY: potencial 100, risco 0 (https://www.rihappy.com.br)
 - FILA BR: potencial 100, risco 0 (https://www.fila.com.br)
-- CIA. HERING: potencial 100, risco 5 (https://www.hering.com.br)
 - CIDADE MARAVILHOSA INDUSTRIA E COMERCIO DE ROUPAS SA: potencial 100, risco 5 (https://www.farmrio.com.br)
-- SUPLEY LABORATORIO DE ALIMENTOS E SUPLEMENTOS NUTRICIONAIS LTDA: potencial 100, risco 5 (https://www.maxtitanium.com.br)
 - COBASI: potencial 100, risco 5 (https://www.cobasi.com.br)
 - SUPER 25 COMERCIO ELETRONICO DE OCULOS E ACESSORIOS LTDA: potencial 100, risco 5 (https://loja.chillibeans.com.br)
 - AVENUE HOCHE COMERCIO VAREJISTA DE PRODUTOS LTDA: potencial 98, risco 5 (https://www.sephora.com.br)
 - SALLVE COMERCIO DE COSMETICOS LTDA.: potencial 92, risco 0 (https://www.sallve.com.br)
 - SALLVE COMERCIO DE COSMETICOS LTDA.: potencial 92, risco 0 (https://www.sallve.com.br)
 - FILIAL N. 1: potencial 91, risco 5 (https://www.melissa.com.br)
-- BEIDE JEANS: potencial 90, risco 5 (https://www.beide.com.br)
-- INNOVAPHARMA: potencial 96, risco 15 (https://www.rennovaoficial.com)
+- INSIDER COMERCIO E CONFECCAO DE PECAS DO VESTUARIO LTDA: potencial 82, risco 0 (https://www.insiderstore.com.br)
+- INSIDER COMERCIO E CONFECCAO DE PECAS DO VESTUARIO LTDA: potencial 82, risco 0 (https://www.insiderstore.com.br)
 - MAIS MU: potencial 95, risco 15 (https://lojamaismu.com.br)
-- NERD LOOT: potencial 80, risco 5 (https://www.nerduniverse.com.br)
+- FAST SHOP S.A: potencial 100, risco 20 (https://site.fastshop.com.br)
+- PBKIDS BRINQUEDOS: potencial 100, risco 20 (https://www.pbkids.com.br)
+- LOJA ELECTROLUX COMERCIO VIRTUAL DE ELETRODOMESTICOS LTDA.: potencial 100, risco 23 (https://loja.electrolux.com.br)
 
 ## Não analisadas, com o motivo
 
@@ -64,6 +65,7 @@ Gerado em 05/12/2026 12:43.
 | https://www.natura.com.br/ | bloqueada | o site recusou acesso automatizado (HTTP 403): proteção contra robôs, não contornamos |
 | https://www.boticario.com.br/ | bloqueada | o site recusou acesso automatizado (HTTP 403): proteção contra robôs, não contornamos |
 | https://www.quemdisseberenice.com.br/ | bloqueada | o site recusou acesso automatizado (HTTP 403): proteção contra robôs, não contornamos |
+| https://www.leroymerlin.com.br/black-friday | bloqueada | o site recusou acesso automatizado (HTTP 403): proteção contra robôs, não contornamos |
 | www.petz.com.br | bloqueada | o site recusou acesso automatizado (HTTP 403): proteção contra robôs, não contornamos |
 | https://www.pichau.com.br/ | bloqueada | o site recusou acesso automatizado (HTTP 403): proteção contra robôs, não contornamos |
 | https://www.nike.com.br/?utm_source=instagram&utm_medium=bio&utm_campaign=bf26 | bloqueada | o site recusou acesso automatizado (HTTP 403): proteção contra robôs, não contornamos |

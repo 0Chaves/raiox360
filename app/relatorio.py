@@ -3,6 +3,7 @@ import re
 from collections import Counter
 from datetime import datetime
 
+from .inteligencia.fontes import WAYBACK, WAYBACK_COPIA
 from .modelos import NOMES_SEGMENTO, RaioX
 
 ORDEM = {"A": 0, "B": 1, "C": 2, "D": 3, "R": 4}
@@ -105,7 +106,9 @@ def alertas(r: RaioX) -> list[str]:
     a, e = r.avaliacao, r.enriquecimento
     saida = [_com_fonte(s.descricao, s.evidencia, s.fonte) for s in a.sinais if alerta_de_risco(s)]
     saida += [_com_fonte(f"{p.situacao.upper()}: {p.categoria}", p.evidencia, p.fonte) for p in a.alertas_politica]
-    saida += [_com_fonte(f"{c.fonte}: consta", c.detalhe, c.url) for c in e.checagens if c.resultado == "consta"]
+    # Wayback "consta" é só a data da primeira captura: não pesa contra o lead, então não é alerta.
+    saida += [_com_fonte(f"{c.fonte}: consta", c.detalhe, c.url) for c in e.checagens
+              if c.resultado == "consta" and not c.fonte.startswith(WAYBACK)]
     saida += [f"fontes discordam: {d}" for d in a.divergencias]
     return saida
 
@@ -114,6 +117,11 @@ def _porte(porte: str) -> str:
     """A base pública do CNPJ chama de "DEMAIS" quem não é micro nem pequena empresa."""
     porte = (porte or "").strip().lower()
     return "porte médio ou grande (CNPJ)" if porte == "demais" else f"porte {porte} (CNPJ)" if porte else ""
+
+
+def copia_wayback(r: RaioX) -> str:
+    """Loja que recusa robôs: o que a última cópia no Wayback mostrava (de uma data passada, com o endereço da cópia)."""
+    return next((f"{x.detalhe} [fonte: {x.url}]" for x in r.enriquecimento.checagens if x.fonte == WAYBACK_COPIA), "")
 
 
 def lente_comercial(r: RaioX) -> dict:
@@ -127,8 +135,9 @@ def lente_comercial(r: RaioX) -> dict:
     tamanho = _juntar([f"cerca de {c.produtos_estimados} produtos" if c.produtos_estimados else "",
                        _porte(e.empresa.porte) if e.empresa else ""])
     presenca = _juntar([", ".join(c.redes), ", ".join(c.marketing)])
+    copia = copia_wayback(r)
     return {
-        "comercial: o que vende": com.o_que_vende or ", ".join(c.categorias[:6]) or c.descricao[:200] or NAO_VERIFICADO,
+        "comercial: o que vende": com.o_que_vende or ", ".join(c.categorias[:6]) or c.descricao[:200] or copia or NAO_VERIFICADO,
         "comercial: para quem": com.para_quem or NAO_VERIFICADO,
         "comercial: faixa de preço": com.faixa_de_preco or preco or NAO_VERIFICADO,
         "comercial: tamanho": com.tamanho_estimado or tamanho or NAO_VERIFICADO,
@@ -154,7 +163,7 @@ def linha(r: RaioX) -> dict:
         "squad": squad, "squad: justificativa": justificativa if medido else "",
         "alertas (com fonte)": "\n".join(alertas(r)),
         "vale a pena?": a.vale_a_pena,
-        **(lente_comercial(r) if analisavel(r) else {k: "" for k in lente_comercial(r)}),
+        **(lente_comercial(r) if analisavel(r) else {k: "" for k in lente_comercial(r)} | {"comercial: o que vende": copia_wayback(r)}),
         "CS: quem vai cuidar": a.quem_cuida, "CS: oferecer depois": _juntar(a.oferecer_depois),
         "suporte: o que vai dar trabalho": a.trabalho, "suporte: pontos de atenção": _juntar(a.pontos_de_atencao),
         "risco: dá para confiar?": a.confiavel,

@@ -255,6 +255,20 @@ def test_raio_x_mostra_a_conta_da_nota():
     assert "B: potencial 45 (abaixo de 55) e 65% verificado" in textos
 
 
+def test_bloqueada_mostra_a_copia_do_wayback():
+    from app.modelos import Checagem
+    from app.relatorio import alertas, lente_comercial
+
+    r = _raio("44", "R", 0, 0, "bloqueada")
+    r.enriquecimento.checagens = [
+        Checagem(fonte="Wayback Machine", resultado="consta", detalhe="primeira captura em 2010", url="https://web.archive.org/a"),
+        Checagem(fonte="Wayback Machine (cópia arquivada)", detalhe="na cópia de 01/12/2026: vendia: Hardware", url="https://web.archive.org/b"),
+        Checagem(fonte="Procon-SP (Evite esses sites)", resultado="consta", detalhe="na lista", url="https://procon.sp.gov.br")]
+    assert lente_comercial(r)["comercial: o que vende"] == "na cópia de 01/12/2026: vendia: Hardware [fonte: https://web.archive.org/b]"
+    assert alertas(r) == ["Procon-SP (Evite esses sites): consta: na lista [fonte: https://procon.sp.gov.br]"]
+    assert linha(r)["comercial: o que vende"].endswith("[fonte: https://web.archive.org/b]") and linha(r)["comercial: para quem"] == ""
+
+
 def test_pipeline_e_cache(loja):
     primeiro = analisar(loja)
     assert primeiro.coleta.status == "ok" and not primeiro.erros

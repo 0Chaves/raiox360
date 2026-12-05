@@ -1,6 +1,25 @@
 # Status C · Alexandre
 
-Atualizado: 05/12, etapas 1 e 2 completas; C0.3 pendente
+Atualizado: 05/12 13:58, lote final pronto (C4.1 e C4.2); falta a tag `entrega` (C4.3)
+## Lote final (C4.1 e C4.2), 13:40 a 13:54
+
+Rodado uma vez, nesta rede, com o cache ligado (sem 4G, como o Marks corrigiu). A cópia do lote anterior com IA
+ficou em `saida_ia/` (12:06). A chave da Anthropic respondeu: 88 análises escritas pela IA.
+
+- acesso: 66 ok, 20 bloqueada, 11 quebrada, 2 sem_site, 1 erro; zero erro interno; 34 s por linha em média
+- prioridade: 47 A, 3 B, 12 C, 2 D, 36 R; squads das ok: 42 E, 17 G, 6 L, 1 D
+- reputação verificada com fonte: **78** (eram 13); CNPJ confirmado na base pública: 52
+- Procon-SP: os ids 91 a 96 constam; plataformas corrigidas: Colcci e Mundo Verde Linx, Lupo Shopify, Elgato Nuvemshop
+- 19 lojas mudaram de prioridade, quase todas pela reputação nova (ex.: Americanas A → C, nota 5,4 no Reclame Aqui
+  e relatos de não entrega; Granado A → D). Leroy Merlin (38) passou a "bloqueada".
+- planilha: 100 linhas, 42 colunas. Vazias: "erros" (nenhuma loja teve erro) e "CS: oferecer depois" (campo do B).
+- pedido do Marks feito: loja bloqueada mostra a cópia do Wayback em "comercial: o que vende", com o endereço;
+  a data da primeira captura do Wayback não aparece mais como alerta (não pesa contra o lead).
+
+**Daniel, para olhar:** algumas notas de reputação usam uma reclamação só como fonte de "% respondidas": Cacau Show
+(46, "0% respondidas" de `.../titulo_nNS7...`), Rommanel (49) e Arezzo (17, nota 1,8, 0% respondidas). Isso muda a
+prioridade delas (A → C).
+
 Feito:
 - C0.2: planilha do kit (pág. 18) em `dados/urls.csv`: 100 linhas, colunas `id,url_bruta`, ids 1 a 100.
   O link de exportação pede login do Google; li pela conta do Alexandre.

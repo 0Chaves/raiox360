@@ -39,8 +39,8 @@
 
 ## Etapa 4 · Entregar (13:45 a 14:30)
 
-- [ ] **C4.1** 13:45, código congelado: iniciar o lote final. Se não terminar até 14:15, entregar a última versão commitada.
-- [ ] **C4.2** Conferir a planilha: número de linhas igual ao original, sem coluna vazia por engano.
+- [x] **C4.1** 13:45, código congelado: iniciar o lote final. Se não terminar até 14:15, entregar a última versão commitada.
+- [x] **C4.2** Conferir a planilha: número de linhas igual ao original, sem coluna vazia por engano.
 - [ ] **C4.3** Até 14:20: `git add -f saida`, commit, `git tag entrega`, `git push` e `git push --tags`.
 
 ## Etapa 5 · Pitch (depois das 14:30, sem mexer no código)
