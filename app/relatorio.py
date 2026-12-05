@@ -60,24 +60,90 @@ def _celula(valor):
     return "'" + valor if valor[:1] in ("=", "+", "-", "@") else valor
 
 
+NAO_VERIFICADO = "não verificado"
+
+
+def _reais(valor) -> str:
+    return f"R$ {valor:,.0f}".replace(",", ".") if valor else ""
+
+
+def _juntar(itens) -> str:
+    return " | ".join(i for i in itens if i)
+
+
+def _com_fonte(texto: str, evidencia: str, fonte: str) -> str:
+    """Todo alerta carrega a prova; sem endereço, diz isso em vez de inventar um."""
+    prova = f"{texto}: {evidencia}" if evidencia else texto
+    return f"{prova} [fonte: {fonte or 'sem endereço registrado'}]"
+
+
+def alertas(r: RaioX) -> list[str]:
+    """O que pesa contra o lead, cada um com a fonte: sinais de risco, política da Appmax, checagens e divergências."""
+    a, e = r.avaliacao, r.enriquecimento
+    saida = [_com_fonte(s.descricao, s.evidencia, s.fonte) for s in a.sinais if s.eixo == "risco" and s.peso > 0]
+    saida += [_com_fonte(f"{p.situacao.upper()}: {p.categoria}", p.evidencia, p.fonte) for p in a.alertas_politica]
+    saida += [_com_fonte(f"{c.fonte}: consta", c.detalhe, c.url) for c in e.checagens if c.resultado == "consta"]
+    saida += [f"fontes discordam: {d}" for d in a.divergencias]
+    return saida
+
+
+def _porte(porte: str) -> str:
+    """A base pública do CNPJ chama de "DEMAIS" quem não é micro nem pequena empresa."""
+    porte = (porte or "").strip().lower()
+    return "porte médio ou grande (CNPJ)" if porte == "demais" else f"porte {porte} (CNPJ)" if porte else ""
+
+
+def lente_comercial(r: RaioX) -> dict:
+    """Usa o que o B escreveu; se ainda estiver vazio, o que a coleta leu do site. O resto fica "não verificado"."""
+    c, e, com = r.coleta, r.enriquecimento, r.avaliacao.comercial
+    preco = ""
+    if c.preco_minimo or c.preco_maximo:
+        preco = f"{_reais(c.preco_minimo)} a {_reais(c.preco_maximo)}"
+    if c.preco_mediano:
+        preco = _juntar([preco, f"típico {_reais(c.preco_mediano)}"])
+    tamanho = _juntar([f"cerca de {c.produtos_estimados} produtos" if c.produtos_estimados else "",
+                       _porte(e.empresa.porte) if e.empresa else ""])
+    presenca = _juntar([", ".join(c.redes), ", ".join(c.marketing)])
+    return {
+        "comercial: o que vende": com.o_que_vende or ", ".join(c.categorias[:6]) or c.descricao[:200] or NAO_VERIFICADO,
+        "comercial: para quem": com.para_quem or NAO_VERIFICADO,
+        "comercial: faixa de preço": com.faixa_de_preco or preco or NAO_VERIFICADO,
+        "comercial: tamanho": com.tamanho_estimado or tamanho or NAO_VERIFICADO,
+        "comercial: presença digital": com.presenca_digital or presenca or NAO_VERIFICADO,
+    }
+
+
 def linha(r: RaioX) -> dict:
     a, c, e = r.avaliacao, r.coleta, r.enriquecimento
-    medido = a.potencial or a.risco
+    medido = analisavel(r) and bool(a.potencial or a.risco)
+    squad = f"{a.segmento} - {NOMES_SEGMENTO[a.segmento]}" if medido else ""
+    justificativa = a.segmento_motivo
+    if medido and a.squad_alternativo:
+        justificativa = _juntar([justificativa, f"fica entre dois: também {a.squad_alternativo} - {NOMES_SEGMENTO[a.squad_alternativo]}"])
+    fit = [f"{f.produto} ({f.nota}): {f.porque}" for f in a.fit[:5]] or [f"{p.produto}: {p.porque}" for p in a.produtos]
     dados = {
-        "posição na fila": r.posicao_na_fila, "id": r.id, "mesmo parceiro que": r.mesmo_parceiro_que,
-        "prioridade": a.prioridade, "o que fazer": PRIORIDADES[a.prioridade], "loja": nome_da_loja(r),
-        "url_bruta": r.entrada,
-        "status": c.status, "motivo": c.motivo, "site analisado": c.url_final, "como chegou ao site": c.origem_do_site,
-        "segmento": f"{a.segmento} - {NOMES_SEGMENTO[a.segmento]}" if medido else "",
+        # o que o kit pede, nesta ordem
+        "posição na fila": r.posicao_na_fila, "id": r.id, "url_bruta": r.entrada, "status": c.status, "motivo": c.motivo,
+        "mesmo parceiro que": r.mesmo_parceiro_que, "loja": nome_da_loja(r), "site analisado": c.url_final,
+        "como chegou ao site": c.origem_do_site,
+        "prioridade": a.prioridade, "o que fazer": PRIORIDADES[a.prioridade],
         "potencial": a.potencial if medido else None, "risco": a.risco if medido else None, "verificado %": a.confianca,
-        "vale a pena?": a.vale_a_pena, "quem vai cuidar?": a.quem_cuida, "o que vai dar trabalho?": a.trabalho,
-        "dá para confiar?": a.confiavel, "voz do cliente": a.voz_do_cliente,
-        "produtos Appmax": " | ".join(p.produto for p in a.produtos),
-        "por quê": " | ".join(p.porque for p in a.produtos), "abordagem": " | ".join(p.abordagem for p in a.produtos),
+        "squad": squad, "squad: justificativa": justificativa if medido else "",
+        "alertas (com fonte)": "\n".join(alertas(r)),
+        "vale a pena?": a.vale_a_pena,
+        **(lente_comercial(r) if analisavel(r) else {k: "" for k in lente_comercial(r)}),
+        "CS: quem vai cuidar": a.quem_cuida, "CS: oferecer depois": _juntar(a.oferecer_depois),
+        "suporte: o que vai dar trabalho": a.trabalho, "suporte: pontos de atenção": _juntar(a.pontos_de_atencao),
+        "risco: dá para confiar?": a.confiavel,
+        "risco: política Appmax": _juntar(f"{p.situacao}: {p.categoria}" for p in a.alertas_politica),
+        "risco: fontes que discordam": _juntar(a.divergencias),
+        # o resto do raio-x
+        "produtos Appmax (fit)": "\n".join(fit), "abordagem": _juntar(p.abordagem for p in a.produtos),
+        "voz do cliente": a.voz_do_cliente, "fontes de reputação": " ".join(e.reputacao.fontes),
+        "evidências das notas": "\n".join(_com_fonte(f"{s.eixo} {s.peso:+d} {s.descricao}", s.evidencia, s.fonte) for s in a.sinais),
         "plataforma": c.plataforma, "CNPJ": e.empresa.cnpj if e.empresa else (c.cnpjs[0] if c.cnpjs else ""),
         "razão social": e.empresa.razao_social if e.empresa else "", "resumo": a.resumo,
-        "fontes de reputação": " ".join(e.reputacao.fontes), "análise por": a.origem, "erros": " | ".join(r.erros),
-        "segundos": r.segundos,
+        "análise por": a.origem, "erros": _juntar(r.erros), "segundos": r.segundos,
     }
     return {k: _celula(v) for k, v in dados.items()}
 

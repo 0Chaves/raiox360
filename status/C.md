@@ -1,6 +1,6 @@
 # Status C · Alexandre
 
-Atualizado: 05/12, C1.4 feito; C1.3 bloqueado (A1.5); C0.3 pendente
+Atualizado: 05/12, C2.1 feito; C1.3 bloqueado (A1.5); C0.3 pendente
 Feito:
 - C0.2: planilha do kit (pág. 18) em `dados/urls.csv`: 100 linhas, colunas `id,url_bruta`, ids 1 a 100.
   O link de exportação pede login do Google; li pela conta do Alexandre.
@@ -16,6 +16,14 @@ Feito:
 - C1.4: `posicao_na_fila` em `relatorio.numerar`: analisáveis (status ok) em A, B, C, D, R pelo índice; não
   analisáveis no fim, com o motivo; linha com `mesmo_parceiro_que` herda a posição do parceiro. Saída refeita:
   colunas "posição na fila", "id" e "mesmo parceiro que". Na segunda rodada: 68 ok, 21 bloqueada (sites oscilam).
-Fazendo: C2.1 (planilha final). C1.3 espera a `chave_parceiro` (A1.5).
-Preciso de (de quem): `chave_parceiro` preenchida (Marks, A1.5) para o C1.3.
+- C2.1: planilha final (aba "raio-x"), uma linha por linha original: fila, id, url_bruta, status, motivo,
+  notas, squad e justificativa, "alertas (com fonte)" e as quatro lentes (colunas "comercial:", "CS:",
+  "suporte:", "risco:"). Lente comercial usa o campo do B; vazio, cai no que a coleta leu; sem dado, "não verificado".
+  Lote refeito com o A1.2: 66 ok, 20 bloqueada, 11 quebrada, 2 sem_site, 1 erro.
+Fazendo: C2.2 (aba "fit por produto"), depende do B2.1. C1.3 espera a `chave_parceiro` (A1.5).
+Preciso de (de quem):
+- Marks (A1.5): `chave_parceiro` preenchida, para o C1.3.
+- Marks e Daniel: `fonte` (endereço) nos sinais e alertas. Hoje todos saem "[fonte: sem endereço registrado]".
+- Daniel: estes campos chegam vazios à planilha: `comercial`, `oferecer_depois`, `pontos_de_atencao`,
+  `alertas_politica`, `divergencias` e `fit`. As colunas já existem; é só preencher.
 Mudei em arquivo compartilhado: nada.

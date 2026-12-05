@@ -4,9 +4,9 @@ from fastapi.testclient import TestClient
 
 from app.api import app
 from app.entrada import ler_linhas, ler_urls
-from app.modelos import Alvo, Avaliacao, Coleta, RaioX
+from app.modelos import AlertaPolitica, Alvo, Avaliacao, Coleta, RaioX, Sinal
 from app.pipeline import analisar
-from app.relatorio import numerar, ordenar
+from app.relatorio import linha, numerar, ordenar
 from scripts.lote import rodar, salvar
 
 
@@ -46,6 +46,24 @@ def test_posicao_na_fila():
     numerar(lista)
     assert {r.id: r.posicao_na_fila for r in lista} == {"5": 1, "6": 1, "3": 2, "2": 3, "8": 4, "7": 5, "1": 6, "4": 7}
     assert [r.id for r in ordenar(lista)] == ["5", "6", "3", "2", "8", "7", "1", "4"]
+
+
+def test_linha_tem_o_formato_do_kit():
+    r = _raio("7", "C", 80, 60)
+    r.coleta.produtos_estimados, r.coleta.redes = 300, {"instagram": "https://instagram.com/x"}
+    r.avaliacao.sinais = [Sinal(eixo="risco", descricao="Domínio novo", peso=20, evidencia="registrado há 40 dias", fonte="https://registro.br/x"),
+                          Sinal(eixo="risco", descricao="Sem CNPJ no site", peso=15)]
+    r.avaliacao.alertas_politica = [AlertaPolitica(categoria="suplemento", situacao="restrito", fonte="https://loja/p")]
+    d = linha(r)
+    for coluna in ("id", "status", "motivo", "potencial", "risco", "squad", "squad: justificativa", "posição na fila",
+                   "alertas (com fonte)", "comercial: o que vende", "CS: quem vai cuidar", "suporte: pontos de atenção",
+                   "risco: dá para confiar?"):
+        assert coluna in d
+    assert "Domínio novo: registrado há 40 dias [fonte: https://registro.br/x]" in d["alertas (com fonte)"]
+    assert "[fonte: sem endereço registrado]" in d["alertas (com fonte)"] and "RESTRITO: suplemento" in d["alertas (com fonte)"]
+    assert d["comercial: tamanho"] == "cerca de 300 produtos" and d["comercial: para quem"] == "não verificado"
+    fora = linha(_raio("8", "R", 0, 0, "bloqueada"))
+    assert fora["motivo"] == "HTTP 403" and fora["squad"] == "" and fora["comercial: o que vende"] == ""
 
 
 def test_pipeline_e_cache(loja):

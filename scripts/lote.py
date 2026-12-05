@@ -35,7 +35,8 @@ def salvar(resultados: list, pasta: Path) -> None:
     pasta.mkdir(parents=True, exist_ok=True)
     tabela = pd.DataFrame([linha(r) for r in ordenar(resultados)])
     tabela.to_csv(pasta / "raiox.csv", index=False, sep=";", encoding="utf-8-sig")
-    tabela.to_excel(pasta / "raiox.xlsx", index=False)
+    with pd.ExcelWriter(pasta / "raiox.xlsx") as planilha:
+        tabela.to_excel(planilha, sheet_name="raio-x", index=False)
     completos = [r.model_dump() for r in resultados]
     (pasta / "raiox.json").write_text(json.dumps(completos, ensure_ascii=False, indent=1), encoding="utf-8")
     (pasta / "evidencias.md").write_text(evidencias(resultados), encoding="utf-8")

@@ -1,34 +1,34 @@
 # Evidências do teste em lote
 
-Gerado em 05/12/2026 10:26.
+Gerado em 05/12/2026 10:30.
 
 - Entradas analisadas: **100**
-- Acesso: 68 ok, 21 bloqueada, 8 quebrada, 2 sem_site, 1 erro
+- Acesso: 66 ok, 20 bloqueada, 11 quebrada, 2 sem_site, 1 erro
 - Entradas corrigidas ou desembrulhadas: 8
 - Perfis e agregadores: 3, com site encontrado em 1
-- CNPJ achado no site: 42, confirmado na base pública: 42
+- CNPJ achado no site: 43, confirmado na base pública: 43
 - Reputação verificada com fontes: 0
 - Análise escrita por IA: 0
 - Entradas com algum erro interno: 0
-- Tempo médio por entrada: 2.4s
+- Tempo médio por entrada: 1.9s
 
 ## Segmentos (lojas analisadas)
 
 | segmento | lojas |
 |---|---|
-| Enterprise | 41 |
+| Enterprise | 42 |
 | Growth | 18 |
-| Long tail | 8 |
+| Long tail | 5 |
 | Digital | 1 |
 
 ## Prioridade
 
 | prioridade | entradas |
 |---|---|
-| A - ir atrás | 43 |
-| R - revisar à mão | 37 |
-| C - só com análise de risco | 10 |
-| D - não prospectar | 7 |
+| A - ir atrás | 44 |
+| R - revisar à mão | 38 |
+| C - só com análise de risco | 11 |
+| D - não prospectar | 4 |
 | B - vale em escala | 3 |
 
 ## Ir atrás primeiro
@@ -59,6 +59,7 @@ Gerado em 05/12/2026 10:26.
 | https://www.netshoes.com.br/ | bloqueada | acesso negado pelo site (HTTP 403) |
 | usereserva.com | bloqueada | acesso negado pelo site (HTTP 403) |
 | centauro.com.br | bloqueada | acesso negado pelo site (HTTP 403) |
+| www.insectashoes.com | quebrada | o domínio redireciona para outro site sem relação com a loja (fveap.org): a loja não está mais neste endereço |
 | https://www.belezanaweb.com.br/ | bloqueada | acesso negado pelo site (HTTP 403) |
 | https://www.natura.com.br/ | bloqueada | acesso negado pelo site (HTTP 403) |
 | https://www.boticario.com.br/ | bloqueada | acesso negado pelo site (HTTP 403) |
@@ -72,11 +73,12 @@ Gerado em 05/12/2026 10:26.
 | https://www.nuuvem.com/?utm_source=instagram&utm_medium=bio&utm_campaign=bf26 | bloqueada | acesso negado pelo site (HTTP 403) |
 | https://www.decolar.com/ | bloqueada | acesso negado pelo site (HTTP 403) |
 | HTTPS://WWW.BLACKLISTLOJA.COM.BR | quebrada | o domínio não existe ou não resolve (DNS) |
-| https://www.lustresgenesis.com.br/ | bloqueada | endereço de rede interna: não acessamos |
+| https://www.lustresgenesis.com.br/ | quebrada | o domínio aponta para um endereço fora da internet pública: ninguém de fora acessa |
 | instagram.com/magazineluiza | sem_site | não achei um site próprio a partir deste perfil |
 | https://www.instagram.com/oboticario/ | sem_site | não achei um site próprio a partir deste perfil |
 | https://www.petz.com.br/cachorro/racao | bloqueada | acesso negado pelo site (HTTP 403) |
 | netshoes.com.br/ | bloqueada | acesso negado pelo site (HTTP 403) |
+| https://123importados.com | quebrada | o domínio redireciona para outro site sem relação com a loja (novelinhas.tv): a loja não está mais neste endereço |
 | 123multiofertas.com.br | quebrada | o domínio não existe ou não resolve (DNS) |
 | https://acessivelmodasbras.com.br | quebrada | o domínio não existe ou não resolve (DNS) |
 | agachecomercial.net | quebrada | o domínio não existe ou não resolve (DNS) |
