@@ -9,7 +9,7 @@ import pandas as pd
 import streamlit as st
 
 from app import config
-from app.entrada import ler_urls
+from app.entrada import ler_linhas
 from app.modelos import NOMES_SEGMENTO, RaioX
 from app.pipeline import analisar
 from app.relatorio import PRIORIDADES, evidencias, linha, nome_da_loja, ordenar
@@ -87,8 +87,10 @@ with varias:
     arquivo = st.file_uploader("CSV, TXT ou XLSX com as URLs", type=["csv", "txt", "xlsx"])
     colado = st.text_area("ou cole uma por linha")
     if st.button("Analisar o lote", type="primary"):
-        entradas = ler_urls(arquivo.name, arquivo.getvalue()) if arquivo else [x.strip() for x in colado.splitlines() if x.strip()]
-        if entradas:
+        linhas = ler_linhas(arquivo.name, arquivo.getvalue()) if arquivo else [
+            (str(n), x.strip()) for n, x in enumerate((x for x in colado.splitlines() if x.strip()), 1)]
+        ids, entradas = [i for i, _ in linhas], [e for _, e in linhas]
+        if any(entradas):
             barra = st.progress(0.0)
             feitas = []
 
@@ -96,7 +98,7 @@ with varias:
                 feitas.append(texto)
                 barra.progress(len(feitas) / len(entradas), text=texto)
 
-            st.session_state["lote"] = rodar(entradas, 6, usar_cache, avancar)
+            st.session_state["lote"] = rodar(entradas, 6, usar_cache, avancar, ids)
         else:
             st.warning("Envie um arquivo ou cole as URLs.")
     if resultados := st.session_state.get("lote"):

@@ -1,6 +1,7 @@
 """As 100 lojas:  python -m scripts.lote dados/urls.csv [--paralelo 6] [--saida saida] [--sem-cache]
 
-Grava raiox.xlsx, raiox.csv, raiox.json e evidencias.md. Se cair no meio, rode de novo: o cache retoma.
+Grava raiox.xlsx, raiox.csv, raiox.json e evidencias.md, com uma linha por linha da planilha (vazia sai como
+"inválida"). Se cair no meio, rode de novo: o cache retoma.
 """
 import argparse
 import json
@@ -10,18 +11,21 @@ from pathlib import Path
 
 import pandas as pd
 
-from app.entrada import ler_urls
+from app.entrada import ler_linhas
 from app.pipeline import analisar
 from app.relatorio import evidencias, linha, ordenar
 
 
-def rodar(entradas: list[str], paralelo: int = 6, usar_cache: bool = True, avisar=print) -> list:
+def rodar(entradas: list[str], paralelo: int = 6, usar_cache: bool = True, avisar=print, ids: list[str] | None = None) -> list:
+    """Analisa na mesma ordem e quantidade recebidas. ids: o id de cada linha da planilha (padrão: 1, 2, 3...)."""
+    ids = ids or [str(n) for n in range(1, len(entradas) + 1)]
     resultados = [None] * len(entradas)
     with ThreadPoolExecutor(max_workers=max(1, paralelo)) as grupo:
         tarefas = {grupo.submit(analisar, entrada, usar_cache): i for i, entrada in enumerate(entradas)}
         for feitas, tarefa in enumerate(as_completed(tarefas), 1):
             i = tarefas[tarefa]
             r = resultados[i] = tarefa.result()
+            r.id = ids[i]
             a = r.avaliacao
             avisar(f"[{feitas}/{len(entradas)}] {a.prioridade} {r.coleta.status:9} {a.segmento} P{a.potencial:3} R{a.risco:3} {r.entrada[:70]}")
     return resultados
@@ -45,13 +49,14 @@ def main() -> int:
     opcoes.add_argument("--saida", type=Path, default=Path("saida"))
     opcoes.add_argument("--sem-cache", action="store_true")
     a = opcoes.parse_args()
-    entradas = ler_urls(a.arquivo.name, a.arquivo.read_bytes())
-    if not entradas:
+    linhas = ler_linhas(a.arquivo.name, a.arquivo.read_bytes())
+    if not any(entrada for _, entrada in linhas):
         print("Nenhuma entrada no arquivo.")
         return 1
-    resultados = rodar(entradas, a.paralelo, not a.sem_cache, lambda t: print(t, flush=True))
+    ids, entradas = [i for i, _ in linhas], [e for _, e in linhas]
+    resultados = rodar(entradas, a.paralelo, not a.sem_cache, lambda t: print(t, flush=True), ids)
     salvar(resultados, a.saida)
-    print(f"\nPronto: {a.saida}/raiox.xlsx e {a.saida}/evidencias.md")
+    print(f"\nPronto: {len(resultados)} linhas em {a.saida}/raiox.xlsx e {a.saida}/evidencias.md")
     return 0
 
 

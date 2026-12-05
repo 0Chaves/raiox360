@@ -35,7 +35,8 @@ def linha(r: RaioX) -> dict:
     a, c, e = r.avaliacao, r.coleta, r.enriquecimento
     medido = a.potencial or a.risco
     dados = {
-        "prioridade": a.prioridade, "o que fazer": PRIORIDADES[a.prioridade], "loja": nome_da_loja(r), "entrada": r.entrada,
+        "id": r.id, "prioridade": a.prioridade, "o que fazer": PRIORIDADES[a.prioridade], "loja": nome_da_loja(r),
+        "url_bruta": r.entrada,
         "status": c.status, "motivo": c.motivo, "site analisado": c.url_final, "como chegou ao site": c.origem_do_site,
         "segmento": f"{a.segmento} - {NOMES_SEGMENTO[a.segmento]}" if medido else "",
         "potencial": a.potencial if medido else None, "risco": a.risco if medido else None, "verificado %": a.confianca,

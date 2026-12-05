@@ -3,7 +3,7 @@ import pandas as pd
 from fastapi.testclient import TestClient
 
 from app.api import app
-from app.entrada import ler_urls
+from app.entrada import ler_linhas, ler_urls
 from app.pipeline import analisar
 from scripts.lote import rodar, salvar
 
@@ -12,6 +12,24 @@ def test_leitura_das_urls():
     assert ler_urls("a.csv", "nome;url\nA;htps://a.com.br\nB;@b\n".encode()) == ["htps://a.com.br", "@b"]
     assert ler_urls("a.txt", "url\nLoja, a melhor - a.com.br\n".encode()) == ["Loja, a melhor - a.com.br"]
     assert ler_urls("a.csv", "a.com.br\nb.com.br\n".encode("latin-1")) == ["a.com.br", "b.com.br"]
+
+
+def test_linha_vazia_sai_com_o_id():
+    planilha = "id,url_bruta\n1,a.com.br\n2,\n\n4,@b\n\n\n".encode()
+    assert ler_linhas("urls.csv", planilha) == [("1", "a.com.br"), ("2", ""), ("3", ""), ("4", "@b")]
+    assert ler_urls("urls.csv", planilha) == ["a.com.br", "@b"]
+    sem_id = "url\na.com.br\n\nb.com.br\n".encode()
+    assert ler_linhas("urls.csv", sem_id) == [("1", "a.com.br"), ("2", "b.com.br")]
+
+
+def test_lote_mantem_uma_linha_por_linha_da_planilha(loja, tmp_path):
+    planilha = f"id;url_bruta\n10;{loja}\n11;\n12;sem url\n".encode()
+    linhas = ler_linhas("urls.csv", planilha)
+    resultados = rodar([e for _, e in linhas], 2, False, lambda t: None, [i for i, _ in linhas])
+    assert [(r.id, r.coleta.status) for r in resultados] == [("10", "ok"), ("11", "invalida"), ("12", "invalida")]
+    salvar(resultados, tmp_path)
+    tabela = pd.read_csv(tmp_path / "raiox.csv", sep=";", dtype=str)
+    assert len(tabela) == len(linhas) and sorted(tabela["id"]) == ["10", "11", "12"]
 
 
 def test_pipeline_e_cache(loja):
