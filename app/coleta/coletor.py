@@ -4,11 +4,18 @@ from urllib.parse import urlsplit
 from ..modelos import Coleta
 from .acesso import abrir, baixar, diagnosticar, novo_cliente
 from .extracao import contar_produtos, extrair, juntar, preco_mediano
-from .limpeza import dominio_raiz, limpar
+from .limpeza import chave_parceiro, dominio_raiz, limpar
 from .social import site_do_perfil
 
 
 def coletar(entrada: str) -> Coleta:
+    coleta = _coletar(entrada)
+    # Só confia no destino quando a loja abriu: domínio que redireciona para outro dono fica com a chave da entrada.
+    coleta.chave_parceiro = chave_parceiro(coleta.alvo, coleta.url_final if coleta.status == "ok" else "")
+    return coleta
+
+
+def _coletar(entrada: str) -> Coleta:
     alvo = limpar(entrada)
     if alvo.tipo == "invalida":
         return Coleta(alvo=alvo, status="invalida", motivo="não encontrei um endereço na entrada")

@@ -146,6 +146,39 @@ def classificar(url: str) -> tuple[str, str, str]:
     return "site", "", ""
 
 
+def chave_parceiro(alvo: Alvo, url_final: str = "") -> str:
+    """Mesma chave para linhas do mesmo parceiro (A1.5).
+
+    Sem rede, só com a entrada limpa: serve para agrupar antes de analisar. Com `url_final` (site confirmado pela
+    coleta), usa o site, e o perfil que leva a ele cai na mesma chave do site.
+      site        -> domínio raiz:            www.loja.com.br/produto/1, LOJA.COM.BR/?utm=x -> loja.com.br
+      rede social -> rede:usuário:            instagram.com/Loja, @loja -> instagram:loja
+      agregador   -> domínio:usuário:         linktr.ee/loja -> linktr.ee:loja
+      marketplace -> domínio + loja no caminho, para vendedores diferentes não virarem um só
+      whatsapp    -> whatsapp:número
+    """
+    url = url_final or alvo.url
+    if not url:
+        return ""
+    partes = urlsplit(url)
+    host = (partes.hostname or "").removeprefix("www.")
+    tipo, rede, usuario = classificar(url)
+    trechos = [t.lower() for t in partes.path.split("/") if t]
+    if tipo == "whatsapp":
+        numero = re.sub(r"\D", "", partes.path) or re.sub(r"\D", "", dict(parse_qsl(partes.query)).get("phone", ""))
+        return f"whatsapp:{numero}" if numero else f"whatsapp:{host}{partes.path.lower()}"
+    if tipo == "rede_social":
+        return f"{rede}:{usuario.lower()}" if usuario else f"{host}/{'/'.join(trechos)}".rstrip("/")
+    if tipo == "agregador":
+        return f"{host}:{usuario.lower()}" if usuario else host
+    if re.fullmatch(r"[\d.]+", host) or ":" in host:  # IP: não há domínio raiz
+        return host
+    raiz = dominio_raiz(host)
+    if tipo == "marketplace" and trechos:
+        return f"{raiz}/{'/'.join(trechos[:2])}"
+    return raiz
+
+
 def limpar(entrada: str) -> Alvo:
     texto, notas = _preparar(entrada or "")
     alvo = Alvo(entrada=entrada or "", limpezas=notas)

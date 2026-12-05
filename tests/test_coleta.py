@@ -122,6 +122,40 @@ def test_perfil_sem_bio_e_candidato_bloqueado(monkeypatch):
     assert any(a.startswith("candidato pelo nome bloqueia") and "oboticario.com.br" in a for a in avisos)
 
 
+@pytest.mark.parametrize("grupo", [
+    # a mesma loja escrita de jeitos diferentes; na planilha: ids 15 e 87, 3 e 88, 11 e 90, 39 e 89
+    ["https://www.insiderstore.com.br/", "INSIDERSTORE.COM.BR/?utm_source=ig", "www.insiderstore.com.br/produto/123",
+     "atendimento@insiderstore.com.br", "http://insiderstore.com.br"],
+    ["https://www.kabum.com.br/", "KABUM.COM.BR/?utm_source=google&utm_medium=cpc"],
+    ["https://www.netshoes.com.br/", "netshoes.com.br/"],
+    ["www.petz.com.br", "https://www.petz.com.br/cachorro/racao"],
+    ["instagram.com/LojaX", "@lojax", "https://www.instagram.com/lojax/?igsh=1"],
+    ["https://www.electrolux.com.br/feminino/novidades", "loja.electrolux.com.br"],
+])
+def test_chave_parceiro_igual_para_variacoes(grupo):
+    from app.coleta import chave_da_entrada
+    assert len({chave_da_entrada(e) for e in grupo}) == 1, {e: chave_da_entrada(e) for e in grupo}
+
+
+def test_chave_parceiro_separa_e_usa_site_confirmado():
+    from app.coleta import chave_da_entrada
+    from app.coleta.limpeza import chave_parceiro
+    assert chave_da_entrada("www.insiderstore.com.br") == "insiderstore.com.br"
+    assert chave_da_entrada("@sallve") == "instagram:sallve"
+    assert chave_parceiro(limpar("@sallve"), "https://www.sallve.com.br/") == chave_da_entrada("sallve.com.br")
+    assert chave_da_entrada("https://wa.me/5551999999999") == "whatsapp:5551999999999"
+    assert chave_da_entrada("linktr.ee/LojaX") == "linktr.ee:lojax"
+    vendedores = {chave_da_entrada(u) for u in ("https://www.mercadolivre.com.br/loja/a", "https://www.mercadolivre.com.br/loja/b")}
+    assert len(vendedores) == 2
+    assert chave_da_entrada("instagram.com/magazineluiza") != chave_da_entrada("magazineluiza.com.br")  # sem prova, não junta
+    assert chave_da_entrada("sem endereço") == ""
+
+
+def test_coleta_preenche_chave(loja):
+    assert coletar(f"{loja}/?utm_source=x").chave_parceiro == "127.0.0.1"
+    assert coletar("https://nao-existe.invalid/produto/1").chave_parceiro == "nao-existe.invalid"
+
+
 def test_quebrada_bloqueada_e_endereco_interno(loja, monkeypatch):
     assert coletar("https://nao-existe.invalid").status == "quebrada"
     assert coletar(f"{loja}/bloqueada").status == "bloqueada"

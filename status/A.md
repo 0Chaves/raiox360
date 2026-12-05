@@ -1,6 +1,6 @@
 # Status A · Marks
 
-Atualizado: 05/12, A1.2 concluído
+Atualizado: 05/12, A1.2 e A1.5 concluídos
 
 ## Recado para o Alexandre (C)
 
@@ -17,6 +17,16 @@ Atualizado: 05/12, A1.2 concluído
 3. **Os 2 perfis de Instagram (Magalu e Boticário) seguem "sem_site"**, mas o motivo agora diz qual é o site provável e
    que ele bloqueia robôs, então a ligação não pôde ser confirmada. No navegador, a bio do Magalu leva a WhatsApp
    (wa.link) e a do Boticário a um encurtador (curt.link).
+
+4. **A1.5 pronto: `chave_parceiro` liberada para o C1.3.** Dois jeitos de usar:
+   - **Antes de analisar (sem rede):** `from app.coleta import chave_da_entrada`; `chave_da_entrada(url_bruta)`.
+     Nas 100 dá 4 grupos: kabum (ids 3, 88), netshoes (11, 90), insiderstore (15, 87), petz (39, 89).
+   - **Depois da coleta:** `raio.coleta.chave_parceiro`, que usa o site confirmado. Junta também o perfil ao site:
+     sallve (28, 86), porque o @sallve levou ao sallve.com.br. Total: 5 grupos, 95 chaves, nenhuma vazia.
+   - Formato: site = domínio raiz (`insiderstore.com.br`); perfil sem site = `instagram:usuario`; agregador =
+     `linktr.ee:usuario`; marketplace = domínio + loja no caminho; WhatsApp = `whatsapp:numero`.
+   - Domínio que redireciona para outro dono fica com a chave da entrada, não a do destino.
+   - Perfil sem site confirmado não junta com o site (instagram:magazineluiza ≠ magazineluiza.com.br): sem prova.
 
 ## Feito
 
