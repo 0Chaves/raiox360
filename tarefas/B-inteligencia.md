@@ -12,12 +12,12 @@
 ## Etapa 0 · Preparar (até 10:15)
 
 - [x] **B0.1** Clonar, rodar os testes e configurar `git config user.name` e `user.email` do Daniel.
-- [ ] **B0.2** (bloqueado: a chave colada no `.env` é da Anthropic, não da OpenAI; falta a chave da OpenAI do time) Chave OpenAI do time só no `.env`: `LLM_PROVIDER=openai`, `RAIOX_BUSCA=openai`. Rodar `python -m scripts.testar_llm "Nome de loja"`. Ajustar `OPENAI_MODEL` se o padrão não existir. Pronto quando: IA e busca respondem com fontes reais.
+- [x] **B0.2** Chave Anthropic do time só no `.env`: `LLM_PROVIDER=anthropic`, `RAIOX_BUSCA=anthropic` (a OpenAI saiu do produto). Rodar `python -m scripts.testar_llm "Nome de loja"`. Ajustar `ANTHROPIC_MODEL` se o padrão não existir. Pronto quando: IA e busca respondem com fontes reais.
 - [ ] **B0.3** (bloqueado: o Daniel pergunta ao mentor) Perguntar o limite de uso da chave e se a busca na web está liberada.
 
 ## Etapa 1 · As 100 rodando (10:15 a 11:15)
 
-- [ ] **B1.1** Proteger o limite: guardar a resposta da busca de reputação por consulta. Hoje todo o cache zera a cada mudança no código. (`app/db.py` é compartilhado: avisar.)
+- [x] **B1.1** Proteger o limite: guardar a resposta da busca de reputação por consulta. Hoje todo o cache zera a cada mudança no código. (`app/db.py` é compartilhado: avisar.)
 - [ ] **B1.2** Medir 5 leads (tempo e uso da chave) e estimar as 100. Pronto quando: estimativa em `status/B.md` antes do lote com IA.
 - [x] **B1.3** Trocar `conhecimento/produtos_appmax.json` pelos 10 produtos oficiais (kit, pág. 22), cada um com os sinais que o ligam à loja.
 - [ ] **B1.4** Política de risco (kit, págs. 23 e 24): proibidos, restritos e zona cinzenta em `conhecimento/`, preenchendo `alertas_politica` com trecho e endereço. Veículos: zona cinzenta. Pronto quando: há teste de acerto e de falso positivo.

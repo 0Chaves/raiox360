@@ -50,11 +50,13 @@ No GitHub, as caixinhas também aparecem em cada arquivo de `tarefas/`.
 5. Pitch ensaiado (10 pontos): reservar o tempo, não deixar para o fim.
 6. Interface bonita: o kit diz que não é necessária.
 
-## Chave da OpenAI
+## Chave da Anthropic
 
-- Uma por time, com limite. Fica só no `.env` de quem precisa; nunca no Git nem em chat público.
+- Uma por time, com limite. Fica só no `.env` de quem precisa; nunca no Git nem em chat público. O kit fala em OpenAI, mas a
+  chave que recebemos é da Anthropic: o produto usa só ela (`LLM_PROVIDER=anthropic` e `RAIOX_BUSCA=anthropic`).
 - Medir 5 leads antes de rodar as 100 (B1.2). A e C desenvolvem sem chave (`LLM_PROVIDER=simulado`).
-- Hoje, qualquer mudança no código zera o cache do raio-x. Resolver a busca primeiro (B1.1) e rodar o lote com IA poucas vezes.
+- Mudar o código ainda zera o cache do raio-x, mas a resposta da busca paga fica guardada por consulta, por 24 h (B1.1). Há teto
+  de 20 buscas pagas por rodada (`RAIOX_BUSCA_MAX`). Rodar o lote com IA poucas vezes.
 - Evitar `--sem-cache` no lote.
 
 ## Perguntas para o mentor

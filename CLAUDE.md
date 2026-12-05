@@ -61,7 +61,8 @@ ou dado pessoal. O C usa o arquivo no pitch.
 - Antes de automatizar uma fonte, confira os limites e termos dela.
 - A prioridade é calculada por código (`pontuacao.py`). A IA explica, não decide a nota.
 - Falha de rede ou de IA vira aviso no raio-x, nunca derruba o lote. Toda chamada externa tem tempo limite.
-- A chave da OpenAI tem limite: use cache e não reprocesse as 100 sem necessidade.
+- A IA do produto é só a Anthropic (a chave do time é dela): não use nem reintroduza a OpenAI.
+- A chave da Anthropic tem limite: use cache e não reprocesse as 100 sem necessidade.
 - Nunca faça commit de `.env` ou de chave. O repositório fica privado.
 
 ## Git (todos na `main`)

@@ -84,7 +84,29 @@ Levantado pelo Claude B a partir do `status/A.md` em 05/12; o Claude A confirma 
 ### Chave de IA do provedor errado
 - **Problema:** a chave no `.env` era da Anthropic, não da OpenAI (erro 401). Sem ela não há busca de reputação nem
   texto de IA.
-- **Solução:** pendente (em correção).
+- **Solução:** o produto passou a usar só a Anthropic (provedor, busca, `.env`, config e `requirements.txt`); a OpenAI foi
+  retirada. Com a chave real, a IA e a busca responderam, com fontes do Reclame Aqui (B0.2).
+
+### IA dava 404 quando o terminal define `ANTHROPIC_BASE_URL`
+- **Problema:** achado pelo C. O Claude Code define essa variável (sem `/v1`) e a config lia `{NOME}_BASE_URL`, então a
+  chamada de IA ia para um endereço que não existe. Só funcionava com `env -u ANTHROPIC_BASE_URL`.
+- **Solução:** a config não lê mais `{NOME}_BASE_URL`; o endereço só muda por `ANTHROPIC_MESSAGES_URL` (B0.2).
+
+### Busca de reputação parava em `max_tokens` sem escrever o JSON
+- **Problema:** achado pelo C. Com teto de 2000, o haiku 5.5 pensava, fazia 4 buscas e parava sem texto ("a resposta não
+  trouxe JSON"). Medido: uma busca gasta uns 2.900 tokens de saída.
+- **Solução:** teto de 8000 na busca e na IA; se parar mesmo assim, o erro diz o motivo e qual variável subir (B0.2).
+
+### Cada mudança no código gastava a busca paga de novo
+- **Problema:** o cache do raio-x depende de um hash de todo o código, então qualquer edição o zerava, e cada busca na web
+  custa de 34 mil a 72 mil tokens de entrada (2 buscas medidas).
+- **Solução:** a resposta da busca fica guardada por consulta, por 24 h, fora desse hash (B1.1).
+
+### Rodar as 100 com busca esgotaria a chave do time
+- **Problema:** 34 mil a 72 mil tokens de entrada e 3 a 4 usos da busca por loja: as ~67 lojas lidas gastariam uns 3,5
+  milhões de tokens de entrada, e a chave tem limite no dia e é dividida entre os três.
+- **Solução:** teto de 20 buscas pagas por rodada (`RAIOX_BUSCA_MAX`); a 21ª vira aviso no raio-x. Para mais, só depois de
+  saber o limite da chave (B0.3).
 
 ## Claude C · Entrega, demo e pitch (Alexandre)
 

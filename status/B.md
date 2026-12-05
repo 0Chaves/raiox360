@@ -1,32 +1,50 @@
 # Status B · Daniel
 
-Atualizado: 05/12, B0.1 feito; B0.2 bloqueado (a chave colada no `.env` é da Anthropic, não da OpenAI)
+Atualizado: 05/12, o produto usa só a Anthropic (chave testada); B0.2 e B1.1 feitos (e o B2.4, pela sessão na nuvem)
 Feito:
-- B0.1: git configurado, `.venv` criado com o Python do Anaconda (3.14.6) com fastapi e openai, 53 testes passando.
-  Pull antes de commitar: 9 commits do A e do C, nenhum em arquivo do B, sem conflito.
-- `.env` do B pronto (`LLM_PROVIDER=openai`, `RAIOX_BUSCA=openai`). O `scripts.testar_llm` deu 401 da OpenAI porque a
-  chave colada não é de lá.
+- B0.1: git configurado, `.venv` criado com o Python do Anaconda (3.14.6), testes passando.
+- B0.2: a chave do time é da Anthropic, não da OpenAI (erro nosso). A OpenAI saiu do produto (config, código, `.env.example`,
+  `requirements.txt`, docs). IA e busca chamam a API Messages direto por HTTP (`app/llm.py`), sem SDK; só `LLM_PROVIDER=anthropic`
+  e `RAIOX_BUSCA=anthropic` existem. Testado com a chave real: a IA respondeu com `claude-haiku-5-5` e a busca voltou com fontes
+  reais do Reclame Aqui (Hering e Insider Store).
+  - **Alexandre: não precisa mais de `env -u ANTHROPIC_BASE_URL`.** A config não lê mais `{NOME}_BASE_URL`; o endereço só muda
+    por `ANTHROPIC_MESSAGES_URL`.
+  - **A busca que parava em `max_tokens` está corrigida:** o teto subiu para 8000 (o haiku 5.5 gasta uns 2.900 tokens de saída
+    pensando e buscando) e, se parar mesmo assim, o erro diz o motivo e como subir (`RAIOX_BUSCA_MAX_TOKENS`, `LLM_MAX_TOKENS`).
+  - Erros da IA dizem o motivo (código HTTP e tipo) e nunca trazem a chave; 429, 5xx e 529 tentam de novo até 3 vezes.
+- B1.1: a resposta paga da busca fica guardada por consulta (tabela `buscas`, 24 h, `RAIOX_BUSCA_VALIDADE_H`); mexer no código não
+  gasta a chave de novo. Erro, resposta sem fonte e JSON cortado não ficam guardados.
+- **Teto de buscas pagas por rodada: 20** (`RAIOX_BUSCA_MAX`, 0 tira). A de número 21 vira aviso "falha na busca de reputação" no
+  raio-x e não entra no cache dele. Serve para ninguém gastar a chave do time rodando as 100 sem querer.
+- Custo medido em 2 buscas (ainda não é o B1.2): 34 mil e 72 mil tokens de entrada, 1 mil a 3 mil de saída e 3 a 4 buscas na web
+  por loja. Estimativa preliminar para ~67 lojas lidas: uns 3,5 milhões de tokens de entrada e uns 250 usos da busca, fora a
+  narrativa. **Só rodar o lote inteiro com IA depois de o Daniel saber o limite da chave (B0.3).**
 - B1.3 e B2.1 (sessão na nuvem): catálogo com os 10 produtos oficiais e `fit` de 0 a 100 em todo lead analisável, com
   porquê e sinais; lead com sinal crítico fica com zero; a IA só escreve a abordagem. Conferido sem rede sobre o lote
   das 10:44. A outra sessão pula esses dois itens.
 - B2.4 e CNPJ de filial (sessão na nuvem): todo sinal, inclusive os do fit, tem fonte; usa as evidências do A quando
   existirem. Filial parada não barra sozinha: a solução consulta a matriz (estabelecimento 0001).
-Fazendo: nada em andamento. Próximo é B1.1 (guardar a busca de reputação por consulta), que mexe em `app/db.py`.
-Recebi do C: 44 de 70 lojas viraram Enterprise e muitas saem com potencial 100 e risco 5. Vou olhar na regra de
-squad e nos pesos (B2.2 e B3.1).
+Fazendo: nada em andamento. Próximo: B2.3 (lentes Comercial e Suporte); B1.4 e B2.2 ficam com a sessão na nuvem.
+O B1.2 (medir 5 leads) espera o limite da chave.
+Recebi do C: 44 de 70 lojas viraram Enterprise e muitas saem com potencial 100 e risco 5. A regra de squad é o B2.2 (sessão
+na nuvem); os pesos eu confiro depois, no B3.1.
 Sessão na nuvem, fora do checklist: item não encontrado, sozinho, não leva mais uma loja a C nem D; vai para "revisar à
 mão" (4ed431c). Criada a regra de descobertas (`docs/descobertas.md`).
 Sessão na nuvem: próximos B1.4 e B2.2. A outra sessão pula esses dois.
 Preciso de (de quem):
 - Alexandre (C): rodar o lote de novo, já com fonte em todo sinal, consulta de matriz, `fit` (10 produtos oficiais) e a
-  regra nova de risco. 12 linhas saem de C ou D para R, e hoje a fila põe R depois de D: avaliar se continua assim.
+  regra nova de risco. 12 linhas saem de C ou D para R, e hoje a fila põe R depois de D: avaliar se continua assim. Com o
+  teto de 20 buscas, só as 20 primeiras lojas terão reputação; para mais, `RAIOX_BUSCA_MAX` no `.env`, mas combine antes
+  com o Daniel (a chave tem limite).
 - Marks (A): no A2.3, o B lê as evidências cujo `campo` começa com: plataforma, catalogo, preco, pagamento, marketing,
   rede, contato, desconto, cnpj. Sem evidência, o sinal aponta a página lida.
-- Marks (A) e Alexandre (C): dar `git pull`, reler o `CLAUDE.md` (regra nova de descobertas) e conferir a própria seção
-  de `docs/descobertas.md`.
+- Marks (A) e Alexandre (C): dar `git pull`, reler o `CLAUDE.md` (regra de descobertas e IA só da Anthropic) e conferir a
+  própria seção de `docs/descobertas.md`. Não precisa instalar nada: do `requirements.txt` só saiu o `openai`.
 - Marks (A): em `extracao.PAGAMENTOS`, o padrão " pix" também casa com "pixel" (Meta Pixel). Usar a palavra inteira.
-- Daniel: a chave da OpenAI do time no `.env` (B0.2). Se o time só tiver a da Anthropic, decidir se o produto usa
-  ela (`LLM_PROVIDER=anthropic` e `RAIOX_BUSCA=anthropic`).
 - Daniel: perguntar ao mentor o limite de uso da chave e se a busca na web está liberada (B0.3).
 Mudei em arquivo compartilhado: `CLAUDE.md`, seção Git (puxar antes de commitar e conferir conflitos) e seção nova
 Descobertas; arquivo novo `docs/descobertas.md`; `app/modelos.py` ganhou `Enriquecimento.matriz` (padrão vazio).
+Também mudei em arquivo compartilhado (avisar o Marks e o Alexandre): `app/config.py` (só a Anthropic; sem `BUSCA_URLS` nem
+`{NOME}_BASE_URL`), `app/db.py` (tabela nova `buscas` e duas funções, só acrescenta), `requirements.txt` (sem `openai`),
+`.env.example` (só Anthropic e os dois ajustes da busca), `CLAUDE.md` (linha da chave), `docs/PLANO.md` e `docs/ANALISE_KIT.md`
+(texto da chave). Arquivo novo meu: `tests/test_llm.py`.

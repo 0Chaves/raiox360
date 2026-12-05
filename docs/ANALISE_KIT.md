@@ -9,7 +9,8 @@ Fonte: [Kit dos participantes](Kit_dos_participantes_Raio-X_360.pdf). Situação
 2. **Os dois desafios valem 25 pontos** e estavam só parcialmente cobertos.
 3. **O portfólio oficial tem 10 produtos.** Nosso catálogo saiu do site público e precisa ser trocado.
 4. **"Análise feita à mão não vale."** Saiu o plano B de reputação preenchida à mão.
-5. **Há uma chave OpenAI por time, com limite no dia.** Reprocessar as 100 sem cuidado pode esgotá-la.
+5. **Há uma chave de IA por time, com limite no dia.** O kit fala em OpenAI, mas a que recebemos é da Anthropic, e o produto
+   usa só ela. Reprocessar as 100 sem cuidado pode esgotá-la.
 6. **Código até 14:30; pitch de 10 minutos com 3 URLs novas** processadas sem mexer no código.
 
 ## Entregas obrigatórias (pág. 10)

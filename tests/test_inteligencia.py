@@ -1,11 +1,16 @@
 """Testes do módulo B."""
 import json
+import threading
+import time
+from datetime import datetime, timedelta
 from types import SimpleNamespace
 
 import httpx
 import pytest
+from sqlalchemy import delete, select
+from sqlalchemy.orm import Session
 
-from app import config, llm
+from app import config, db, llm, pipeline
 from app.coleta import coletar
 from app.coleta.extracao import cnpj_valido
 from app.inteligencia import avaliar, enriquecer, provas, reputacao
@@ -231,22 +236,205 @@ def test_ia_fora_do_ar_cai_nas_regras(loja, monkeypatch):
 
 ACHADO = '{"verificada": true, "nota": 6.4, "respondidas_pct": 50, "resumo": "mista", "fontes": []}'
 FONTE = "https://exemplo.invalid/reclamacoes"
-RESPOSTAS = {
-    "anthropic": lambda f: {"content": [{"type": "web_search_tool_result", "content": [{"url": u} for u in f]}, {"type": "text", "text": ACHADO}]},
-    "openai": lambda f: {"output": [{"type": "message", "content": [{"type": "output_text", "text": ACHADO, "annotations": [{"url": u} for u in f]}]}]},
-    "gemini": lambda f: {"candidates": [{"content": {"parts": [{"text": ACHADO}]}, "groundingMetadata": {"groundingChunks": [{"web": {"uri": u}} for u in f]}}]},
-}
 
 
-@pytest.mark.parametrize("provedor", list(RESPOSTAS))
-def test_busca_de_reputacao_com_resposta_simulada(provedor, monkeypatch):
-    fontes = [FONTE]
+def resposta_da_busca(fontes):
+    """O que a API Messages devolve com a ferramenta web_search: os resultados da busca e, no fim, o texto da IA."""
+    return {"content": [{"type": "web_search_tool_result", "content": [{"url": u} for u in fontes]}, {"type": "text", "text": ACHADO}]}
+
+
+@pytest.fixture(autouse=True)
+def busca_guardada_limpa(monkeypatch):
+    """Cada teste começa sem busca guardada, sem contagem e sem teto: o banco e o processo são um só para a sessão inteira."""
+    with Session(db.engine) as sessao:
+        sessao.execute(delete(db.BuscaGuardada))
+        sessao.commit()
+    reputacao._contagem.update(chamadas=0, do_cache=0)
+    monkeypatch.setenv("RAIOX_BUSCA_MAX", "0")
+
+
+def busca_simulada(monkeypatch, fontes=None):
+    """Troca a rede da busca (Anthropic) por uma resposta simulada. Devolve as chamadas feitas e os ajustes do teste."""
+    chamadas, ajustes = [], {"status": 200, "atraso": 0.0, "fontes": [FONTE] if fontes is None else fontes}
     original = httpx.Client
-    transporte = httpx.MockTransport(lambda pedido: httpx.Response(200, json=RESPOSTAS[provedor](fontes)))
-    monkeypatch.setattr(reputacao.httpx, "Client", lambda **opcoes: original(transport=transporte))
-    monkeypatch.setattr(config, "BUSCA", provedor)
-    monkeypatch.setenv(f"{provedor.upper()}_API_KEY", "chave-falsa")
+
+    def responder(pedido):
+        chamadas.append(pedido)
+        time.sleep(ajustes["atraso"])
+        if ajustes["status"] != 200:
+            return httpx.Response(ajustes["status"], json={})
+        return httpx.Response(200, json=ajustes.get("resposta") or resposta_da_busca(ajustes["fontes"]))
+
+    transporte = httpx.MockTransport(responder)
+
+    class Simulado:  # o httpx de verdade, menos o Client: a coleta e as outras fontes não são afetadas
+        Client = staticmethod(lambda **opcoes: original(transport=transporte))
+
+        def __getattr__(self, nome):
+            return getattr(httpx, nome)
+
+    monkeypatch.setattr(llm, "httpx", Simulado())
+    monkeypatch.setattr(llm, "_dormir", lambda segundos: None)
+    monkeypatch.setattr(config, "BUSCA", "anthropic")
+    monkeypatch.setenv("ANTHROPIC_API_KEY", "chave-falsa")
+    return chamadas, ajustes
+
+
+def test_busca_de_reputacao_com_resposta_simulada(monkeypatch):
+    _, ajustes = busca_simulada(monkeypatch)
     achado = reputacao.pesquisar("Loja", "loja.com.br", None)
     assert (achado.verificada, achado.nota, achado.fontes) == (True, 6.4, [FONTE])
-    fontes.clear()  # a IA "respondeu" sem consultar nada
+    ajustes["fontes"].clear()  # a IA "respondeu" sem consultar nada
+    monkeypatch.setenv("RAIOX_BUSCA_VALIDADE_H", "0")  # a primeira resposta ficou guardada: manda perguntar de novo
     assert not reputacao.pesquisar("Loja", "loja.com.br", None).verificada
+
+
+def test_pedido_da_busca_leva_a_ferramenta_de_busca_e_a_chave(monkeypatch):
+    chamadas, _ = busca_simulada(monkeypatch)
+    reputacao.pesquisar("Loja", "loja.com.br", None)
+    pedido, corpo = chamadas[0], json.loads(chamadas[0].content)
+    assert pedido.headers["x-api-key"] == "chave-falsa" and pedido.headers["anthropic-version"] == "2023-06-01"
+    assert corpo["model"] == config.modelo_de("anthropic")
+    assert corpo["tools"][0]["name"] == "web_search" and corpo["tools"][0]["type"].startswith("web_search")
+    assert "Loja" in corpo["messages"][0]["content"] and "loja.com.br" in corpo["messages"][0]["content"]
+
+
+def test_valor_antigo_em_raiox_busca_avisa_em_vez_de_calar(monkeypatch):
+    monkeypatch.setattr(config, "BUSCA", "openai")  # .env de antes da troca para a Anthropic
+    resumo = reputacao.pesquisar("Loja", "loja.com.br", None).resumo
+    assert "RAIOX_BUSCA=openai" in resumo and "anthropic" in resumo
+    monkeypatch.setattr(config, "BUSCA", "nenhuma")
+    assert reputacao.pesquisar("Loja", "loja.com.br", None).resumo == "Busca de reputação desligada."
+
+
+def test_busca_repetida_sai_do_cache_e_nao_gasta_a_chave(monkeypatch):
+    chamadas, _ = busca_simulada(monkeypatch)
+    antes = reputacao.contagem()
+    primeira = reputacao.pesquisar("Loja Fictícia", "loja.com.br", None)
+    segunda = reputacao.pesquisar("  loja fictícia ", "LOJA.com.br", None)  # mesma pergunta, outra grafia
+    depois = reputacao.contagem()
+    assert primeira.verificada and segunda == primeira
+    assert len(chamadas) == 1
+    assert (depois["chamadas"] - antes["chamadas"], depois["do_cache"] - antes["do_cache"]) == (1, 1)
+    reputacao.pesquisar("Outra Loja", "outra.com.br", None)  # outra pergunta é paga de novo
+    assert len(chamadas) == 2
+
+
+def test_teto_de_buscas_pagas_protege_a_chave(monkeypatch):
+    chamadas, _ = busca_simulada(monkeypatch)
+    monkeypatch.setenv("RAIOX_BUSCA_MAX", "2")
+    reputacao.pesquisar("Loja A", "a.com.br", None)
+    reputacao.pesquisar("Loja B", "b.com.br", None)
+    with pytest.raises(llm.ErroDeIA, match="RAIOX_BUSCA_MAX"):
+        reputacao.pesquisar("Loja C", "c.com.br", None)
+    assert len(chamadas) == 2  # a terceira nem saiu
+    assert reputacao.pesquisar("Loja A", "a.com.br", None).verificada  # o que já está guardado não conta
+    monkeypatch.setenv("RAIOX_BUSCA_MAX", "0")
+    assert reputacao.pesquisar("Loja C", "c.com.br", None).verificada  # 0 tira o teto
+    assert len(chamadas) == 3
+
+
+def test_teto_padrao_e_valor_ruim_no_env(monkeypatch):
+    monkeypatch.delenv("RAIOX_BUSCA_MAX")
+    assert reputacao.limite_de_buscas() == reputacao.TETO_PADRAO == 20
+    monkeypatch.setenv("RAIOX_BUSCA_MAX", "muitas")
+    assert reputacao.limite_de_buscas() == 20
+    monkeypatch.setenv("RAIOX_BUSCA_MAX", "-3")
+    assert reputacao.limite_de_buscas() == 20  # lixo no .env nunca tira o teto: só o 0, escrito de propósito
+    monkeypatch.setenv("RAIOX_BUSCA_MAX", "0")
+    assert reputacao.limite_de_buscas() == 0
+
+
+def test_erro_de_rede_nao_fica_guardado(monkeypatch):
+    chamadas, ajustes = busca_simulada(monkeypatch)
+    ajustes["status"] = 400
+    with pytest.raises(llm.ErroDeIA):
+        reputacao.pesquisar("Loja", "loja.com.br", None)
+    ajustes["status"] = 200
+    assert reputacao.pesquisar("Loja", "loja.com.br", None).verificada  # tentou de novo
+    assert reputacao.pesquisar("Loja", "loja.com.br", None).verificada  # agora saiu do cache
+    assert len(chamadas) == 2
+
+
+def test_busca_sobrecarregada_tenta_de_novo_e_nao_guarda_o_erro(monkeypatch):
+    chamadas, ajustes = busca_simulada(monkeypatch)
+    ajustes["status"] = 529
+    with pytest.raises(llm.ErroDeIA, match="529"):
+        reputacao.pesquisar("Loja", "loja.com.br", None)
+    assert len(chamadas) == llm.TENTATIVAS  # tentou três vezes antes de desistir
+    ajustes["status"] = 200
+    assert reputacao.pesquisar("Loja", "loja.com.br", None).verificada
+    assert len(chamadas) == llm.TENTATIVAS + 1  # o erro não ficou guardado
+
+
+def test_busca_que_para_no_teto_de_tokens_diz_o_motivo_e_nao_fica_guardada(monkeypatch):
+    chamadas, ajustes = busca_simulada(monkeypatch)
+    ajustes["resposta"] = {"stop_reason": "max_tokens", "content": [
+        {"type": "thinking", "thinking": "..."}, {"type": "web_search_tool_result", "content": [{"url": FONTE}]}]}
+    with pytest.raises(llm.ErroDeIA, match="RAIOX_BUSCA_MAX_TOKENS"):
+        reputacao.pesquisar("Loja", "loja.com.br", None)
+    assert json.loads(chamadas[0].content)["max_tokens"] >= 8000  # com 2000 o haiku 5.5 parava antes de escrever o JSON
+    ajustes["resposta"] = None
+    assert reputacao.pesquisar("Loja", "loja.com.br", None).verificada  # o erro não ficou guardado
+    assert len(chamadas) == 2
+
+
+def test_busca_que_bateu_no_teto_mas_escreveu_o_json_vale(monkeypatch):
+    _, ajustes = busca_simulada(monkeypatch)
+    ajustes["resposta"] = {**resposta_da_busca([FONTE]), "stop_reason": "max_tokens"}
+    assert reputacao.pesquisar("Loja", "loja.com.br", None).verificada
+
+
+def test_resposta_sem_fontes_nao_fica_guardada(monkeypatch):
+    chamadas, ajustes = busca_simulada(monkeypatch, fontes=[])
+    assert not reputacao.pesquisar("Loja", "loja.com.br", None).verificada
+    assert not reputacao.pesquisar("Loja", "loja.com.br", None).verificada
+    assert len(chamadas) == 2  # a IA não consultou nada: a próxima rodada pergunta de novo
+    ajustes["fontes"].append(FONTE)
+    assert reputacao.pesquisar("Loja", "loja.com.br", None).verificada
+    assert reputacao.pesquisar("Loja", "loja.com.br", None).verificada
+    assert len(chamadas) == 3
+
+
+def test_validade_zero_renova_a_busca(monkeypatch):
+    chamadas, _ = busca_simulada(monkeypatch)
+    reputacao.pesquisar("Loja", "loja.com.br", None)
+    monkeypatch.setenv("RAIOX_BUSCA_VALIDADE_H", "0")
+    reputacao.pesquisar("Loja", "loja.com.br", None)
+    assert len(chamadas) == 2  # 0 hora: não reaproveita nada
+    monkeypatch.delenv("RAIOX_BUSCA_VALIDADE_H")
+    reputacao.pesquisar("Loja", "loja.com.br", None)
+    assert len(chamadas) == 2  # a resposta renovada ficou guardada
+
+
+def test_busca_guardada_vence_depois_da_validade(monkeypatch):
+    chamadas, _ = busca_simulada(monkeypatch)
+    reputacao.pesquisar("Loja", "loja.com.br", None)
+    with Session(db.engine) as sessao:
+        for registro in sessao.scalars(select(db.BuscaGuardada)):
+            registro.criado_em = datetime.now() - timedelta(hours=reputacao.VALIDADE_PADRAO_H + 1)
+        sessao.commit()
+    reputacao.pesquisar("Loja", "loja.com.br", None)
+    assert len(chamadas) == 2
+
+
+def test_a_mesma_pergunta_ao_mesmo_tempo_gasta_uma_chamada(monkeypatch):
+    chamadas, ajustes = busca_simulada(monkeypatch)
+    ajustes["atraso"] = 0.4  # dá tempo de os outros fios chegarem enquanto o primeiro espera a resposta
+    resultados = []
+    fios = [threading.Thread(target=lambda: resultados.append(reputacao.pesquisar("Loja", "loja.com.br", None))) for _ in range(4)]
+    for fio in fios:
+        fio.start()
+    for fio in fios:
+        fio.join()
+    assert len(chamadas) == 1
+    assert len(resultados) == 4 and all(r.verificada for r in resultados)
+
+
+def test_busca_guardada_sobrevive_a_outra_versao_do_codigo(loja, monkeypatch):
+    chamadas, _ = busca_simulada(monkeypatch)
+    primeira = pipeline.analisar(loja, usar_cache=False)
+    monkeypatch.setattr(pipeline, "VERSAO", "outra-versao")  # o raio-x inteiro perde o cache, a busca paga não
+    segunda = pipeline.analisar(loja, usar_cache=False)
+    assert primeira.enriquecimento.reputacao.verificada and segunda.enriquecimento.reputacao.verificada
+    assert len(chamadas) == 1

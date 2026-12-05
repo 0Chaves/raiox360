@@ -4,7 +4,7 @@ import sys
 from pydantic import BaseModel
 
 from app import config, llm
-from app.inteligencia.reputacao import pesquisar
+from app.inteligencia.reputacao import contagem, limite_de_buscas, pesquisar, validade_horas
 
 
 class Ping(BaseModel):
@@ -17,7 +17,7 @@ def main() -> int:
     falhas = 0
     ativos = config.provedores_ativos()
     if not ativos:
-        print("Nenhum provedor de IA no .env (LLM_PROVIDER + chave). O sistema roda só com regras.")
+        print("Nenhuma IA no .env (LLM_PROVIDER=anthropic e ANTHROPIC_API_KEY). O sistema roda só com regras.")
         falhas = 1
     for p in ativos:
         print(f"== IA {p.nome} | {p.modelo}")
@@ -27,7 +27,7 @@ def main() -> int:
             falhas += 1
             print(f"  FALHOU: {type(erro).__name__}: {erro}")
             try:
-                print("  Modelos que a chave enxerga:", ", ".join(sorted(m.id for m in llm.cliente(p).models.list())[:60]))
+                print("  Modelos que a chave enxerga:", ", ".join(llm.modelos(p)[:60]))
             except Exception as outro:
                 print(f"  Também não listei os modelos: {outro}")
     print(f"== Busca de reputação: {config.BUSCA}")
@@ -37,6 +37,9 @@ def main() -> int:
         except Exception as erro:
             falhas += 1
             print(f"  FALHOU: {type(erro).__name__}: {erro}")
+        c = contagem()
+        print(f"  Busca paga: {c['chamadas']} (teto {limite_de_buscas() or 'sem limite'} por rodada) · do cache: {c['do_cache']} "
+              f"(guardada por {validade_horas():g} h; RAIOX_BUSCA_VALIDADE_H=0 renova)")
     return 1 if falhas else 0
 
 
