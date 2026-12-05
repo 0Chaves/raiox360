@@ -2,6 +2,35 @@
 
 Atualizado: 05/12 14:03, A4.2 pronto (lote final conferido)
 
+## A5.1: fala do Marks no pitch (2 min, números do lote final)
+
+1. **O problema (15 s):** "A planilha chega como na vida real: maiúsculas, rastreio de anúncio, página interna,
+   Instagram, encurtador, site fora do ar. Antes de analisar, é preciso saber qual é a loja."
+2. **Limpeza (25 s):** "30 formatos de entrada testados: rastreio, embrulho do Google, encurtador, até link de VPN.
+   No Instagram, sem login, lemos o perfil público: o @sallve levou ao sallve.com.br e foi marcado como o mesmo
+   parceiro de outra linha. São 5 parceiros repetidos nas 100."
+3. **Leitura com prova (25 s):** "Quando a loja abre, lemos até 5 páginas: o que vende, faixa de preço, plataforma,
+   pagamentos, CNPJ e políticas. Cada dado vem com o endereço e o trecho de onde saiu. 66 lojas lidas; 52 com CNPJ
+   conferido pelo dígito verificador."
+4. **Quando não dá (30 s):** "Toda linha diz o porquê: 11 quebradas (o id 22 redireciona para um site de outro dono),
+   20 bloqueadas. Proteção contra robôs a gente não força. A bloqueada vai para revisão humana e buscamos o que dá
+   sem tocar no site: a cópia arquivada no Wayback recuperou o CNPJ e o que vendem de 6 delas, como Centauro e Petz."
+5. **Fontes externas (20 s):** "As 7 fontes do kit, com os termos conferidos antes de automatizar. A lista do
+   Procon-SP achou 6 das 100 entre os sites a evitar (ids 91 a 96). Sem acesso permitido, sai 'não verificado' com o
+   link, nunca 'não consta'."
+6. **Fecho (5 s):** "Cada erro achado virou teste: 232 hoje."
+
+Perguntas prováveis:
+- **Por que não contornar o bloqueio?** É o site dizendo não. No produto real, o parceiro quer entrar na Appmax: no
+  onboarding ele libera o robô ou dá acesso ao catálogo da plataforma dele.
+- **Quanto confiam em cada fonte?** Alta: BrasilAPI, RDAP, Procon. Média: o site, que é a loja falando de si. Baixa:
+  a cópia do Wayback, de data passada, marcada assim.
+- **Onde a coleta erra?** Site montado em JavaScript (lê pouco); 20 lojas lidas sem CNPJ no HTML; nenhuma das lojas
+  lidas declara a própria nota em dados estruturados (22 usam Trustvox, Ebit...); o Cloudflare passou a recusar o
+  nosso IP depois de muitas rodadas, e o cache segurou 6 das 7.
+- **Com mais tempo?** Busca pelo nome, marketplaces onde a loja vende, DNS e certificado, dados abertos do
+  consumidor.gov.br.
+
 ## A4.2 pronto: lote final (commit 797898c, 13:57) conferido. Pode entregar.
 
 - **Estrutura ok:** 100 linhas, ids 1 a 100, `url_bruta` igual à entrada (só o 86 sai entre aspas), nenhum alerta

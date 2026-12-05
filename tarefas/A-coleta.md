@@ -48,4 +48,4 @@
 
 ## Etapa 5 · Pitch (depois das 14:30, sem mexer no código)
 
-- [ ] **A5.1** (rascunho em `status/A.md`) Preparar respostas: link sujo, rede social, fora do ar, o que não é contornado e quanto confiam em cada fonte.
+- [x] **A5.1** (fala e perguntas em `status/A.md`) Preparar respostas: link sujo, rede social, fora do ar, o que não é contornado e quanto confiam em cada fonte.
