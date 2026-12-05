@@ -11,7 +11,7 @@
 ## Etapa 0 · Preparar (até 10:15)
 
 - [x] **A0.1** Clonar, rodar os testes e configurar `git config user.name` e `user.email` do Marks. Pronto quando: testes passam na máquina.
-- [ ] **A0.2** (fazendo) Rodar `python -m scripts.analisar "URL"` em 3 lojas reais conhecidas. Pronto quando: sai o raio-x ou um motivo que faz sentido.
+- [x] **A0.2** Rodar `python -m scripts.analisar "URL"` em 3 lojas reais conhecidas. Pronto quando: sai o raio-x ou um motivo que faz sentido.
 
 ## Etapa 1 · As 100 rodando (10:15 a 11:15)
 
