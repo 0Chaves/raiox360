@@ -11,6 +11,7 @@ a próxima rodada tentar de novo. Mudar o PEDIDO abaixo troca a pergunta, então
 """
 import hashlib
 import json
+import re
 import logging
 import os
 import threading
@@ -149,6 +150,29 @@ def _conferir_prova(r: Reputacao, consultadas: list[str]) -> Reputacao:
     return conferida.model_copy(update={"alertas_autenticidade": autenticidade.alertas(conferida)})
 
 
+# sites onde reputação costuma morar: a URL vale sem citar a loja (a página já é de avaliação de alguém)
+HOSTS_DE_AVALIACAO = ("reclameaqui.com.br", "consumidor.gov.br", "trustpilot.com", "ebit.com.br", "procon", "google.com",
+                      "reviews.io", "play.google.com", "apps.apple.com", "instagram.com", "facebook.com", "youtube.com",
+                      "reddit.com", "x.com", "twitter.com", "tiktok.com", "linkedin.com", "glassdoor.com")
+
+
+def _so_da_loja(r: Reputacao, nome: str, site: str) -> Reputacao:
+    """Tira fonte, canal e exemplo de página que não é de avaliação e não cita a loja (B3.2: um raio-x da Liv Up trouxe uma
+    página de outra empresa). Sem nome nem site para comparar, não mexe."""
+    miudo = lambda t: re.sub(r"[^a-z0-9]", "", (t or "").lower())
+    rotulo = miudo((site or "").split("//")[-1].removeprefix("www.").split(".")[0])
+    fichas = {x for x in (rotulo, miudo(nome)) if len(x) >= 3}
+    if not fichas:
+        return r
+
+    def vale(url: str) -> bool:
+        host = (url.split("//")[-1].split("/")[0]).lower()
+        return any(h in host for h in HOSTS_DE_AVALIACAO) or any(f in miudo(url) for f in fichas)
+
+    return r.model_copy(update={"fontes": [u for u in r.fontes if vale(u)], "canais": [c for c in r.canais if vale(c.url)],
+                                "exemplos": [e for e in r.exemplos if vale(e.url)]})
+
+
 def _guardada(chave: str) -> Reputacao | None:
     """A busca já paga, lida de novo com o código de hoje. Qualquer problema na leitura vale como "não tenho"."""
     try:
@@ -186,11 +210,11 @@ def pesquisar(nome: str, site: str, empresa: Empresa | None) -> Reputacao:
     with _tranca(chave):
         if (guardada := _guardada(chave)) is not None:
             _contar("do_cache")
-            return guardada
+            return _so_da_loja(guardada, nome, site)
         pistas = (f" Site: {site}." if site else "") + (f" CNPJ: {empresa.cnpj} ({empresa.razao_social})." if empresa else "")
         _reservar_busca()
         texto, consultadas = BUSCAS[config.BUSCA](PEDIDO.format(nome=nome, pistas=pistas), chave_api, modelo)
         achado = _reputacao_de(texto, consultadas)
         if consultadas:  # resposta sem fontes não fica guardada: a próxima rodada pergunta de novo
             _guardar(chave, f"{nome} | {site} | {cnpj}", texto, consultadas)
-        return achado
+        return _so_da_loja(achado, nome, site)

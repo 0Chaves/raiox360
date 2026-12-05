@@ -36,7 +36,7 @@
 ## Etapa 3 · Qualidade e ao vivo (13:00 a 13:45)
 
 - [x] **B3.1** (gabarito de 14 lojas aprovado pelo Daniel; reavaliar depois do B2.2) Gabarito de 10 a 15 lojas julgadas pelo time (`dados/gabarito.csv`); rodar `scripts.avaliar` e ajustar pesos. Serve para calibrar, não entra na entrega.
-- [ ] **B3.2** Ler 10 raios-x inteiros. Pronto quando: nenhuma frase sem fato ou fonte por trás.
+- [ ] **B3.2** (bloqueado: chave da Anthropic no limite até 2027-01-01; falta reler a narrativa com o prompt novo) Ler 10 raios-x inteiros. Pronto quando: nenhuma frase sem fato ou fonte por trás.
 - [ ] **B3.3** Tempo ao vivo: 3 URLs em paralelo em menos de 90 s, com IA e busca (ajustar limite de tempo e tentativas).
 - [ ] **B3.4** Anotar na metodologia o que testou e descartou e onde a regra erra.
 

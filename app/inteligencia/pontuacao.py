@@ -249,7 +249,7 @@ def voz_do_cliente(r: Reputacao) -> str:
     if r.resolvidas_pct is not None:
         partes.append(f"{r.resolvidas_pct:.0f}% resolvidas")
     if r.temas_negativos:
-        partes.append("reclamam de " + ", ".join(r.temas_negativos[:3]))
+        partes.append("reclamam de " + ", ".join(t[:1].lower() + t[1:] for t in r.temas_negativos[:3]))
     return "; ".join(partes + ([r.resumo] if r.resumo else [])) or "Há fontes, mas sem números."
 
 

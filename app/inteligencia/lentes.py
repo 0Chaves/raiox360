@@ -82,6 +82,10 @@ def comercial(c: Coleta, e: Enriquecimento) -> Comercial:
                      presenca_digital=presenca)
 
 
+def _minuscula(t: str) -> str:
+    return t[:1].lower() + t[1:]
+
+
 def pontos_de_atencao(c: Coleta, e: Enriquecimento, digital: bool, risco: int) -> list[str]:
     """O que o Suporte precisa saber: integração, volume de pedidos, cliente final e dúvidas que vão chegar."""
     if c.status != "ok":
@@ -114,7 +118,7 @@ def pontos_de_atencao(c: Coleta, e: Enriquecimento, digital: bool, risco: int) -
         p.append("Trocas e devoluções: política não encontrada no site; sem regra clara, reembolso e estorno viram chamado.")
     r = e.reputacao
     if r.verificada and r.temas_negativos:
-        p.append("Clientes da loja reclamam de " + ", ".join(r.temas_negativos[:3]) + ": o mesmo tema chegará ao nosso suporte.")
+        p.append("Clientes da loja reclamam de " + ", ".join(_minuscula(t) for t in r.temas_negativos[:3]) + ": o mesmo tema chegará ao nosso suporte.")
     if risco >= 50:
         p.append("Risco alto: esperar pedidos em análise e contestação (chargeback) nas primeiras semanas.")
     return p

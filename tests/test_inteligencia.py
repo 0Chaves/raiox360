@@ -301,7 +301,7 @@ def test_ia_fora_do_ar_cai_nas_regras(loja, monkeypatch):
 
 
 ACHADO = '{"verificada": true, "nota": 6.4, "respondidas_pct": 50, "resumo": "mista", "fontes": []}'
-FONTE = "https://exemplo.invalid/reclamacoes"
+FONTE = "https://exemplo.invalid/loja/reclamacoes"
 
 
 def resposta_da_busca(fontes):
@@ -691,3 +691,27 @@ def test_dominio_antigo_reduz_o_risco_e_pode_ser_desligado(monkeypatch):
     assert sinal(Enriquecimento(dominio=Dominio(dominio="x.com.br", registrado_em="2020-01-01", idade_dias=1000))) == []
     monkeypatch.setattr(pontuacao, "PESO_DOMINIO_ANTIGO", 0)
     assert sinal(antigo) == []
+
+
+def test_so_da_loja_tira_pagina_de_outra_empresa():
+    from app.inteligencia.reputacao import _so_da_loja
+    from app.modelos import Reputacao
+    r = Reputacao.model_validate({
+        "verificada": True,
+        "fontes": ["https://www.reclameaqui.com.br/empresa/renner/", "https://app.dealroom.co/companies/lucco_fit",
+                   "https://www.livup.com.br/sobre"],
+        "exemplos": [{"texto": "x", "sentimento": "negativo", "data": "2026-01-01", "url": "https://app.dealroom.co/companies/lucco_fit"}],
+    })
+    f = _so_da_loja(r, "Liv Up", "https://www.livup.com.br")
+    assert f.fontes == ["https://www.reclameaqui.com.br/empresa/renner/", "https://www.livup.com.br/sobre"]
+    assert f.exemplos == []
+    assert _so_da_loja(r, "", "").fontes == r.fontes  # sem o que comparar, não mexe
+
+
+def test_ramo_visado_nao_confunde_bolsa_camera_bag_com_camera():
+    import json
+    import re
+    from app.config import RAIZ
+    padrao = json.loads((RAIZ / "conhecimento" / "produtos_appmax.json").read_text(encoding="utf-8"))["ramos"]["visado"]["padrao"]
+    assert not re.search(padrao, "bolsa camera bag brand")
+    assert re.search(padrao, "câmera digital")

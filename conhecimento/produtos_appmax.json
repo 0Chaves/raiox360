@@ -12,7 +12,7 @@
   },
   "visado": {
    "rotulo": "visado para fraude e revenda",
-   "padrao": "(?<!\\w)(?:celular(?:es)?|smartphones?|iphone|(?<!com[eé]rcio )eletr[oô]nic[oa]s?|eletrodom[eé]stic\\w*|(?<!treinamento em )inform[aá]tica|notebooks?|computador\\w*|games?|consoles?|c[aâ]meras?|drones?|rel[oó]gios?|pneus?|joias?|joalheria)(?!\\w)"
+   "padrao": "(?<!\\w)(?:celular(?:es)?|smartphones?|iphone|(?<!com[eé]rcio )eletr[oô]nic[oa]s?|eletrodom[eé]stic\\w*|(?<!treinamento em )inform[aá]tica|notebooks?|computador\\w*|games?|consoles?|(?<!bolsa )(?<!mochila )c[aâ]meras?(?! bag)|drones?|rel[oó]gios?|pneus?|joias?|joalheria)(?!\\w)"
   }
  },
  "produtos": [

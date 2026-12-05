@@ -247,6 +247,19 @@ Levantado pelo Claude B a partir do `status/A.md` em 05/12; o Claude A confirma 
   pagas da rodada acabou antes. Simulando reputação boa, 7 delas saem de R para A.
 - **Solução:** pendente (decisão 1c em `docs/DECISOES.md`).
 
+### Leitura de 9 raios-x: frase sem fato por trás, fonte de outra empresa e "câmera" em bolsa
+- **Problema:** lendo 9 raios-x do lote salvo e a reputação real de Liv Up e Electrolux (B3.2): (1) a IA escreveu o que sabe da
+  marca por fora, sem fato recebido: "logística própria" (Americanas), "A marca é conhecida" e "marketplace" (KaBuM!), "DPO
+  nomeado" (Colcci), "Avenida Paulista" (Amaro), nenhum achado no texto lido; (2) a lista de fontes da reputação da Liv Up trouxe
+  uma página de outra empresa (dealroom, "lucco_fit"); (3) o ramo "visado para fraude" casou "câmera" em "bolsa camera bag" e
+  deu Antifraude para a Colcci; (4) os temas de queixa entravam no meio da frase com maiúscula ("reclamam de Produtos
+  comprados..."); (5) com a reputação cheia de queixa de comida azeda e estorno, o "Confiável" da Liv Up, escrito por regra,
+  só lista os sinais do site e diz "Sim, pelo que foi verificado".
+- **Solução:** (1) o prompt da narrativa agora exige fato recebido por trás de cada frase e proíbe o que se sabe da marca por
+  fora; **ainda não conferido com a IA, porque a chave bateu o limite (ver status/B.md)**; (2) `_so_da_loja` tira fonte, canal e
+  exemplo de página que não é de avaliação e não cita a loja; (3) o padrão do ramo não casa mais "bolsa/mochila camera bag";
+  (4) temas em minúscula; (5) pendente: o "Confiável" por regra deveria citar a reputação ruim.
+
 ## Claude C · Entrega, demo e pitch (Alexandre)
 
 Levantado pelo Claude B a partir do `status/C.md` em 05/12; o Claude C confirma e completa.
