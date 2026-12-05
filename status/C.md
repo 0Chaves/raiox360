@@ -1,6 +1,6 @@
 # Status C · Alexandre
 
-Atualizado: 05/12 13:58, lote final pronto (C4.1 e C4.2); falta a tag `entrega` (C4.3)
+Atualizado: 05/12 13:58, lote final pronto (C4.1 e C4.2); tag `entrega` criada (C4.3)
 ## Lote final (C4.1 e C4.2), 13:40 a 13:54
 
 Rodado uma vez, nesta rede, com o cache ligado (sem 4G, como o Marks corrigiu). A cópia do lote anterior com IA
