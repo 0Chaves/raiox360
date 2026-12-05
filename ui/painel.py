@@ -14,7 +14,7 @@ from app.modelos import NOMES_SEGMENTO, RaioX
 from app.pipeline import analisar
 from app.relatorio import PRIORIDADES, alerta_de_risco, evidencias, lente_comercial, linha, lugar_na_fila, nome_da_loja, ordenar
 from scripts.lote import rodar
-from ui import criterios
+from ui import criterios, glossario
 
 st.set_page_config(page_title="RaioX360", layout="wide")
 st.title("RaioX360: raio-x de leads")
@@ -212,7 +212,7 @@ def lugar_texto(lugar: dict) -> str:
     return texto
 
 
-ao_vivo, uma, varias, regras = st.tabs(["Ao vivo", "Uma loja", "Lote", "Critérios"])
+ao_vivo, uma, varias, regras, termos = st.tabs(["Ao vivo", "Uma loja", "Lote", "Critérios", "Glossário"])
 with ao_vivo:
     base = fila_das_100()
     st.caption(f"Cole até 10 entradas, uma por linha. Cada uma é comparada com a fila do último lote ({len(base)} linhas)."
@@ -314,3 +314,15 @@ with regras:
         st.dataframe(pd.DataFrame(criterios.no_lote(base_regras)), hide_index=True)
     else:
         st.caption("Sem lote das 100 em saida/: rode o lote para ver quantas lojas tiveram cada sinal.")
+
+with termos:
+    st.markdown("**Glossário.** O que é cada métrica e cada dado da tela e da planilha, e de onde ele vem.")
+    procura = st.text_input("Procurar um termo", placeholder="por exemplo: verificado, CNPJ, fit")
+    for grupo in glossario.GRUPOS:
+        if verbetes := glossario.tabela(grupo, procura):
+            with st.expander(f"{grupo} ({len(verbetes)})", expanded=bool(procura.strip())):
+                for v in verbetes:
+                    st.markdown(f"**{seguro(v['termo'])}**: {seguro(v['o que é'])}  \n"
+                                f"<small>De onde vem: {seguro(v['de onde vem'])}</small>", unsafe_allow_html=True)
+    if not glossario.tabela(busca=procura):
+        st.caption("Nenhum termo encontrado.")
