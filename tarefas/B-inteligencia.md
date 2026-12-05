@@ -11,9 +11,9 @@
 
 ## Etapa 0 · Preparar (até 10:15)
 
-- [ ] **B0.1** Clonar, rodar os testes e configurar `git config user.name` e `user.email` do Daniel.
-- [ ] **B0.2** Chave OpenAI do time só no `.env`: `LLM_PROVIDER=openai`, `RAIOX_BUSCA=openai`. Rodar `python -m scripts.testar_llm "Nome de loja"`. Ajustar `OPENAI_MODEL` se o padrão não existir. Pronto quando: IA e busca respondem com fontes reais.
-- [ ] **B0.3** Perguntar o limite de uso da chave e se a busca na web está liberada.
+- [x] **B0.1** Clonar, rodar os testes e configurar `git config user.name` e `user.email` do Daniel.
+- [ ] **B0.2** (bloqueado: a chave colada no `.env` é da Anthropic, não da OpenAI; falta a chave da OpenAI do time) Chave OpenAI do time só no `.env`: `LLM_PROVIDER=openai`, `RAIOX_BUSCA=openai`. Rodar `python -m scripts.testar_llm "Nome de loja"`. Ajustar `OPENAI_MODEL` se o padrão não existir. Pronto quando: IA e busca respondem com fontes reais.
+- [ ] **B0.3** (bloqueado: o Daniel pergunta ao mentor) Perguntar o limite de uso da chave e se a busca na web está liberada.
 
 ## Etapa 1 · As 100 rodando (10:15 a 11:15)
 
