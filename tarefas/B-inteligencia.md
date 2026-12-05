@@ -20,7 +20,7 @@
 - [x] **B1.1** Proteger o limite: guardar a resposta da busca de reputação por consulta. Hoje todo o cache zera a cada mudança no código. (`app/db.py` é compartilhado: avisar.)
 - [ ] **B1.2** Medir 5 leads (tempo e uso da chave) e estimar as 100. Pronto quando: estimativa em `status/B.md` antes do lote com IA.
 - [x] **B1.3** Trocar `conhecimento/produtos_appmax.json` pelos 10 produtos oficiais (kit, pág. 22), cada um com os sinais que o ligam à loja.
-- [ ] **B1.4** (fazendo: sessão na nuvem) Política de risco (kit, págs. 23 e 24): proibidos, restritos e zona cinzenta em `conhecimento/`, preenchendo `alertas_politica` com trecho e endereço. Veículos: zona cinzenta. Pronto quando: há teste de acerto e de falso positivo.
+- [x] **B1.4** Política de risco (kit, págs. 23 e 24): proibidos, restritos e zona cinzenta em `conhecimento/`, preenchendo `alertas_politica` com trecho e endereço. Veículos: zona cinzenta. Pronto quando: há teste de acerto e de falso positivo.
 
 ## Etapa 2 · O que o kit exige (11:15 a 13:00)
 

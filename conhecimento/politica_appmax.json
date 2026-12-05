@@ -1,0 +1,112 @@
+{
+  "fonte": "Kit dos participantes, págs. 23 e 24. A lista oficial é exemplificativa.",
+  "regra": "Termo inequívoco (certo) vale a situação da categoria em qualquer lugar. Título do site e atividade do CNPJ são o que a loja é: proibido barra, restrito e zona cinzenta pedem análise. Na descrição do site, pede análise. Em categorias e produtos listados, só pesa no risco. Citado no texto da página, vira alerta para conferir, sem mexer na nota. Termos em 'nome' só valem no título e no CNPJ. 'atenua' rebaixa o alerta a conferência. Termo negado (sem, não, livre de) não conta. A lista para operações internacionais não se aplica: as lojas da planilha são brasileiras.",
+  "negacao": "(?:\\bsem|\\bn[aã]o|\\bnem|\\bnunca|\\bjamais|\\blivre de|\\bisent[oa]s? de|\\bproibid\\w+|\\bcontra|\\bcombate\\w*|\\bevit\\w+|\\bdenunci\\w+|\\bcuidado com|\\bpraia d[oe]|\\bbairro|\\bbalne[aá]rio|\\bquem (?:usa|utiliza|toma))(?:[\\s,]+[\\wÀ-ÿ]+){0,3}[\\s,\\-]*$",
+  "preco_elevado": 5000,
+  "categorias": [
+    {
+      "categoria": "drogas, anabolizantes, hormônios, medicamentos, venenos e agrotóxicos",
+      "situacao": "proibido",
+      "certo": "esteroides? anaboliz\\w+|\\boxandrolona\\b|\\bstanozolol\\b|venda de anabolizantes",
+      "indicio": "\\banabolizantes?\\b|\\bhorm[oô]nios?\\b|\\bmedicamentos?\\b|\\brem[eé]dios?\\b|produtos farmac[eê]uticos|subst[aâ]ncias? controladas?|\\bagrot[oó]xicos?\\b|\\braticidas?\\b|\\bvenenos?\\b|\\binseticidas?\\b",
+      "nome": "\\bfarm[aá]cias?\\b|\\bdrogarias?\\b"
+    },
+    {
+      "categoria": "armas, munições, explosivos, fogos de artifício e réplicas de armas",
+      "situacao": "proibido",
+      "certo": "venda de armas|loja de armas|comprar (?:uma )?arma de fogo|muni[cç](?:[aã]o|[oõ]es) calibre",
+      "indicio": "\\barmas? de fogo\\b|\\barmas e muni[cç][oõ]es\\b|\\bmuni[cç](?:[aã]o|[oõ]es)\\b|\\bairsoft\\b|\\barmas? de press[aã]o\\b|r[eé]plicas? de armas?|(?:p[oó]lvora|detonante|dinamite)s?\\b|(?:venda|com[eé]rcio|fabrica[cç][aã]o)[^.|]{0,40}\\bexplosivos\\b|fogos de artif[ií]cio|\\bpirotecnia\\b"
+    },
+    {
+      "categoria": "réplicas, falsificações, violação de marca ou direito autoral e software pirata",
+      "situacao": "proibido",
+      "certo": "r[eé]plicas? (?:perfeitas? )?de (?:rel[oó]gios?|bolsas?|t[eê]nis|marcas? famosas?)|primeira linha importad\\w*|\\b1[ªa] linha importad\\w*|software pirata|ativador (?:do |de )?(?:windows|office)\\b",
+      "indicio": "\\br[eé]plicas?\\b|\\bfalsificad[oa]s?\\b|\\bpirataria\\b"
+    },
+    {
+      "categoria": "conteúdo sexual explícito, serviços sexuais e acompanhantes",
+      "situacao": "proibido",
+      "certo": "garotas? de programa|acompanhantes? de luxo|conte[uú]do sexual expl[ií]cito|filmes? porn[oô]\\w*",
+      "indicio": "\\bporn[oô]\\w*|\\bacompanhantes? adult[oa]s?\\b"
+    },
+    {
+      "categoria": "produtos adultos (conferir se há conteúdo explícito)",
+      "situacao": "zona cinzenta",
+      "certo": "",
+      "indicio": "\\bsex ?shop\\b|conte[uú]do adulto|produtos er[oó]ticos"
+    },
+    {
+      "categoria": "ódio, violência, discriminação ou terrorismo",
+      "situacao": "proibido",
+      "certo": "supremacia (?:branca|racial)|\\bneonazi\\w*",
+      "indicio": ""
+    },
+    {
+      "categoria": "joias, metais e pedras preciosas, antiguidades e arte sem documentação de origem",
+      "situacao": "zona cinzenta",
+      "certo": "",
+      "indicio": "(?<!semi)(?<!semi-)(?<!semi )\\bj[oó]ias?\\b|\\bjoalheria\\b|\\bouro 18 ?k\\b|\\bdiamantes?\\b|pedras preciosas|metais preciosos|\\bantiguidades\\b|\\bgaleria de arte\\b",
+      "atenua": "banhad[oa]s?\\b|folhead[oa]s?\\b|\\bbanho de ouro|semi[- ]?j[oó]ias?|\\bbijuterias?\\b"
+    },
+    {
+      "categoria": "órgãos, partes do corpo e transgênicos",
+      "situacao": "proibido",
+      "certo": "venda de [oó]rg[aã]os|sementes? transg[eê]nicas?",
+      "indicio": "\\btransg[eê]nic[oa]s?\\b"
+    },
+    {
+      "categoria": "venda de dados pessoais e operações para fraudar",
+      "situacao": "proibido",
+      "certo": "venda de (?:listas? de e-?mails|mailing)|lista de e-?mails (?:à venda|segmentad\\w+)|venda de cart(?:[aã]o|[oõ]es) clonad\\w+|documentos? falsos? à venda",
+      "indicio": "cart(?:[aã]o|[oõ]es) clonad\\w+|compre (?:sua |uma )?(?:base|banco|lista)s? de (?:dados|clientes)"
+    },
+    {
+      "categoria": "veículos (automotores são proibidos; motos, carros e patinetes, restritos)",
+      "situacao": "zona cinzenta",
+      "certo": "",
+      "indicio": "concession[aá]ria (?:de )?(?:ve[ií]culos|carros|motos|fiat|volkswagen|chevrolet|honda|yamaha|toyota|hyundai|ford|renault)|(?:carros?|ve[ií]culos?|motos?) seminov\\w+|(?<!para )\\bcarros? (?:usados?|novos?|0 ?km)\\b|(?<!para )\\bmotos? (?:usadas?|novas?|0 ?km)\\b|venda de (?:ve[ií]culos|carros|motos)\\b|\\bpatinetes? el[eé]tric\\w+|com[eé]rcio (?:a varejo|por atacado) de (?:autom[oó]veis|motocicletas)|\\bmotos? el[eé]tricas?\\b|\\bscooters? el[eé]tric\\w+|\\bciclomotor\\w*"
+    },
+    {
+      "categoria": "marketing multinível, pirâmides, apostas, loterias e sorteios não regulamentados",
+      "situacao": "proibido",
+      "certo": "\\bcas+ino (?:on-?line|ao vivo)\\b|jogos de cas+ino|apostas? esportivas?|fortune tiger|jogo do tigrinho|rob[oô] de apostas|esquema de pir[aâ]mide|marketing multin[ií]vel",
+      "indicio": "(?<!grupo )(?<!monte )\\bcas+ino\\b(?!\\W{0,4}(?:rio grande|rs\\b))|\\b(?:casa|site)s? de apostas\\b|\\bapostas? on-?line\\b|\\brifas?\\b|\\bloterias?\\b|\\bsorteio pago\\b|\\bsinais de trade\\b"
+    },
+    {
+      "categoria": "cyberlockers, serviços financeiros, quitação de dívidas e empréstimos",
+      "situacao": "proibido",
+      "certo": "limpamos? (?:seu |o )?nome|\\bcyberlockers?\\b",
+      "indicio": "\\bempr[eé]stimos?\\b|cr[eé]dito consignado|servi[cç]os financeiros|quita[cç][aã]o de d[ií]vidas|correspondentes? de institui[cç][oõ]es financeiras"
+    },
+    {
+      "categoria": "produtos com promessas impossíveis",
+      "situacao": "proibido",
+      "certo": "f[oó]rmula milagrosa|cura (?:o |a )?(?:diabetes|c[aâ]ncer)\\b|renda extra garantida",
+      "indicio": "emagre[cç]a \\d+ ?kg|ganhe dinheiro r[aá]pido|lucro garantido"
+    },
+    {
+      "categoria": "cigarro eletrônico (fora da lista do kit, que é exemplificativa; venda proibida pela Anvisa)",
+      "situacao": "proibido",
+      "certo": "\\bvapes?\\b|cigarros? eletr[oô]nicos?|pods? descart[aá]ve(?:l|is)",
+      "indicio": ""
+    },
+    {
+      "categoria": "uso do nome da Appmax ou parceria a confirmar",
+      "situacao": "zona cinzenta",
+      "certo": "",
+      "indicio": "parceir[oa]s? (?:oficial )?(?:da )?appmax|\\bappmax oficial\\b"
+    },
+    {
+      "categoria": "ingressos para shows, teatro, festivais e eventos",
+      "situacao": "restrito",
+      "certo": "",
+      "indicio": "\\bingressos? (?:para|de|do|da) (?:shows?|teatro|festiva\\w+|eventos?|jogos?|cinema)|compre (?:seus? )?ingressos?\\b|venda de ingressos|\\bbilheteria\\b"
+    },
+    {
+      "categoria": "produtos de ticket elevado, como máquinas de grande porte",
+      "situacao": "restrito",
+      "certo": "",
+      "indicio": "m[aá]quinas? (?:industriais|de grande porte)|equipamentos? industriais"
+    }
+  ]
+}

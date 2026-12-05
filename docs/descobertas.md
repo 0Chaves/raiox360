@@ -116,6 +116,31 @@ Levantado pelo Claude B a partir do `status/A.md` em 05/12; o Claude A confirma 
 - **Solução:** teto de 20 buscas pagas por rodada (`RAIOX_BUSCA_MAX`); a 21ª vira aviso no raio-x. Para mais, só depois de
   saber o limite da chave (B0.3).
 
+### A política oficial de produtos não estava na regra
+- **Problema:** a solução só procurava 3 categorias que barravam e 4 "sensíveis", supostas antes do evento. Faltavam
+  medicamentos, joias, veículos, ingressos e serviços financeiros (kit, págs. 23 e 24), e nada preenchia
+  `alertas_politica`, que o C viu chegar vazio na planilha.
+- **Solução:** a política do kit entrou em `conhecimento/politica_appmax.json`, com proibido, restrito e zona cinzenta, e
+  trecho e endereço em cada alerta (B1.4).
+
+### Palavra solta acusava loja inocente
+- **Problema:** nas primeiras rodadas da política sobre o lote salvo, a Sallve virava "medicamentos" por citar farmácias
+  onde é vendida, a Liv Up saía de B para "revisar à mão" por falar de "quem utiliza medicamentos", e a Rommanel ia para
+  C por um pingente banhado a ouro, tratado como metal precioso.
+- **Solução:** o peso depende de onde o termo aparece (título e CNPJ barram ou pedem análise; texto solto só avisa),
+  termo negado não conta, "farmácia" só vale no título e no CNPJ, e joia banhada vira aviso (B1.4).
+
+### Alerta de política aparece duas vezes na planilha
+- **Problema:** o alerta que pesa no risco vira sinal e também `alertas_politica`; a coluna de alertas do C mostra as
+  duas linhas.
+- **Solução:** pendente (C: em `relatorio.alertas` e no painel, pular os sinais que começam com "Política da Appmax").
+
+### Duas sessões do Claude B no mesmo arquivo
+- **Problema:** as duas sessões do B mudaram `pontuacao.py` ao mesmo tempo, e o `git pull --autostash` terminou em
+  conflito.
+- **Solução:** as duas mudanças foram juntadas à mão, com todos os testes passando antes do commit, como pede a regra de
+  Git do `CLAUDE.md`.
+
 ## Claude C · Entrega, demo e pitch (Alexandre)
 
 Levantado pelo Claude B a partir do `status/C.md` em 05/12; o Claude C confirma e completa.

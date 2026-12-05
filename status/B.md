@@ -1,6 +1,6 @@
 # Status B · Daniel
 
-Atualizado: 05/12, o produto usa só a Anthropic (chave testada); B0.2 e B1.1 feitos (e o B2.4, pela sessão na nuvem)
+Atualizado: 05/12, B1.4 (política de risco) feito pela sessão na nuvem; o produto usa só a Anthropic
 Feito:
 - B0.1: git configurado, `.venv` criado com o Python do Anaconda (3.14.6), testes passando.
 - B0.2: a chave do time é da Anthropic, não da OpenAI (erro nosso). A OpenAI saiu do produto (config, código, `.env.example`,
@@ -32,26 +32,36 @@ Feito:
   ficam se o endereço é de uma página que a busca leu; tendência só vale com base e dois pontos datados, senão "sem dados".
   **Mudei o texto do pedido: as buscas guardadas (24 h) deixam de valer e a próxima rodada paga de novo. Ainda não testado com
   a chave real, só com respostas simuladas.**
+<<<<<<< Updated upstream
 - B2.6: `app/inteligencia/autenticidade.py` preenche `alertas_autenticidade` por código (a IA não decide): nota máxima (com
   amostra pequena ou grande), rajada de 3 elogios em 3 dias, texto repetido (85% parecido) e menos de 50% das reclamações
   respondidas, cada um com o número. Alerta não prova fraude: diz o que olhar à mão. Não mexe na nota.
 Fazendo: nada em andamento. Próximo: B2.7 (divergências) ou B2.8 (metodologia); B1.4 e B2.2 ficam com a sessão na nuvem. O B1.2
 (medir 5 leads) espera o limite da chave.
+=======
+- B1.4 (sessão na nuvem): política de produtos do kit (págs. 23 e 24) em `conhecimento/politica_appmax.json`;
+  `alertas_politica` agora vem preenchido, com situação, trecho e endereço; o peso depende de onde o termo aparece;
+  restrito ou zona cinzenta no que a loja diz ser vai para C. Conferido sem rede no lote das 11:21: 6 lojas com alerta,
+  nenhuma barrada, e só Vivara e Good Vibres mudam, de R para C.
+Fazendo: nada em andamento. Próximo: B2.6 (opinião real x falsa); B2.2 fica com a sessão na nuvem. O B1.2 (medir 5
+leads) espera o limite da chave.
+>>>>>>> Stashed changes
 Recebi do C: 44 de 70 lojas viraram Enterprise e muitas saem com potencial 100 e risco 5. A regra de squad é o B2.2 (sessão
 na nuvem); os pesos eu confiro depois, no B3.1.
 Sessão na nuvem, fora do checklist: item não encontrado, sozinho, não leva mais uma loja a C nem D; vai para "revisar à
 mão" (4ed431c). Criada a regra de descobertas (`docs/descobertas.md`).
-Sessão na nuvem: próximos B1.4 e B2.2. A outra sessão pula esses dois.
+Sessão na nuvem: próximo B2.2. A outra sessão pula esse.
 Preciso de (de quem):
 - Alexandre (C): rodar o lote de novo, já com fonte em todo sinal, consulta de matriz, `fit` (10 produtos oficiais) e a
   regra nova de risco. 12 linhas saem de C ou D para R, e hoje a fila põe R depois de D: avaliar se continua assim. Com o
   teto de 20 buscas, só as 20 primeiras lojas terão reputação; para mais, `RAIOX_BUSCA_MAX` no `.env`, mas combine antes
   com o Daniel (a chave tem limite).
+- Alexandre (C): com o B1.4, o alerta de política que pesa no risco aparece duas vezes na coluna de alertas. Em
+  `relatorio.alertas` e no painel, pular os sinais que começam com "Política da Appmax".
 - Marks (A): no A2.3, o B lê as evidências cujo `campo` começa com: plataforma, catalogo, preco, pagamento, marketing,
   rede, contato, desconto, cnpj. Sem evidência, o sinal aponta a página lida.
 - Marks (A) e Alexandre (C): dar `git pull`, reler o `CLAUDE.md` (regra de descobertas e IA só da Anthropic) e conferir a
   própria seção de `docs/descobertas.md`. Não precisa instalar nada: do `requirements.txt` só saiu o `openai`.
-- Marks (A): em `extracao.PAGAMENTOS`, o padrão " pix" também casa com "pixel" (Meta Pixel). Usar a palavra inteira.
 - Daniel: perguntar ao mentor o limite de uso da chave e se a busca na web está liberada (B0.3).
 Mudei em arquivo compartilhado: `CLAUDE.md`, seção Git (puxar antes de commitar e conferir conflitos) e seção nova
 Descobertas; arquivo novo `docs/descobertas.md`; `app/modelos.py` ganhou `Enriquecimento.matriz` (padrão vazio).

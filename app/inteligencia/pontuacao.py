@@ -6,6 +6,7 @@ import re
 from datetime import date
 
 from ..modelos import NOMES_SEGMENTO, Avaliacao, Coleta, Enriquecimento, Reputacao, Sinal
+from . import politica
 from .lentes import DIGITAIS, ENTERPRISE, PRONTAS, comercial, pontos_de_atencao
 from .produtos import ANUNCIOS, calcular_fit, recomendar
 from .provas import (endereco_cnpj, endereco_dominio, endereco_reputacao, empresa_vigente, filial_parada,
@@ -15,17 +16,9 @@ from .provas import (endereco_cnpj, endereco_dominio, endereco_reputacao, empres
 TETO_NAO_ACHADO = 25
 CORTE = f"Itens não encontrados pesam no máximo {TETO_NAO_ACHADO} juntos"
 REGRA = "regra do time: docs/metodologia/B-criterios-e-desafios.md"
-BARRADAS = {
-    "apostas e cassino": r"\bcassino\b|\bcasino\b|\bapostas? esportivas?\b|fortune tiger|jogo do tigrinho",
-    "cigarro eletrônico": r"\bvapes?\b|cigarro eletr[oô]nico|pod descart[aá]vel",
-    "armas e munição": r"\barmas? de fogo\b|\bmuni[cç][aã]o\b",
-}
-SENSIVEIS = {
-    "réplica ou falsificado": r"\br[eé]plicas?\b|primeira linha importad|\b1[ªa] linha\b",
-    "promessa de saúde": r"emagre[cç]a \d+ ?kg|f[oó]rmula milagrosa|cura (o |a )?diabetes|\banabolizante",
-    "ganho fácil": r"renda extra garantida|ganhe dinheiro r[aá]pido|sinais de trade|rob[oô] de apostas",
-    "conteúdo adulto": r"\bsex ?shop\b|conte[uú]do adulto",
-}
+# Política de produtos: o que pede uma pessoa, e quanto os indícios soltos (fora do título e do CNPJ) pesam juntos.
+ANALISE = "Política da Appmax pede análise"
+TETO_INDICIOS = 15
 VEREDITOS = {"A": "Sim, priorizar.", "B": "Sim, em escala e com pouco esforço.", "C": "Só depois de uma análise de risco.",
              "D": "Não agora.", "R": "Ainda não dá para decidir: revisar à mão."}
 QUEM = {"E": "Time Enterprise: executivo dedicado e especialista em integração.",
@@ -45,7 +38,7 @@ def eh_digital(c: Coleta) -> bool:
     return c.plataforma in DIGITAIS or len(c.sinais_digitais) >= 2
 
 
-def sinais(c: Coleta, e: Enriquecimento) -> list[Sinal]:
+def sinais(c: Coleta, e: Enriquecimento, achados: list[politica.Achado] | None = None) -> list[Sinal]:
     lista: list[Sinal] = []
 
     def anotar(eixo, descricao, peso, evidencia, critico=False, campo="", fonte=""):
@@ -143,13 +136,17 @@ def sinais(c: Coleta, e: Enriquecimento) -> list[Sinal]:
     if (c.maior_desconto or 0) >= 70:
         risco("Desconto agressivo", 15, f"{c.maior_desconto}% de desconto", campo="desconto")
 
-    texto = f"{c.titulo} {c.descricao} {c.texto}".lower()
-    for nome, padrao in BARRADAS.items():
-        if achado := re.search(padrao, texto):
-            risco(f"Categoria que costuma ser barrada: {nome}", 50, f"a página cita \"{achado.group(0)}\"", True)
-    for nome, padrao in SENSIVEIS.items():
-        if achado := re.search(padrao, texto):
-            risco(f"Categoria sensível: {nome}", 30, f"a página cita \"{achado.group(0)}\"")
+    soltos = 0
+    for achado in politica.examinar(c, e) if achados is None else achados:
+        if not achado.peso:  # só citado no texto: fica nos alertas de política, para conferir, sem mexer na nota
+            continue
+        alerta = achado.alerta
+        rotulo = ANALISE if achado.pede_analise else "Política da Appmax"
+        risco(f"{rotulo}, {alerta.situacao}: {alerta.categoria}", achado.peso, alerta.evidencia, achado.barra, fonte=alerta.fonte)
+        soltos += 0 if achado.barra or achado.pede_analise else achado.peso
+    if soltos > TETO_INDICIOS:
+        risco(f"Indícios soltos de política pesam no máximo {TETO_INDICIOS} juntos", TETO_INDICIOS - soltos,
+              f"somariam {soltos}", fonte=REGRA)
 
     r = e.reputacao
     if r.verificada:
@@ -175,7 +172,8 @@ def confianca(c: Coleta, e: Enriquecimento) -> int:
     return site + 25 * bool(e.empresa) + 25 * e.reputacao.verificada + 10 * bool(e.dominio)
 
 
-def prioridade(potencial: int, risco: int, verificado: int, status: str, critico: bool, incompleto: bool = False) -> str:
+def prioridade(potencial: int, risco: int, verificado: int, status: str, critico: bool, incompleto: bool = False,
+               analise: bool = False) -> str:
     """Regra do desafio: potencial baixo com risco baixo (B) vale mais que potencial alto com risco alto (C)."""
     if critico:
         return "D"
@@ -183,6 +181,8 @@ def prioridade(potencial: int, risco: int, verificado: int, status: str, critico
         return "R"
     if risco >= 50:
         return "C" if potencial >= 55 else "D"
+    if analise:  # restrito ou zona cinzenta no que a loja diz vender: o kit exige análise antes
+        return "C"
     if incompleto:  # só não é risco alto porque o que falta pode ter escapado: nem acusar, nem recomendar
         return "R"
     if potencial >= 55:
@@ -212,6 +212,8 @@ def pendencia(e: Enriquecimento, lista: list[Sinal], risco: int) -> str:
     """O que impede um sim ou um não e pede uma pessoa. Vazio quando a regra consegue decidir."""
     if matriz_pendente(e):
         return "o CNPJ do site é de uma filial não ativa e a matriz não foi conferida"
+    if any(s.descricao.startswith(ANALISE) for s in lista):
+        return "o que a loja vende pede análise pela política da Appmax"
     corte = -sum(s.peso for s in lista if s.descricao.startswith(CORTE))
     return "faltam itens básicos nas páginas lidas" if risco < 50 <= risco + corte else ""
 
@@ -250,7 +252,7 @@ def voz_do_cliente(r: Reputacao) -> str:
     return "; ".join(partes + ([r.resumo] if r.resumo else [])) or "Há fontes, mas sem números."
 
 
-def _trabalho(c: Coleta, seg: str, risco: int) -> str:
+def _trabalho(c: Coleta, seg: str, risco: int, politica_a_conferir: bool = False) -> str:
     itens, nivel = [], 0
     if c.plataforma in ENTERPRISE:
         itens.append(f"integração com {c.plataforma} pede time especializado")
@@ -275,6 +277,9 @@ def _trabalho(c: Coleta, seg: str, risco: int) -> str:
     if risco >= 50:
         itens.append("análise de risco antes de ativar")
         nivel += 1
+    if politica_a_conferir:
+        itens.append("conferir a política de produtos antes de ativar")
+        nivel += 1
     if c.status != "ok":
         itens.append("sem acesso ao site, confirmar o endereço")
         nivel += 1
@@ -282,7 +287,8 @@ def _trabalho(c: Coleta, seg: str, risco: int) -> str:
 
 
 def avaliar_por_regras(c: Coleta, e: Enriquecimento) -> Avaliacao:
-    lista = sinais(c, e)
+    achados = politica.examinar(c, e)
+    lista = sinais(c, e, achados)
     # Sem site lido e sem nenhum sinal, não há nota: base 20/15 pareceria medição.
     sem_dados = not e.empresa and (c.status in ("invalida", "quebrada", "erro") or (c.status != "ok" and not lista))
     nota = lambda base, eixo: 0 if sem_dados else max(0, min(100, base + sum(s.peso for s in lista if s.eixo == eixo)))
@@ -290,7 +296,8 @@ def avaliar_por_regras(c: Coleta, e: Enriquecimento) -> Avaliacao:
     critico = any(s.critico for s in lista)
     verificado = confianca(c, e)
     pendente = pendencia(e, lista, risco)
-    prio = prioridade(potencial, risco, verificado, c.status, critico, bool(pendente))
+    analise = any(s.descricao.startswith(ANALISE) for s in lista)
+    prio = prioridade(potencial, risco, verificado, c.status, critico, bool(pendente), analise)
     seg, motivo = segmento(c, e, potencial)
     principais = lambda eixo: [s.descricao.lower() for s in sorted(lista, key=lambda s: -s.peso) if s.eixo == eixo and s.peso > 0][:3]
     if c.status == "ok":
@@ -317,7 +324,8 @@ def avaliar_por_regras(c: Coleta, e: Enriquecimento) -> Avaliacao:
         segmento_motivo=motivo if not sem_dados else f"Sem dados: {NOMES_SEGMENTO[seg]} é só o padrão.",
         resumo=resumo, voz_do_cliente=voz_do_cliente(e.reputacao), vale_a_pena=vale,
         quem_cuida=QUEM[seg] if c.status == "ok" else "Ninguém ainda: primeiro confirmar o endereço e o acesso.",
-        trabalho=_trabalho(c, seg, risco), confiavel=confiavel,
+        trabalho=_trabalho(c, seg, risco, any(x.peso for x in achados) and not critico), confiavel=confiavel,
+        alertas_politica=[x.alerta for x in achados],
         produtos=recomendar(fit), fit=fit, sinais=lista, divergencias=divergencias(e),
         comercial=comercial(c, e), pontos_de_atencao=pontos_de_atencao(c, e, eh_digital(c), risco),
     )

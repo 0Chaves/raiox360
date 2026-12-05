@@ -17,8 +17,8 @@ produtos +8 / +15 / +25; ticket a partir de R$ 150 / 500 +7 / +12; anúncios +8 
 
 Risco começa em 15: CNPJ não ativo +60 (barra); empresa com menos de 1 / 2 anos +20 / +8; ativa há mais de 5 anos
 -10; sem CNPJ no site +20; MEI com catálogo enorme +8; domínio com menos de 6 meses / 1 ano +25 / +10; sem
-privacidade +8; sem troca +10; sem contato +10; sem HTTPS +15; desconto a partir de 70% +15; categoria barrada
-+50 (barra); categoria sensível +30; nota abaixo de 6 / 7,5 +25 / +10; boa e respondida -10; menos de 70%
+privacidade +8; sem troca +10; sem contato +10; sem HTTPS +15; desconto a partir de 70% +15; política de produtos
+(seção própria, abaixo); nota abaixo de 6 / 7,5 +25 / +10; boa e respondida -10; menos de 70%
 respondidas +15; quase só elogio +10; relato de golpe ou não entrega +20.
 
 O que a leitura não achou (CNPJ, privacidade, troca, contato) soma no máximo 25; o excesso sai num sinal à parte,
@@ -34,8 +34,33 @@ Vale também para cada sinal do fit.
 
 ## Prioridade e fila
 
-Sinal que barra: D. Site não lido: R. Risco a partir de 50: C se potencial a partir de 55, senão D. Risco abaixo
+Sinal que barra: D. Site não lido: R. Risco a partir de 50: C se potencial a partir de 55, senão D. Política de
+produtos pedindo análise, com risco abaixo de 50: C. Risco abaixo
 de 50 só por causa do teto dos itens não encontrados, ou com matriz de CNPJ por conferir: R, sem acusar e sem recomendar. Potencial a partir de 55: A se pelo menos 50% verificado, senão R. Demais: B se pelo menos 35% verificado, senão R.
+
+## Política de produtos (B1.4)
+
+Categorias e termos em `conhecimento/politica_appmax.json`, tirados do kit (págs. 23 e 24; a lista oficial é
+exemplificativa). Cada alerta leva a categoria, a situação, o trecho e o endereço. O peso depende de onde o termo
+aparece:
+
+| Onde aparece | Categoria proibida | Categoria restrita ou zona cinzenta |
+|---|---|---|
+| Título do site ou atividade do CNPJ | proibido: barra (D) e fit zero | alerta, +15 e análise (C) |
+| Descrição do site | zona cinzenta, +15 e análise (C) | alerta, +15 e análise (C) |
+| Categorias ou produtos listados | zona cinzenta, +10 | alerta, +10 |
+| Só no texto da página | zona cinzenta, a nota não muda | zona cinzenta, a nota não muda |
+
+Os indícios de categorias e produtos somam no máximo 15.
+
+- Termo inequívoco ("cassino on-line", "jogo do tigrinho", "cigarro eletrônico", "software pirata") vale a situação da
+  categoria em qualquer lugar.
+- Termo negado não conta: "sem anabolizantes", "livre de transgênicos", "não vendemos".
+- "Farmácia" e "drogaria" só valem no título e no CNPJ: uma marca citar onde é vendida não faz dela uma farmácia.
+- Joia banhada, folheada ou semijoia não é metal precioso: vira só aviso.
+- Veículos: zona cinzenta, porque o kit os lista nos proibidos e nos restritos.
+- Ticket elevado: preço típico a partir de R$ 5.000 é restrito. O corte é hipótese do time; o kit não dá número.
+- A lista para operações internacionais não se aplica: as lojas da planilha são brasileiras.
 
 ## Squad (B2.2)
 
@@ -79,8 +104,15 @@ JavaScript dá poucos sinais e notas baixas; reclamações só entram quando a b
 
 - Somar sem limite o que a coleta não achava: 12 das 15 linhas em C ou D do lote das 10:44 estavam lá só por isso,
   entre elas Electrolux, Vivara, Mobly e KaBuM!. Trocado pelo teto de 25 com envio para revisão à mão.
+- Pesar igual a palavra achada em qualquer lugar da página: a Sallve virava "medicamentos" por citar farmácias onde é
+  vendida, e pingente banhado a ouro virava metal precioso. Trocado pelo peso conforme o lugar, negação e atenuante.
 
 ## Onde a regra erra
 
 - Sem evidência guardada pela coleta, a fonte de um sinal do site é a página lida, não o trecho exato.
 - A conferência de matriz supõe que o estabelecimento 0001 é a matriz, o que é a regra, mas tem exceção.
+- A política é busca de termos no que foi lido: não vê o que está em imagem, não abre toda página de produto e não
+  confere a documentação de origem de joia ou arte.
+- Loja que vende joia banhada e também ouro maciço pode ficar só com o aviso.
+- Item de menu citado no texto ("Medicamentos" numa pet shop) aparece como aviso e não muda a nota: quem decide é a
+  pessoa.

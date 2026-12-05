@@ -197,6 +197,59 @@ def test_matriz_e_consultada_so_para_filial_parada(monkeypatch):
     assert sem.matriz is None and any("matriz" in aviso for aviso in sem.avisos)
 
 
+def _completa(empresa=None, **extra):
+    """Loja que, sem alerta de política, é prioridade A."""
+    campos = dict(plataforma="VTEX", produtos_estimados=5000, politicas=["privacidade", "troca e devolução"], emails=["a@x.com.br"],
+                  cnpjs=[MATRIZ], texto="Bem-vindo à loja." + " ." * 200)
+    campos.update(extra)
+    return avaliar_por_regras(_loja_de(**campos), Enriquecimento(empresa=empresa or _cnpj(MATRIZ, "ATIVA")))
+
+
+def test_politica_acerta_e_mostra_o_trecho_e_o_endereco():
+    assert _completa().prioridade == "A" and not _completa().alertas_politica
+    farmacia = _completa(titulo="Drogaria Fictícia")
+    alerta = farmacia.alertas_politica[0]
+    assert (alerta.situacao, farmacia.prioridade, farmacia.produtos) == ("proibido", "D", [])
+    assert "Drogaria" in alerta.evidencia and alerta.fonte == "https://x.com.br"
+    assert _completa(texto="O melhor cassino on-line." + " ." * 200).prioridade == "D"  # termo inequívoco vale no texto
+    armas = _completa(empresa=_cnpj(MATRIZ, "ATIVA").model_copy(update={"atividade": "Comércio varejista de armas e munições"}))
+    assert armas.prioridade == "D" and armas.alertas_politica[0].fonte.endswith(MATRIZ)
+    for titulo, situacao in (("Joalheria Aurora", "zona cinzenta"), ("Concessionária de veículos e seminovos", "zona cinzenta"),
+                             ("Compre ingressos para shows", "restrito")):
+        a = _completa(titulo=titulo)
+        assert [x.situacao for x in a.alertas_politica] == [situacao], titulo
+        assert a.prioridade == "C" and "política" in a.confiavel and a.produtos, titulo
+    caro = _completa(preco_mediano=12000)
+    assert [x.situacao for x in caro.alertas_politica] == ["restrito"] and caro.prioridade == "C"
+    declarado = _completa(descricao="O seu sex shop, com pacote discreto")
+    assert declarado.prioridade == "C" and declarado.alertas_politica[0].situacao == "zona cinzenta"
+    citado = _completa(texto="Menu: Serviços Financeiros. Medicamentos antipulgas." + " ." * 200)
+    assert len(citado.alertas_politica) == 2 and citado.prioridade == "A" and citado.risco == _completa().risco
+
+
+def test_politica_nao_acusa_a_toa():
+    limpa = _completa(titulo="Loja de suplementos", texto=(
+        "Whey sem anabolizantes, sem hormônios e livre de transgênicos. Produtos de primeira linha. Peças para carros novos. "
+        "Semijoias e semi-joias. Praia do Cassino, Rio Grande. Tarifa zero. As apostas da estação. Não vendemos cigarro eletrônico."
+        + " ." * 200))
+    assert limpa.alertas_politica == [] and limpa.prioridade == "A", limpa.alertas_politica
+    for titulo in ("iPhones seminovos", "Ofertas com preços explosivos", "Loja do Grupo Casino"):
+        assert _completa(titulo=titulo).alertas_politica == [], titulo
+    rodape = _completa(texto="Av. Atlântica, 100 - Cassino - Rio Grande/RS. Evite cartões clonados. Combate à pirataria. "
+                             "Encontre nas lojas e farmácias perto de você. Ideal para quem utiliza medicamentos." + " ." * 200)
+    assert rodape.alertas_politica == [], rodape.alertas_politica
+    banhada = _completa(titulo="Joias banhadas a ouro 18K | Loja Fictícia Joias")
+    assert [x.situacao for x in banhada.alertas_politica] == ["zona cinzenta"] and banhada.prioridade == "A"
+    pingente = _completa(produtos_amostra=["Pingente cruz banhado a ouro 18k"])
+    assert pingente.prioridade == "A" and pingente.risco == _completa().risco
+    geral = _completa(titulo="Loja de departamentos", categorias=["Patinete elétrico", "Medicamentos veterinários", "Fogos de artifício"],
+                      texto="Moda, casa, joias e empréstimo pessoal." + " ." * 200)
+    assert {x.situacao for x in geral.alertas_politica} == {"zona cinzenta"} and geral.prioridade == "A"
+    assert geral.risco < 50 and geral.risco == max(0, 15 + sum(s.peso for s in geral.sinais if s.eixo == "risco"))
+    quebrada = Coleta(alvo=Alvo(entrada="x.com.br", url="https://x.com.br", tipo="site"), status="quebrada", titulo="Cassino")
+    assert avaliar_por_regras(quebrada, Enriquecimento()).alertas_politica == []
+
+
 def test_reputacao_ruim_sobe_o_risco():
     c = Coleta(alvo=Alvo(entrada="x", url="https://x.com.br", tipo="site"), status="ok", url_final="https://x.com.br")
     boa = avaliar_por_regras(c, Enriquecimento())
