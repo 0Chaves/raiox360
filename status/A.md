@@ -26,6 +26,11 @@ está recusando o nosso IP às vezes), nada é acrescentado e o lote segue. Dani
 loja bloqueada; confira se a pontuação lida bem com isso. Busca pelo nome, marketplaces e DNS ficaram de fora (chave
 no limite e sem tempo).
 
+**Alexandre, preciso de 1 linha no `relatorio.py` para isso aparecer na planilha:** hoje `alertas()` (linha 108) só
+mostra checagem "consta", então a cópia do Wayback ("não verificado") só aparece na tela e no JSON. Na planilha só
+entram o CNPJ e a razão social. Sugestão: na coluna "comercial: o que vende" de loja bloqueada, usar o detalhe da
+checagem com `fonte == "Wayback Machine (cópia arquivada)"`, com o endereço dela como fonte.
+
 ## Decisão do time sobre as lojas bloqueadas (13:25)
 
 O mentor disse que há outras formas de buscar essas informações, mas, pelo tempo, ficamos só no que já existe: lote
