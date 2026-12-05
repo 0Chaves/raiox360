@@ -268,7 +268,10 @@ def limpar(entrada: str) -> Alvo:
         notas.append("extraí e padronizei o endereço")
     notas += _notas_de_ruido(achados[0])
     urls = list(dict.fromkeys(urls))
-    principal = next((u for u in urls if classificar(u)[0] in ("site", "marketplace")), urls[0])
+    sites = [u for u in urls if classificar(u)[0] in ("site", "marketplace")]
+    # Site de verdade antes de encurtador: "bit.ly/x loja.com.br" analisa a loja.
+    principal = next((u for u in sites if not pertence((urlsplit(u).hostname or "").removeprefix("www."), ENCURTADORES)),
+                     sites[0] if sites else urls[0])
     alternativas = [u for u in urls if u != principal]
     for _ in range(3):  # redirecionador dentro de redirecionador
         dentro = _embutidas(principal)
@@ -281,9 +284,20 @@ def limpar(entrada: str) -> Alvo:
             notas.append(f"desembrulhei o endereço que estava dentro de {partes.hostname}")
             principal = dentro[0]
         else:
+            if dentro and re.match(r"(?i)/+https?:", partes.path):
+                # Dois endereços colados ("loja.com.br/https://outra.com.br"): o primeiro é só o domínio.
+                principal = f"{partes.scheme}://{partes.netloc}"
             alternativas = dentro + alternativas
             break
     tipo, rede, usuario = classificar(principal)
     host = (urlsplit(principal).hostname or "").removeprefix("www.")
+    # Alternativa é outro endereço da MESMA loja (se o primeiro não abrir). Outro site na mesma entrada é outra loja:
+    # se virasse alternativa, o raio-x sairia com a entrada de uma e os dados da outra (magazineluiza + fastshop).
+    outras = [u for u in alternativas if not mesma_marca(host, urlsplit(u).hostname or "")
+              and classificar(u)[0] in ("site", "marketplace")]
+    if outras:
+        nomes = ", ".join(dict.fromkeys((urlsplit(u).hostname or "").removeprefix("www.") for u in outras))
+        notas.append(f"a entrada tem mais de um site ({nomes}): analisei só o primeiro; cole um por linha")
+        alternativas = [u for u in alternativas if u not in outras]
     return alvo.model_copy(update={"url": principal, "dominio": host, "tipo": tipo, "rede": rede, "usuario": usuario,
                                    "alternativas": [a for a in dict.fromkeys(alternativas) if a != principal][:4], "limpezas": notas})

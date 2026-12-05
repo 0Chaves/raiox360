@@ -162,6 +162,65 @@ def test_link_de_vpn_vira_a_loja(entrada, url):
     assert not any("empresa" in a or "zscaler" in a for a in alvo.alternativas)
 
 
+def test_dois_sites_na_mesma_entrada_nao_se_misturam():
+    """Visto na tela: Magalu bloqueou e a coleta caiu na Fast Shop, com o nome do Magalu."""
+    alvo = limpar("www.magazineluiza.com.br https://www.fastshop.com.br/")
+    assert alvo.url == "https://www.magazineluiza.com.br" and alvo.alternativas == []
+    assert any("mais de um site (fastshop.com.br)" in n for n in alvo.limpezas)
+    mesma = limpar("https://loja.com.br/produto ou loja.com.br")  # mesma loja: segue como alternativa
+    assert mesma.alternativas == ["https://loja.com.br"]
+    perfil = limpar("loja.com.br instagram.com/loja")  # perfil da loja não é "outro site"
+    assert not any("mais de um site" in n for n in perfil.limpezas)
+
+
+MAIS_DE_UM = "mais de um site"
+
+
+@pytest.mark.parametrize("entrada,tipo,url,alternativas,nota", [
+    # Dois sites na mesma entrada, com qualquer separador: só o primeiro, e a nota avisa
+    ("www.magazineluiza.com.br https://www.fastshop.com.br/", "site", "https://www.magazineluiza.com.br", [], MAIS_DE_UM),
+    ("www.magazineluiza.com.br, www.fastshop.com.br", "site", "https://www.magazineluiza.com.br", [], MAIS_DE_UM),
+    ("magazineluiza.com.br; fastshop.com.br", "site", "https://magazineluiza.com.br", [], MAIS_DE_UM),
+    ("magazineluiza.com.br | fastshop.com.br", "site", "https://magazineluiza.com.br", [], MAIS_DE_UM),
+    ("magazineluiza.com.br e fastshop.com.br", "site", "https://magazineluiza.com.br", [], MAIS_DE_UM),
+    ("magazineluiza.com.br / fastshop.com.br", "site", "https://magazineluiza.com.br", [], MAIS_DE_UM),
+    ("magazineluiza.com.br\nfastshop.com.br", "site", "https://magazineluiza.com.br", [], MAIS_DE_UM),
+    ("https://www.magazineluiza.com.br/https://www.fastshop.com.br/", "site", "https://www.magazineluiza.com.br", [], MAIS_DE_UM),
+    ("shopee.com.br/lojax mercadolivre.com.br/loja/lojax", "marketplace", "https://shopee.com.br/lojax", [], MAIS_DE_UM),
+    # Mesma loja: o segundo endereço vira alternativa, sem aviso
+    ("loja.com.br/produto?id=1 loja.com.br/outro", "site", "https://loja.com.br/produto?id=1", ["https://loja.com.br/outro"], ""),
+    ("hopelingerie.com.br hopeoficial.com.br", "site", "https://hopelingerie.com.br", ["https://hopeoficial.com.br"], ""),
+    # Site com perfil, WhatsApp ou encurtador: o site manda
+    ("loja.com.br instagram.com/loja", "site", "https://loja.com.br", ["https://instagram.com/loja"], ""),
+    ("instagram.com/loja loja.com.br", "site", "https://loja.com.br", ["https://instagram.com/loja"], ""),
+    ("@loja loja.com.br", "site", "https://loja.com.br", [], ""),
+    ("wa.me/5511999998888 loja.com.br", "site", "https://loja.com.br", ["https://wa.me/5511999998888"], ""),
+    ("bit.ly/abc123 loja.com.br", "site", "https://loja.com.br", [], MAIS_DE_UM),
+    # Só perfis, agregador
+    ("instagram.com/farmrio tiktok.com/@farmrio", "rede_social", "https://instagram.com/farmrio", ["https://tiktok.com/@farmrio"], ""),
+    ("linktr.ee/loja", "agregador", "https://linktr.ee/loja", [], ""),
+    # E-mail, pontuação e embalagem em volta
+    ("Contato: vendas@lojabacana.com.br", "site", "https://lojabacana.com.br", [], "e-mail"),
+    ("www.loja.com.br.", "site", "https://www.loja.com.br", [], ""),
+    ('"https://loja.com.br"', "site", "https://loja.com.br", [], ""),
+    ("<https://loja.com.br>", "site", "https://loja.com.br", [], ""),
+    ("https://loja.com.br,", "site", "https://loja.com.br", [], ""),
+    ("ftp://loja.com.br", "site", "https://loja.com.br", [], ""),
+    # Sem endereço que dê para analisar
+    ("contato@gmail.com", "invalida", "", [], ""),
+    ("(11) 99999-8888", "invalida", "", [], ""),
+    ("Loja do João, sem site", "invalida", "", [], ""),
+    ("javascript:alert(1)", "invalida", "", [], ""),
+    ("loja", "invalida", "", [], ""),
+    ("", "invalida", "", [], ""),
+])
+def test_bateria_de_entradas(entrada, tipo, url, alternativas, nota):
+    alvo = limpar(entrada)
+    assert (alvo.tipo, alvo.url, alvo.alternativas) == (tipo, url, alternativas)
+    notas = " | ".join(alvo.limpezas)
+    assert (nota in notas) if nota else (MAIS_DE_UM not in notas)
+
+
 def test_caminho_comum_nao_vira_vpn():
     assert limpar("https://loja.com.br/http-status/pagina").url == "https://loja.com.br/http-status/pagina"
     assert limpar("https://loja.com.br/produto,azul+grande").url == "https://loja.com.br/produto,azul+grande"

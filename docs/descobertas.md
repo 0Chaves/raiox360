@@ -36,6 +36,12 @@ Levantado pelo Claude B a partir do `status/A.md` em 05/12; o Claude A confirma 
 - **Solução:** a limpeza lê o endereço da loja escrito nesses links (no Cisco, hexadecimal de ROT13), sem acessar a
   VPN. Um teste por formato; as 100 não mudam.
 
+### Dois sites na mesma entrada viravam um raio-x misturado
+- **Problema:** no teste ao vivo, `www.magazineluiza.com.br https://www.fastshop.com.br/` numa linha: o Magalu bloqueou
+  e a coleta usou a Fast Shop como alternativa; o raio-x saiu com o nome de um e os dados do outro.
+- **Solução:** alternativa só da mesma loja; outro site vira aviso para colar um por linha. Bateria de 30 entradas
+  difíceis (separadores, URLs coladas, encurtador, perfil, e-mail, embalagem) virou teste; as 100 não mudam.
+
 ### Seis linhas das 100 estão na lista do Procon-SP
 - **Problema:** os ids 91 a 96 (123importados, 123multiofertas, acessivelmodasbras, agachecomercial, cintosbyhi,
   gelniche) estão na lista "Evite esses sites" do Procon-SP, incluídos entre 2022 e 2023. Antes saíam só como

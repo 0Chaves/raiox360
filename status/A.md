@@ -192,6 +192,17 @@ Também casa pelo CNPJ: se o CNPJ achado num site é o responsável por um site 
   Wayback, Procon-SP e Safe Browsing. Ninguém raspa o Reclame Aqui.
 - Anotado na metodologia (`docs/metodologia/A-fontes-e-coleta.md`).
 
+## Dois sites na mesma linha se misturavam (achado pelo Marks na tela)
+
+`www.magazineluiza.com.br https://www.fastshop.com.br/` numa linha só: o Magalu bloqueou e a coleta caiu na Fast Shop
+como "alternativa"; o raio-x saiu com o nome do Magalu e os dados da Fast Shop. Corrigido: alternativa agora é só
+outro endereço da mesma loja; outro site na entrada vira a nota "a entrada tem mais de um site (fastshop.com.br):
+analisei só o primeiro; cole um por linha" em `alvo.limpezas`. Também: site antes de encurtador (`bit.ly/x loja.com.br`
+analisa a loja) e URLs coladas sem espaço. Bateria de 30 entradas em `test_bateria_de_entradas`; as 100 não mudam.
+**Alexandre:** (1) quem já rodou essa entrada com cache ligado vê o resultado misturado antigo: desligue "Usar cache"
+ou rode o lote de novo; (2) sugestão para a aba "Ao vivo": mostrar `alvo.limpezas` (onde está o aviso), ou separar
+também por espaço e vírgula quando a linha tiver dois sites.
+
 ## Fazendo
 
 Etapa 2 concluída. Próximo é A3.1 (conferir 15 lojas "ok" contra o site).
