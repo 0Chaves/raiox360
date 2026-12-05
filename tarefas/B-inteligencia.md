@@ -27,7 +27,7 @@
 - [x] **B2.1** Desafio 01: `fit` com os 10 produtos em ordem, nota de 0 a 100, porquê e sinais, para cada lead. Pronto quando: toda nota se explica pelos sinais.
 - [ ] **B2.2** Regra de squad com pesos: categoria, porte e volume, plataforma, complexidade, físico ou digital; assinatura e recorrência vão para Digital; `squad_alternativo` quando ficar entre dois; justificativa em `segmento_motivo`; `oferecer_depois`.
 - [ ] **B2.3** Lentes Comercial (`comercial`: o que vende, para quem, faixa de preço, tamanho estimado, presença digital) e Suporte (`pontos_de_atencao`: integração, volume de pedidos, perfil do cliente final, dúvidas que vão chegar).
-- [ ] **B2.4** Prova: todo sinal que forma nota ou alerta com `fonte` preenchida (usa `evidencias` do A).
+- [ ] **B2.4** (fazendo: sessão na nuvem) Prova: todo sinal que forma nota ou alerta com `fonte` preenchida (usa `evidencias` do A).
 - [ ] **B2.5** Desafio 02: `canais`, temas, `tendencia` com a base, `exemplos` curtos com data e endereço. Sem dado datado: "sem dados".
 - [ ] **B2.6** Opinião real x falsa em `alertas_autenticidade`: só nota máxima, rajada de elogios, texto repetido, reclamação sem resposta.
 - [ ] **B2.7** `divergencias`: nota no site x fora, nome ou idade declarados x CNPJ e domínio. Mostrar as duas versões.

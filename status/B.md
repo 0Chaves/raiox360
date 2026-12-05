@@ -14,6 +14,7 @@ Recebi do C: 44 de 70 lojas viraram Enterprise e muitas saem com potencial 100 e
 squad e nos pesos (B2.2 e B3.1).
 Sessão na nuvem, fora do checklist: item não encontrado, sozinho, não leva mais uma loja a C nem D; vai para "revisar à
 mão" (4ed431c). Criada a regra de descobertas (`docs/descobertas.md`).
+Sessão na nuvem: fazendo o B2.4 e o CNPJ de filial baixada; depois B1.4 e B2.2. A outra sessão pula esses três itens.
 Preciso de (de quem):
 - Alexandre (C): rodar o lote de novo, já com o `fit` (10 produtos oficiais) e a regra nova de risco. 12 linhas saem de
   C ou D para R, e hoje a fila põe R depois de D: avaliar se continua assim.
