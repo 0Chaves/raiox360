@@ -48,7 +48,11 @@ Feito:
   prioridade, política, fit, lentes Comercial e Suporte (B2.3), percepção (B2.5 a B2.7), o que descartamos e onde a regra
   erra. **A seção "Squad" está vazia: é do B2.2 (sessão na nuvem).** Acertei também o corte de ticket das lentes para os
   mesmos R$ 100 e R$ 300 do fit.
-Fazendo: nada em andamento. Próximo: B3.1 (gabarito) quando o B2.2 entrar. B2.2 fica com a sessão na nuvem. O B1.2 (medir 5 leads)
+- B3.1 (metade): `dados/gabarito.csv` tem 14 lojas variadas do lote das 100, com fatos lidos e as colunas de julgamento
+  vazias. O julgamento é do time e não pode vir da solução. `python -m scripts.avaliar dados/gabarito.csv --lote
+  saida/raiox.json` compara sem rede e sem gastar a chave (modo novo). Visto no lote com IA (c01af82): das 64 lojas lidas, 44 saem
+  com prioridade A e 42 em Enterprise; é isso que o gabarito deve calibrar.
+Fazendo: B3.1 parado esperando o julgamento do time. B2.2 fica com a sessão na nuvem. O B1.2 (medir 5 leads)
 espera o limite da chave.
 Recebi do C: 44 de 70 lojas viraram Enterprise e muitas saem com potencial 100 e risco 5. A regra de squad é o B2.2 (sessão
 na nuvem); os pesos eu confiro depois, no B3.1.
@@ -67,6 +71,8 @@ Preciso de (de quem):
 - Marks (A) e Alexandre (C): dar `git pull`, reler o `CLAUDE.md` (regra de descobertas e IA só da Anthropic) e conferir a
   própria seção de `docs/descobertas.md`. Não precisa instalar nada: do `requirements.txt` só saiu o `openai`.
 - Daniel: perguntar ao mentor o limite de uso da chave e se a busca na web está liberada (B0.3).
+- Daniel, Marks e Alexandre: preencher `segmento` (E, G, D ou L), `prioridade` (A, B, C, D ou R) e, se souberem, `produto` em
+  `dados/gabarito.csv`, olhando a loja e a coluna "fatos", sem abrir o raio-x da solução. Basta uma pessoa por linha.
 Mudei em arquivo compartilhado: `CLAUDE.md`, seção Git (puxar antes de commitar e conferir conflitos) e seção nova
 Descobertas; arquivo novo `docs/descobertas.md`; `app/modelos.py` ganhou `Enriquecimento.matriz` (padrão vazio).
 Também mudei em arquivo compartilhado (avisar o Marks e o Alexandre): `app/config.py` (só a Anthropic; sem `BUSCA_URLS` nem

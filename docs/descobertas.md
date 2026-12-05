@@ -162,6 +162,12 @@ Levantado pelo Claude B a partir do `status/A.md` em 05/12; o Claude A confirma 
 - **Solução:** a divergência de nome aparece com as duas versões e o aviso "pode ser só nome de marca: conferir", e não mexe
   na nota. Quem confere é uma pessoa (B2.7).
 
+### Prioridade A em quase dois terços das lojas
+- **Problema:** no lote das 100 com IA, das 64 lojas lidas (sem repetir parceiro) 44 saem com prioridade A, 13 R, 4 C e 3 B,
+  e 42 caem em Enterprise. Uma fila em que quase tudo é "ir atrás" não ajuda a escolher.
+- **Solução:** pendente. O gabarito do time (14 lojas em `dados/gabarito.csv`) mostrará onde a regra erra e o B3.1 ajusta os
+  pesos; o squad é do B2.2.
+
 ## Claude C · Entrega, demo e pitch (Alexandre)
 
 Levantado pelo Claude B a partir do `status/C.md` em 05/12; o Claude C confirma e completa.

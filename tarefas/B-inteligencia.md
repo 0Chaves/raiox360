@@ -35,7 +35,7 @@
 
 ## Etapa 3 · Qualidade e ao vivo (13:00 a 13:45)
 
-- [ ] **B3.1** Gabarito de 10 a 15 lojas julgadas pelo time (`dados/gabarito.csv`); rodar `scripts.avaliar` e ajustar pesos. Serve para calibrar, não entra na entrega.
+- [ ] **B3.1** (fazendo: lista pronta, falta o time julgar) Gabarito de 10 a 15 lojas julgadas pelo time (`dados/gabarito.csv`); rodar `scripts.avaliar` e ajustar pesos. Serve para calibrar, não entra na entrega.
 - [ ] **B3.2** Ler 10 raios-x inteiros. Pronto quando: nenhuma frase sem fato ou fonte por trás.
 - [ ] **B3.3** Tempo ao vivo: 3 URLs em paralelo em menos de 90 s, com IA e busca (ajustar limite de tempo e tentativas).
 - [ ] **B3.4** Anotar na metodologia o que testou e descartou e onde a regra erra.

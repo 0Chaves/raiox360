@@ -648,3 +648,20 @@ def test_divergencia_de_nome_so_quando_nada_casa():
     d = [x for x in divergencias(c, nao) if x.startswith("Nome")]
     assert len(d) == 1 and "Moda Sol" in d[0] and "ALFA" in d[0] and "conferir" in d[0]
     assert divergencias(c, Enriquecimento()) == []  # sem CNPJ lido, nada a comparar
+
+# --- B3.1: scripts.avaliar com o lote salvo ------------------------------------------------------------------------
+def test_avaliar_com_lote_salvo_nao_usa_rede_e_ignora_linha_sem_julgamento(tmp_path, monkeypatch, capsys):
+    from scripts import avaliar
+    c = _loja_lente()
+    raio = pipeline.RaioX(entrada="https://www.x.com.br/", coleta=c, avaliacao=avaliar_por_regras(c, Enriquecimento()))
+    (tmp_path / "lote.json").write_text(json.dumps([raio.model_dump(mode="json")]), encoding="utf-8")
+    (tmp_path / "g.csv").write_text(
+        "url;loja;fatos;segmento;prioridade;produto\n"
+        f"x.com.br;X;fatos;{raio.avaliacao.segmento};{'D' if raio.avaliacao.prioridade != 'D' else 'A'};\n"
+        "outra.com.br;Y;fatos;;;\n"
+        "ausente.com.br;Z;fatos;L;;\n", encoding="utf-8-sig")
+    monkeypatch.setattr("sys.argv", ["avaliar", str(tmp_path / "g.csv"), "--lote", str(tmp_path / "lote.json")])
+    assert avaliar.main() == 0
+    saida = capsys.readouterr().out
+    assert "segmento: 1/1 (100%)" in saida and "prioridade: 0/1 (0%)" in saida
+    assert "ausente.com.br: não está no lote" in saida and "1 linha(s) ainda sem julgamento" in saida
