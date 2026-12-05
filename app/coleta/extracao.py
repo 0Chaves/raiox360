@@ -85,6 +85,7 @@ _NAO_CATEGORIA = re.compile(
     r"pular|conte[uú]do|menu|busca|pesquis|rodap|clique|perguntas|d[uú]vidas|informa[cç]|tamanhos?\b|pagamento|"
     r"corporativ|servi[cç]o|inspire|necessidades|como funciona|indique|por produtos|\bmeus?\b|\bminhas?\b|\bsair\b|"
     r"logout|mapa d|regulamento|seguran|sustentab|encontr|senha|bem[- ]?vind|perfil|nota fiscal|download|cota[cç]|"
+    r"endere[cç]os?\b|\blogo\b|"  # lote final: Zattini ("Endereços") e Centauro ("logo da centauro")
     r"mais categorias|todas as|sess[aã]o|@|hot[eé]is|eventos?\b|lista de casamento|clube|vitrine|achadinhos|"
     r"pre[cç]o especial|^produtos$|^nossos produtos$|p[aá]gina inicial|identifica|garantia|boleto|consultar|"
     r"click|retire|compare|personalize|^categorias?$|^lojas?$|^departamentos?$|^marcas$|^comprar$)")

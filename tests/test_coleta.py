@@ -398,6 +398,12 @@ def test_cnpj_em_json_escapado_e_sem_hifen(trecho, cnpj):
     assert achar_cnpjs(trecho) == [cnpj]
 
 
+def test_menu_que_nao_e_categoria_no_lote_final():
+    from app.coleta.extracao import _categoria_valida
+    assert not _categoria_valida("Endereços") and not _categoria_valida("logo da centauro")
+    assert _categoria_valida("Feminino") and _categoria_valida("Academia e Fitness")
+
+
 def test_padroes_corrigidos_na_conferencia_a31():
     """Conferência de 15 lojas contra o site (A3.1), trechos reais."""
     from app.coleta.extracao import extrair, faixa_de_preco, nome_do_endereco

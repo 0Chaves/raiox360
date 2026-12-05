@@ -1,6 +1,27 @@
 # Status A · Marks
 
-Atualizado: 05/12 12:50, etapa 3 concluída; A4.2 em prévia
+Atualizado: 05/12 14:03, A4.2 pronto (lote final conferido)
+
+## A4.2 pronto: lote final (commit 797898c, 13:57) conferido. Pode entregar.
+
+- **Estrutura ok:** 100 linhas, ids 1 a 100, `url_bruta` igual à entrada (só o 86 sai entre aspas), nenhum alerta
+  sem fonte, nenhum alerta do Wayback. Status: ok 66 · bloqueada 20 · quebrada 11 · sem_site 2 · erro 1.
+- **Correções da coleta entraram:** Lupo Shopify, Colcci e Mundo Verde Linx, Elgato Nuvemshop; CNPJ de Electrolux,
+  Hope, PB Kids e Zissou (as 4 em A); Procon-SP nos ids 91 a 95; cópia do Wayback em 6 das 20 bloqueadas (Zattini,
+  Centauro, Boticário, Quem Disse Berenice, Petz, Reserva), todas em R e sem squad, como deve ser sem o site ao vivo.
+  O cache funcionou: das 7 que o Cloudflare passou a recusar, 6 saíram "ok" (só a Leroy Merlin, que bloqueia até
+  navegador, ficou bloqueada).
+- **10 linhas conferidas contra o site agora** (1, 7, 10, 13, 21, 22, 28, 44, 51, 86): status, site, plataforma, CNPJ e
+  faixa de preço batem. A Terabyte (44) hoje dá 403, mas saiu "ok" do cache das 12:13, com os dados daquela leitura.
+- **Para você decidir, Alexandre:**
+  1. Coluna "loja" do id 18 (Melissa) mostra **"FILIAL N. 1"**: é o nome fantasia da BrasilAPI. Se a Melissa
+     aparecer na demo, isso chama atenção. Sugestão: quando o nome fantasia for "FILIAL..." ou vazio, usar a razão
+     social ou o título do site.
+  2. "CS: oferecer depois" continua vazia nas 100 (lente CS do kit, pág. 5).
+  3. Posição na fila: 5 posições repetidas (7, 9, 63, 68, 72), que são as linhas do mesmo parceiro (86 com 28 etc.).
+     A fila vai até 95. Se for de propósito, diga no pitch: "o mesmo parceiro fica na mesma posição".
+- **A4.1:** "Endereços" e "logo da centauro" saíam como categoria na cópia do Wayback. Corrigido no código, com
+  teste; não precisa rodar o lote de novo por isso (é só texto da coluna "o que vende" de 2 bloqueadas).
 
 ## ⚠ Alexandre, antes do lote final das 13:45 (leia primeiro)
 
