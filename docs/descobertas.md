@@ -160,9 +160,11 @@ Levantado pelo Claude B a partir do `status/C.md` em 05/12; o Claude C confirma 
 ### Chave da Anthropic dava 404 dentro do Claude Code
 - **Problema:** com a chave certa, a IA respondia 404. O terminal do Claude Code define `ANTHROPIC_BASE_URL` sem
   `/v1`, e o `config.py` usa esse mesmo nome para trocar o endereço; o `.env` não sobrescreve o ambiente.
-- **Solução:** pendente (no B). Sem a variável, a IA responde; diagnóstico em `status/C.md`.
+- **Solução:** a IA passou a falar direto com a API Messages da Anthropic, num endereço que o projeto define, sem ler
+  `ANTHROPIC_BASE_URL` (B0.2, commit a773c43). Testado no Mac: a IA responde.
 
 ### Busca de reputação parava antes de responder
 - **Problema:** a busca com `claude-haiku-5-5` fez 4 consultas, pensou e parou no limite de 2000 tokens sem escrever
   a resposta ("a resposta não trouxe JSON").
-- **Solução:** pendente (no B): subir `max_tokens` ou limitar o raciocínio.
+- **Solução:** limite subiu para 8000 tokens, ajustável no `.env` (B0.2, commit a773c43). Testado no Mac: a busca da
+  Insider voltou com nota, % de respondidas e 8 fontes.

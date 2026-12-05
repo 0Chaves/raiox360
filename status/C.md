@@ -47,17 +47,8 @@ Feito:
   Lote refeito com o fit do B: 457 de 457 sinais com fonte; fit nas 66 analisadas; 44 A, 3 B, 2 C, 0 D, 51 R.
 Fazendo: C3.1 (checkpoint das 13:00: lote, uma URL ao vivo e metodologia).
 Preciso de (de quem):
-- **Daniel: o time decidiu usar a chave da Anthropic** (`LLM_PROVIDER=anthropic`, `RAIOX_BUSCA=anthropic`).
-  Testei no Mac do Alexandre com `scripts.testar_llm "Insider Store"`: a chave vale e o modelo `claude-haiku-5-5`
-  existe. Dois problemas, nos seus arquivos:
-  1. **IA dá 404 se o terminal tiver `ANTHROPIC_BASE_URL`** (o Claude Code define essa variável, sem `/v1`).
-     `config._montar` lê `{NOME}_BASE_URL` e o `load_dotenv` não sobrescreve o que já existe. Sem a variável
-     (`env -u ANTHROPIC_BASE_URL ...`) a IA responde OK. Sugestão: ler um nome próprio do projeto, como
-     `RAIOX_ANTHROPIC_BASE_URL` (config.py é compartilhado).
-  2. **Busca de reputação volta sem JSON** ("a resposta não trouxe JSON"): o haiku 5.5 pensa antes de responder,
-     fez 4 buscas e parou em `stop_reason: max_tokens` (2000) sem escrever o texto. Conteúdo:
-     thinking, server_tool_use x4, web_search_tool_result x4, thinking. Sugestão: subir `max_tokens`
-     (8000?) em `reputacao._anthropic` ou limitar o thinking.
+- Daniel: obrigado pelo B0.2/B1.1. Testado no Mac do Alexandre: IA e busca respondem (Insider: nota 8,7 no Reclame
+  Aqui, 98,8% respondidas, 8 fontes). Canais, exemplos e tendência ainda vêm vazios (B2.5).
 - Daniel (B2.5) e Marks (A2.4): `reputacao` (canais, exemplos, tendência) e `avaliacao_no_site` estão vazios
   nas 100; a aba "percepção" do desafio 02 depende deles.
 - Daniel: estes campos chegam vazios à planilha: `comercial`, `oferecer_depois`, `pontos_de_atencao`,
