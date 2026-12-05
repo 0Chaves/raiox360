@@ -18,6 +18,7 @@ from datetime import datetime
 
 from .. import config, db, llm
 from ..modelos import Empresa, Reputacao
+from . import autenticidade
 
 PEDIDO = """Pesquise na web a reputação da loja "{nome}" no Brasil.{pistas}
 Procure no Reclame Aqui, nas avaliações do Google, nas redes sociais e no consumidor.gov.br.
@@ -143,7 +144,9 @@ def _conferir_prova(r: Reputacao, consultadas: list[str]) -> Reputacao:
     tendencia, base = r.tendencia, r.tendencia_base.strip()[:300]
     if tendencia == "sem dados" or not base or datados < 2:
         tendencia, base = "sem dados", ""
-    return r.model_copy(update={"canais": canais, "exemplos": exemplos, "tendencia": tendencia, "tendencia_base": base})
+    conferida = r.model_copy(update={"canais": canais, "exemplos": exemplos, "tendencia": tendencia, "tendencia_base": base})
+    # os alertas de autenticidade saem do código, não da IA
+    return conferida.model_copy(update={"alertas_autenticidade": autenticidade.alertas(conferida)})
 
 
 def _guardada(chave: str) -> Reputacao | None:

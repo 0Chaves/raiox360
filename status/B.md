@@ -32,8 +32,11 @@ Feito:
   ficam se o endereço é de uma página que a busca leu; tendência só vale com base e dois pontos datados, senão "sem dados".
   **Mudei o texto do pedido: as buscas guardadas (24 h) deixam de valer e a próxima rodada paga de novo. Ainda não testado com
   a chave real, só com respostas simuladas.**
-Fazendo: nada em andamento. Próximo: B2.6 (opinião real x falsa); B1.4 e B2.2 ficam com a sessão na nuvem. O B1.2 (medir 5
-leads) espera o limite da chave.
+- B2.6: `app/inteligencia/autenticidade.py` preenche `alertas_autenticidade` por código (a IA não decide): nota máxima (com
+  amostra pequena ou grande), rajada de 3 elogios em 3 dias, texto repetido (85% parecido) e menos de 50% das reclamações
+  respondidas, cada um com o número. Alerta não prova fraude: diz o que olhar à mão. Não mexe na nota.
+Fazendo: nada em andamento. Próximo: B2.7 (divergências) ou B2.8 (metodologia); B1.4 e B2.2 ficam com a sessão na nuvem. O B1.2
+(medir 5 leads) espera o limite da chave.
 Recebi do C: 44 de 70 lojas viraram Enterprise e muitas saem com potencial 100 e risco 5. A regra de squad é o B2.2 (sessão
 na nuvem); os pesos eu confiro depois, no B3.1.
 Sessão na nuvem, fora do checklist: item não encontrado, sozinho, não leva mais uma loja a C nem D; vai para "revisar à

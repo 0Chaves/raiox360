@@ -29,7 +29,7 @@
 - [x] **B2.3** Lentes Comercial (`comercial`: o que vende, para quem, faixa de preço, tamanho estimado, presença digital) e Suporte (`pontos_de_atencao`: integração, volume de pedidos, perfil do cliente final, dúvidas que vão chegar).
 - [x] **B2.4** Prova: todo sinal que forma nota ou alerta com `fonte` preenchida (usa `evidencias` do A).
 - [x] **B2.5** Desafio 02: `canais`, temas, `tendencia` com a base, `exemplos` curtos com data e endereço. Sem dado datado: "sem dados".
-- [ ] **B2.6** Opinião real x falsa em `alertas_autenticidade`: só nota máxima, rajada de elogios, texto repetido, reclamação sem resposta.
+- [x] **B2.6** Opinião real x falsa em `alertas_autenticidade`: só nota máxima, rajada de elogios, texto repetido, reclamação sem resposta.
 - [ ] **B2.7** `divergencias`: nota no site x fora, nome ou idade declarados x CNPJ e domínio. Mostrar as duas versões.
 - [ ] **B2.8** Escrever `docs/metodologia/B-criterios-e-desafios.md`: hipóteses e de onde vieram, tabela de sinais e pesos, prioridade, squad, fit e percepção.
 

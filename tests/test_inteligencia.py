@@ -518,3 +518,39 @@ def test_tendencia_exige_base_e_dois_pontos_datados():
     assert pouco.tendencia == "sem dados"
     sem_nada = reputacao._reputacao_de(json.dumps({"verificada": True, "resumo": "r"}), LIDAS)
     assert sem_nada.tendencia == "sem dados" and sem_nada.canais == [] and sem_nada.exemplos == []
+
+# --- B2.6: opinião real x falsa -------------------------------------------------------------------------------------
+def _rep(**campos):
+    return Reputacao(verificada=True, **campos)
+
+
+def test_autenticidade_nota_maxima_so_com_amostra_pequena_ou_grande():
+    from app.inteligencia.autenticidade import alertas
+    assert "amostra pequena" in alertas(_rep(nota=10, avaliacoes=4))[0]
+    assert "raro em loja de verdade" in alertas(_rep(nota=9.9, avaliacoes=300))[0]
+    assert alertas(_rep(nota=8.2, avaliacoes=300)) == []  # nota boa não é alerta
+    assert alertas(Reputacao(nota=10, avaliacoes=300)) == []  # não verificada: nada a afirmar
+
+
+def test_autenticidade_rajada_de_elogios_e_texto_repetido():
+    from app.inteligencia.autenticidade import alertas
+    from app.modelos import Exemplo
+    elogio = lambda t, d: Exemplo(texto=t, sentimento="positivo", data=d, url="https://x")
+    rajada = alertas(_rep(exemplos=[elogio("ótima loja", "2026-11-01"), elogio("entrega rápida", "2026-11-02"),
+                                    elogio("recomendo muito", "2026-11-03")]))
+    assert any("Rajada de elogios: 3 exemplos" in a for a in rajada)
+    espalhado = alertas(_rep(exemplos=[elogio("ótima loja", "2026-01-01"), elogio("entrega rápida", "2026-05-02"),
+                                       elogio("recomendo muito", "2026-11-03")]))
+    assert espalhado == []
+    repetido = alertas(_rep(exemplos=[elogio("Produto chegou perfeito, recomendo!", "2026-01-01"),
+                                      elogio("produto chegou perfeito, recomendo", "2026-06-01")]))
+    assert any("Texto repetido: 1 par" in a for a in repetido)
+
+
+def test_autenticidade_reclamacao_sem_resposta_e_ia_nao_define_alerta():
+    from app.inteligencia.autenticidade import alertas
+    assert "só 20%" in alertas(_rep(respondidas_pct=20))[0]
+    assert alertas(_rep(respondidas_pct=90)) == []
+    achado = json.dumps({"verificada": True, "resumo": "r", "alertas_autenticidade": ["inventado pela IA"], "respondidas_pct": 10})
+    r = reputacao._reputacao_de(achado, ["https://www.reclameaqui.com.br/empresa/x"])
+    assert r.alertas_autenticidade == ["Reclamação sem resposta: só 10% foram respondidas."]
