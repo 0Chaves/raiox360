@@ -128,7 +128,9 @@ def diagnosticar(b: Baixado) -> tuple[str, str]:
         }.get(b.erro, ("erro", b.erro))
     amostra = b.texto[:80_000].lower()
     if b.status in (401, 403, 407, 429):
-        return "bloqueada", f"acesso negado pelo site (HTTP {b.status})"
+        # Conferido nas 100: lojas com 403 abrem num navegador comum. É proteção contra acesso automatizado,
+        # e não contornamos.
+        return "bloqueada", f"o site recusou acesso automatizado (HTTP {b.status}): proteção contra robôs, não contornamos"
     if any(m in amostra for m in ROBO):
         return "bloqueada", "proteção contra robôs pediu verificação humana"
     if b.status in (404, 410):

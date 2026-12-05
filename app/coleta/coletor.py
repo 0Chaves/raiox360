@@ -22,8 +22,10 @@ def coletar(entrada: str) -> Coleta:
                 redes[alvo.rede] = alvo.url
             site, origem, avisos = site_do_perfil(alvo, cliente)
             if not site:
-                return Coleta(alvo=alvo, status="sem_site", motivo="não achei um site próprio a partir deste perfil",
-                              redes=redes, avisos=avisos)
+                motivo = "não achei um site próprio a partir deste perfil"
+                if bloqueados := [a.rsplit(": ", 1)[-1] for a in avisos if a.startswith("candidato pelo nome bloqueia")]:
+                    motivo += f" (o provável, {bloqueados[0]}, bloqueia robôs e não deu para confirmar a ligação)"
+                return Coleta(alvo=alvo, status="sem_site", motivo=motivo, redes=redes, avisos=avisos)
             candidatas = [site]
         status, motivo, pagina, tentativas = abrir(candidatas, cliente)
         if status != "ok":

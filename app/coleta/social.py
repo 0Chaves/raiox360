@@ -59,6 +59,8 @@ def site_do_perfil(alvo: Alvo, cliente) -> tuple[str, str, list[str]]:
         candidatos.sort(key=lambda u: not _parecido(u, alvo.usuario))
         if candidatos and (alvo.tipo == "agregador" or _parecido(candidatos[0], alvo.usuario)):
             return candidatos[0], f"link encontrado no {alvo.rede or 'agregador de links'}", avisos
+        if not candidatos:
+            avisos.append("a página pública do perfil não mostrou link de site (a bio pode exigir login ou JavaScript)")
     else:
         avisos.append(f"não consegui ler o perfil: {motivo}")
     # Palpite pelo nome do perfil: só vale se o site apontar de volta para ele.
@@ -67,7 +69,10 @@ def site_do_perfil(alvo: Alvo, cliente) -> tuple[str, str, list[str]]:
         for nome in [n for n in nomes if len(n) >= 3]:
             for final in (".com.br", ".com"):
                 site = baixar(f"https://{nome}{final}", cliente)
-                if diagnosticar(site)[0] != "ok":
+                estado = diagnosticar(site)[0]
+                if estado == "bloqueada":
+                    avisos.append(f"candidato pelo nome bloqueia robôs, ligação com o perfil não confirmada: {site.url}")
+                if estado != "ok":
                     continue
                 if re.search(rf"(?i){alvo.rede}\.com/@?{re.escape(alvo.usuario)}(?![\w.])", site.texto):
                     return site.url, "palpite pelo nome, confirmado: o site aponta de volta para o perfil", avisos

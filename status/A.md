@@ -1,24 +1,43 @@
 # Status A · Marks
 
-Atualizado: 05/12, A1.1 concluído
-Feito:
-- A0.1: testes passando (40) no Windows.
-- A0.2: 3 lojas reais sem IA (insiderstore ok; granado sem www deu 403; instagram.com/insiderstore chegou ao site).
-- A1.1: `scripts.coletar dados/urls.csv` nas 100, em 48 s, **zero erro interno**.
-  - ok 59 · bloqueada 30 · quebrada 8 · sem_site 2 · erro 1
-  - bloqueadas: 26 por HTTP 403, 3 por HTTP 429 (limite de acessos), 1 "rede interna".
-  - quebradas: 8 por DNS (domínio não existe), incluindo os dois de teste (.example e .invalid).
-  - erro: gelniche.com.br (certificado inválido).
-  - sem_site: instagram.com/magazineluiza e instagram.com/oboticario (Instagram não mostra a bio sem login).
-- A1.2 (parte 1), corrigido com teste e rodado de novo nas 100 (51 s, zero erro interno):
-  - **ok 60 · bloqueada 26 · quebrada 12 · sem_site 2**
-  - ids 22 e 91: domínio que redireciona para site de outro dono (fveap.org, novelinhas.tv) agora é "quebrada", não "ok".
-    Mesma marca em domínio novo continua ok (hopelingerie -> hopeoficial, maismu -> lojamaismu); encurtador continua ok.
-  - id 77 (lustresgenesis): DNS aponta para 203.0.113.250 (faixa reservada): agora "quebrada". IP interno digitado continua "bloqueada".
-  - 429 (issonaoeumjogo, vegpet, happypi): uma nova tentativa respeitando o Retry-After (máx. 5 s): agora ok.
-  - link embrulhado (google.com/url): o embrulho não vira mais alternativa; se o site de dentro não abre, é quebrada.
-  - gelniche.com.br: instável (antes certificado inválido, agora conexão recusada nos dois servidores).
-Fazendo: A1.2 (parte 2), conferir no navegador as 26 bloqueadas, 12 quebradas e 2 sem_site.
-- Para A3.1: pagamentos da Insider listaram PayPal, Cielo e Vindi (pode ser texto solto); kabum ok sem plataforma nem CNPJ.
+Atualizado: 05/12, A1.2 concluído
+
+## Recado para o Alexandre (C)
+
+1. **Rodar o lote de novo.** A v1 em `saida/` saiu antes das correções da coleta. Nela estão errados:
+   - ids 22 (insectashoes.com) e 91 (123importados.com) aparecem "ok", mas o domínio redireciona para site de outro
+     dono. O 22 hoje é um site tailandês de apostas. Agora saem "quebrada", com o destino no motivo.
+   - id 77 (lustresgenesis): agora "quebrada" (DNS aponta para IP reservado), não "rede interna".
+   - issonaoeumjogo, vegpet e happypi: eram "bloqueada" por 429 passageiro; agora "ok".
+2. **As 26 bloqueadas foram conferidas no navegador.** 23 abrem num navegador comum e só recusam acesso automatizado;
+   Centauro, Leroy Merlin e Decolar bloqueiam até o navegador (Access Denied ou CAPTCHA DataDome). Não contornamos.
+   Sugestão para a tela e a planilha: mostrar como "revisar à mão" com o motivo, que agora diz isso:
+   "o site recusou acesso automatizado (HTTP 403): proteção contra robôs, não contornamos".
+3. **Os 2 perfis de Instagram (Magalu e Boticário) seguem "sem_site"**, mas o motivo agora diz qual é o site provável e
+   que ele bloqueia robôs, então a ligação não pôde ser confirmada. No navegador, a bio do Magalu leva a WhatsApp
+   (wa.link) e a do Boticário a um encurtador (curt.link).
+
+## Feito
+
+- A0.1 e A0.2: testes no Windows; 3 lojas reais conferidas.
+- A1.1: coleta nas 100 em 48 s, zero erro interno (ok 59 · bloqueada 30 · quebrada 8 · sem_site 2 · erro 1).
+- A1.2: corrigido com teste e rodado de novo (51 s, zero erro interno): **ok 60 · bloqueada 26 · quebrada 12 · sem_site 2**.
+  - Redirecionamento para domínio de outro dono vira "quebrada" (mesma marca em domínio novo e encurtador seguem ok).
+  - Domínio cujo DNS aponta para IP reservado vira "quebrada"; IP interno digitado segue "bloqueada".
+  - 429: uma nova tentativa respeitando o Retry-After (máx. 5 s).
+  - Link embrulhado (google.com/url): o embrulho não vira alternativa.
+  - Perfil sem bio legível: aviso e motivo dizem o candidato bloqueado.
+  - Conferência no navegador: as 8 quebradas por DNS não abrem (as 2 de teste nem precisavam); gelniche não abre
+    (instável: antes certificado inválido, agora conexão recusada); lustresgenesis no navegador dá certificado
+    inválido (outro resolvedor, mesmo resultado prático); petlove `/feminino/novidades` é 404 até no navegador.
+
+## Fazendo
+
+A1.3: formatos da pág. 20 do kit e ruídos novos.
+
+## Para conferir em A3.1
+
+Pagamentos da Insider listaram PayPal, Cielo e Vindi (pode ser texto solto); kabum ok sem plataforma nem CNPJ.
+
 Preciso de (de quem): nada agora.
 Mudei em arquivo compartilhado: nada.

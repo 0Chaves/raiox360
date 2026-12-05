@@ -106,6 +106,22 @@ def test_429_tenta_de_novo_uma_vez(monkeypatch):
     assert diagnosticar(acesso.baixar("http://127.0.0.1/", sempre))[0] == "bloqueada"
 
 
+def test_perfil_sem_bio_e_candidato_bloqueado(monkeypatch):
+    """Planilha, instagram.com/oboticario: a bio não vem sem login e oboticario.com.br dá 403."""
+    from app.coleta import social
+
+    def falso(url, cliente):
+        if "instagram.com" in url:
+            return Baixado(url, 200, "<html><p>perfil sem links</p></html>")
+        return Baixado(url, 403, "Access denied")
+
+    monkeypatch.setattr(social, "baixar", falso)
+    site, _, avisos = social.site_do_perfil(limpar("https://www.instagram.com/oboticario/"), None)
+    assert site == ""
+    assert any("bio pode exigir login" in a for a in avisos)
+    assert any(a.startswith("candidato pelo nome bloqueia") and "oboticario.com.br" in a for a in avisos)
+
+
 def test_quebrada_bloqueada_e_endereco_interno(loja, monkeypatch):
     assert coletar("https://nao-existe.invalid").status == "quebrada"
     assert coletar(f"{loja}/bloqueada").status == "bloqueada"
