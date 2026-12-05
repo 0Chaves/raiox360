@@ -33,7 +33,7 @@
 ## Etapa 3 · Checkpoint e ensaio (13:00 a 13:45)
 
 - [ ] **C3.1** Checkpoint das 13:00: mostrar lote, uma URL ao vivo e metodologia; anotar o que os mentores pedirem.
-- [ ] **C3.2** Pitch de 10 minutos em `docs/PITCH.md`, só com números conferidos.
+- [x] **C3.2** Pitch de 10 minutos em `docs/PITCH.md`, só com números conferidos.
 - [ ] **C3.3** Ensaio cronometrado, com as 3 URLs rodando desde o começo da fala.
 - [ ] **C3.4** Reserva da demo: 3 lojas já analisadas, capturas de tela e internet pelo celular.
 
