@@ -3,9 +3,9 @@
 Usa a busca na web da Anthropic (ferramenta web_search da API Messages). Liga no .env: RAIOX_BUSCA=anthropic (nenhuma desliga).
 ATENÇÃO: a integração foi testada só com respostas simuladas. Validem com a chave real cedo (B0.2).
 
-A busca é paga e a chave tem limite, então a resposta de cada pergunta fica guardada (tabela `buscas`, em app/db.py) e não
+A busca é paga (a chave não tem limite de uso, mas cada busca gasta de 30 a 70 mil tokens), então a resposta de cada pergunta fica guardada (tabela `buscas`, em app/db.py) e não
 depende da versão do código: mexer no código não gasta a chave de novo. Vale 24 h (RAIOX_BUSCA_VALIDADE_H; 0 pergunta de
-novo na hora). Cada rodada faz no máximo 20 buscas pagas (RAIOX_BUSCA_MAX; 0 tira o teto): a de número 21 vira aviso
+novo na hora). Cada rodada faz no máximo 150 buscas pagas (RAIOX_BUSCA_MAX; 0 tira o teto): a de número 151 vira aviso
 "falha" no raio-x, que não fica no cache dele. Só fica guardada resposta que consultou fontes de verdade: erro de rede e resposta sem fontes não ficam, para
 a próxima rodada tentar de novo. Mudar o PEDIDO abaixo troca a pergunta, então as respostas guardadas deixam de valer.
 """
@@ -63,7 +63,7 @@ BUSCAS = {"anthropic": _anthropic}
 
 log = logging.getLogger(__name__)
 VALIDADE_PADRAO_H = 24.0
-TETO_PADRAO = 20  # cada busca gasta de 30 mil a 70 mil tokens de entrada: as 100 de uma vez esgotariam a chave
+TETO_PADRAO = 150  # a chave não tem limite (mentor, 05/12); fica só como freio contra laço ou lote repetido sem querer
 VERSAO_DO_PEDIDO = hashlib.sha256(PEDIDO.encode("utf-8")).hexdigest()[:12]
 _guarda = threading.Lock()
 _trancas: dict[str, threading.Lock] = {}

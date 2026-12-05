@@ -14,11 +14,12 @@ Feito:
   - Erros da IA dizem o motivo (código HTTP e tipo) e nunca trazem a chave; 429, 5xx e 529 tentam de novo até 3 vezes.
 - B1.1: a resposta paga da busca fica guardada por consulta (tabela `buscas`, 24 h, `RAIOX_BUSCA_VALIDADE_H`); mexer no código não
   gasta a chave de novo. Erro, resposta sem fonte e JSON cortado não ficam guardados.
-- **Teto de buscas pagas por rodada: 20** (`RAIOX_BUSCA_MAX`, 0 tira). A de número 21 vira aviso "falha na busca de reputação" no
-  raio-x e não entra no cache dele. Serve para ninguém gastar a chave do time rodando as 100 sem querer.
+- **B0.3 respondido (mentor, 05/12): a chave não tem limite e a busca na web está liberada.** O teto de buscas pagas por rodada
+  subiu de 20 para **150** (`RAIOX_BUSCA_MAX`, 0 tira); é só freio contra laço ou lote repetido sem querer. A de número 151 vira
+  aviso "falha na busca de reputação" e não entra no cache do raio-x. Com isso as 100 podem ter reputação em uma rodada.
 - Custo medido em 2 buscas (ainda não é o B1.2): 34 mil e 72 mil tokens de entrada, 1 mil a 3 mil de saída e 3 a 4 buscas na web
   por loja. Estimativa preliminar para ~67 lojas lidas: uns 3,5 milhões de tokens de entrada e uns 250 usos da busca, fora a
-  narrativa. **Só rodar o lote inteiro com IA depois de o Daniel saber o limite da chave (B0.3).**
+  narrativa. Sem limite de chave, o lote inteiro pode rodar com IA; o B1.2 vai medir 5 leads para estimar tempo e custo.
 - B1.3 e B2.1 (sessão na nuvem): catálogo com os 10 produtos oficiais e `fit` de 0 a 100 em todo lead analisável, com
   porquê e sinais; lead com sinal crítico fica com zero; a IA só escreve a abordagem. Conferido sem rede sobre o lote
   das 10:44. A outra sessão pula esses dois itens.
@@ -58,8 +59,8 @@ Feito:
   estão sem CNPJ lido (13 viram R) e das 43 com CNPJ, 42 saem A; KaBuM!, Electrolux e Zissou ficam em R só por isso.
   Mudei um peso: domínio com mais de 5 anos soma -10 no risco (Amaro passa de C para A; 10/14 na prioridade). O CNPJ ausente
   não foi afrouxado. Detalhes em `docs/metodologia/B-criterios-e-desafios.md`.
-Fazendo: nada em andamento. Reavaliar o gabarito depois do B2.2 (sessão na nuvem). O B1.2 (medir 5 leads)
-espera o limite da chave.
+Fazendo: nada em andamento. Reavaliar o gabarito depois do B2.2 (sessão na nuvem). Próximo: B1.2 (medir 5 leads), liberado
+pelo B0.3.
 Recebi do C: 44 de 70 lojas viraram Enterprise e muitas saem com potencial 100 e risco 5. A regra de squad é o B2.2 (sessão
 na nuvem); os pesos eu confiro depois, no B3.1.
 Sessão na nuvem, fora do checklist: item não encontrado, sozinho, não leva mais uma loja a C nem D; vai para "revisar à
@@ -72,16 +73,17 @@ Preciso de (de quem):
   aviso. Conferir a resposta de `https://rdap.registro.br/domain/kabum.com.br`.
 - Daniel, Marks e Alexandre: decidir os itens de `docs/DECISOES.md`.
 - Alexandre (C): rodar o lote de novo, já com fonte em todo sinal, consulta de matriz, `fit` (10 produtos oficiais) e a
-  regra nova de risco. 12 linhas saem de C ou D para R, e hoje a fila põe R depois de D: avaliar se continua assim. Com o
-  teto de 20 buscas, só as 20 primeiras lojas terão reputação; para mais, `RAIOX_BUSCA_MAX` no `.env`, mas combine antes
-  com o Daniel (a chave tem limite).
+  regra nova de risco. 12 linhas saem de C ou D para R, e hoje a fila põe R depois de D: avaliar se continua assim. **A chave
+  não tem limite (B0.3): o teto padrão é 150 buscas, então as 100 podem ter reputação numa rodada só. Dê `git pull` e
+  rode o lote de novo.** As respostas de busca guardadas valem 24 h; `RAIOX_BUSCA_VALIDADE_H=0` pergunta de novo.
 - Alexandre (C): com o B1.4, o alerta de política que pesa no risco aparece duas vezes na coluna de alertas. Em
   `relatorio.alertas` e no painel, pular os sinais que começam com "Política da Appmax".
 - Marks (A): no A2.3, o B lê as evidências cujo `campo` começa com: plataforma, catalogo, preco, pagamento, marketing,
   rede, contato, desconto, cnpj. Sem evidência, o sinal aponta a página lida.
 - Marks (A) e Alexandre (C): dar `git pull`, reler o `CLAUDE.md` (regra de descobertas e IA só da Anthropic) e conferir a
   própria seção de `docs/descobertas.md`. Não precisa instalar nada: do `requirements.txt` só saiu o `openai`.
-- Daniel: perguntar ao mentor o limite de uso da chave e se a busca na web está liberada (B0.3).
+- Alexandre (C): `docs/METODOLOGIA.md` e `docs/DECISOES.md` ainda falam em "teto de 20 buscas" e em "limite da chave":
+  atualizar (agora 150, e a chave não tem limite). O item 1c do `DECISOES.md` pode ser feito.
 - Marks (A): 21 das 64 lojas lidas ficam sem CNPJ lido (KaBuM!, Electrolux, Zissou, Amaro...) e por isso caem em R ou C;
   conferir se o CNPJ está no rodapé ou numa página institucional que a coleta não abre.
 Mudei em arquivo compartilhado: `CLAUDE.md`, seção Git (puxar antes de commitar e conferir conflitos) e seção nova

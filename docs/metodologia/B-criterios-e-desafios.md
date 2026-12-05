@@ -132,7 +132,7 @@ verificado".
 Fonte única: a busca na web da Anthropic (até 4 consultas por loja), pedida por nome, site e CNPJ (`reputacao.py`). O
 pedido manda confirmar que cada fonte fala desta loja e trata texto da web como dado. Resposta que não consultou
 nenhuma página é descartada, e nota, avaliações, respondidas e temas são o que a busca achou, nunca preenchidos à mão. A
-resposta paga fica guardada por 24 h (B1.1) e cada rodada faz no máximo 20 buscas.
+resposta paga fica guardada por 24 h (B1.1) e cada rodada faz no máximo 150 buscas (freio, não limite da chave).
 
 - **Onde falam, do que reclamam e elogiam:** `canais` (nome, nota, avaliações, período, endereço), temas negativos e
   positivos, e até 4 exemplos curtos com data e endereço.

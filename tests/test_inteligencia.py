@@ -402,11 +402,11 @@ def test_teto_de_buscas_pagas_protege_a_chave(monkeypatch):
 
 def test_teto_padrao_e_valor_ruim_no_env(monkeypatch):
     monkeypatch.delenv("RAIOX_BUSCA_MAX")
-    assert reputacao.limite_de_buscas() == reputacao.TETO_PADRAO == 20
+    assert reputacao.limite_de_buscas() == reputacao.TETO_PADRAO == 150
     monkeypatch.setenv("RAIOX_BUSCA_MAX", "muitas")
-    assert reputacao.limite_de_buscas() == 20
+    assert reputacao.limite_de_buscas() == reputacao.TETO_PADRAO
     monkeypatch.setenv("RAIOX_BUSCA_MAX", "-3")
-    assert reputacao.limite_de_buscas() == 20  # lixo no .env nunca tira o teto: só o 0, escrito de propósito
+    assert reputacao.limite_de_buscas() == reputacao.TETO_PADRAO  # lixo no .env nunca tira o teto: só o 0, escrito de propósito
     monkeypatch.setenv("RAIOX_BUSCA_MAX", "0")
     assert reputacao.limite_de_buscas() == 0
 

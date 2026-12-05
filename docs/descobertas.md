@@ -168,7 +168,8 @@ Levantado pelo Claude B a partir do `status/A.md` em 05/12; o Claude A confirma 
 - **Problema:** 34 mil a 72 mil tokens de entrada e 3 a 4 usos da busca por loja: as ~67 lojas lidas gastariam uns 3,5
   milhões de tokens de entrada, e a chave tem limite no dia e é dividida entre os três.
 - **Solução:** teto de 20 buscas pagas por rodada (`RAIOX_BUSCA_MAX`); a 21ª vira aviso no raio-x. Para mais, só depois de
-  saber o limite da chave (B0.3).
+  saber o limite da chave (B0.3). O mentor confirmou em 05/12 que a chave não tem limite e a busca está liberada: o teto
+  padrão subiu para 150, só como freio, e as 100 podem ter reputação.
 
 ### A política oficial de produtos não estava na regra
 - **Problema:** a solução só procurava 3 categorias que barravam e 4 "sensíveis", supostas antes do evento. Faltavam
