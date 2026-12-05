@@ -194,6 +194,15 @@ def test_wayback_sem_captura_e_falha():
     from app.inteligencia.fontes import consultar_wayback
     vazio, _ = _wayback({"1": []})
     assert consultar_wayback("nova.com.br", vazio).resultado == "não consta"
+    tentativas = iter([httpx.ConnectError("recusou"), httpx.Response(200, json=[["timestamp"], ["20200101000000"]])])
+
+    def instavel(req):
+        item = next(tentativas)
+        if isinstance(item, Exception):
+            raise item
+        return item
+    volta = consultar_wayback("loja.com.br", httpx.Client(transport=httpx.MockTransport(instavel)))
+    assert volta.resultado == "consta"  # conexão recusada uma vez: a segunda tentativa vale
     caiu, _ = _wayback({"1": httpx.Response(503)})
     falha = consultar_wayback("loja.com.br", caiu)
     assert falha.resultado == "não verificado" and "HTTPStatusError" in falha.detalhe and falha.url

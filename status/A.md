@@ -153,6 +153,22 @@ Até lá, cada loja aberta ganha um alerta falso "Wayback Machine: consta".
 - Termos que valem para o pitch: BrasilAPI pede volume "de uma pessoa real" e proíbe varredura; rdap.org aceita até
   10 consultas em 10 s (o lote com 6 em paralelo pode bater nisso: o aviso de falha no domínio vem daí).
 
+## A3.3: ensaio de ponta a ponta na tela (aba "Ao vivo"), 4 URLs novas ao mesmo tempo
+
+Todas responderam sem erro interno, em cerca de 15 s, comparadas com a fila do lote das 11:46:
+
+| Entrada | Resultado |
+|---|---|
+| `Loja Havaianas - HTTPS://WWW.Havaianas.com.br/?utm_source=ig&gclid=abc (frete grátis!)` | ALPARGATAS S.A., A, Enterprise, P 81 R 15, posição 18 de 65 |
+| `instagram.com/farmrio` | chegou ao farmrio.com (palpite confirmado: o site aponta para o perfil), A, P 68 R 40, posição 44 |
+| `www.lojaquefechou-teste123.com.br` | quebrada: "o domínio não existe ou não resolve (DNS)", vai ao fim |
+| `https://gp.empresa.com/https-443/www.tricae.com.br/` (VPN Palo Alto) | limpo para tricae.com.br; erro "certificado de segurança inválido" (conferido: a Tricae está mesmo quebrada) |
+
+Corrigido no ensaio: o Wayback recusou conexão em 2 de 3 tentativas para a Farm; agora tenta de novo uma vez e,
+se falhar, deixa aviso "falha" para o raio-x não ir ao cache (antes a falha ficava guardada).
+**Alexandre, para a demo:** use 1 entrada de cada tipo como acima; a de VPN mostra a limpeza, mas escolha uma loja
+que abra (ex.: `https://gp.empresa.com/https-443/www.havaianas.com.br/`). Rode antes o lote de novo: a fila é das 11:46.
+
 ## Fazendo
 
 Nada; próximo é A2.6 (Procon-SP).

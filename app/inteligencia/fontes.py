@@ -62,8 +62,11 @@ def consultar_wayback(dominio: str, cliente: httpx.Client, fora_do_ar: bool = Fa
     lista = f"https://web.archive.org/web/*/{dominio}"
 
     def pedir(**extra) -> list[list[str]]:
-        resposta = cliente.get(WAYBACK_CDX, params={"url": dominio, "output": "json", "fl": "timestamp,statuscode", **extra},
-                               timeout=TIMEOUT_WAYBACK)
+        params = {"url": dominio, "output": "json", "fl": "timestamp,statuscode", **extra}
+        try:
+            resposta = cliente.get(WAYBACK_CDX, params=params, timeout=TIMEOUT_WAYBACK)
+        except httpx.TransportError:  # o Archive recusa conexão de vez em quando: uma nova tentativa
+            resposta = cliente.get(WAYBACK_CDX, params=params, timeout=TIMEOUT_WAYBACK)
         resposta.raise_for_status()
         return (resposta.json() or [])[1:]  # a primeira linha é o cabeçalho
 
@@ -152,7 +155,10 @@ def enriquecer(coleta: Coleta) -> Enriquecimento:
             except Exception as erro:
                 extra.avisos.append(f"falha ao consultar o domínio: {type(erro).__name__}")
         if proprio:  # também na loja fora do ar: a última captura diz até quando ela existiu
-            extra.checagens.append(consultar_wayback(proprio, cliente, fora_do_ar=coleta.status == "quebrada"))
+            arquivo = consultar_wayback(proprio, cliente, fora_do_ar=coleta.status == "quebrada")
+            extra.checagens.append(arquivo)
+            if arquivo.detalhe.startswith("consulta falhou"):  # aviso "falha": o raio-x não vai ao cache
+                extra.avisos.append(f"falha ao consultar o Wayback Machine: {arquivo.detalhe}")
         if coleta.url_final or proprio:
             extra.checagens.append(consultar_safe_browsing(coleta.url_final or f"https://{proprio}/", cliente))
     if coleta.status != "quebrada":
