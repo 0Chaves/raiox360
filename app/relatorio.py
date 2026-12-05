@@ -13,8 +13,37 @@ def indice(r: RaioX) -> int:
     return round(r.avaliacao.potencial * (100 - r.avaliacao.risco) / 100)
 
 
+def analisavel(r: RaioX) -> bool:
+    return r.coleta.status == "ok"
+
+
+def _id(r: RaioX):
+    return (0, int(r.id), "") if r.id.isdigit() else (1, 0, r.id)
+
+
+def _chave_fila(r: RaioX):
+    """Analisáveis primeiro, na ordem A, B, C, D, R e, dentro dela, pelo índice; não analisáveis vão ao fim."""
+    return (not analisavel(r), ORDEM[r.avaliacao.prioridade], -indice(r), _id(r))
+
+
+def numerar(lista: list[RaioX]) -> list[RaioX]:
+    """Preenche posicao_na_fila. Linha repetida (mesmo_parceiro_que) não ocupa posição: herda a do parceiro."""
+    primeiras = [r for r in lista if not r.mesmo_parceiro_que]
+    for posicao, r in enumerate(sorted(primeiras, key=_chave_fila), 1):
+        r.posicao_na_fila = posicao
+    por_id = {r.id: r.posicao_na_fila for r in primeiras}
+    for r in lista:
+        if r.mesmo_parceiro_que:
+            r.posicao_na_fila = por_id.get(r.mesmo_parceiro_que)
+    return lista
+
+
 def ordenar(lista: list[RaioX]) -> list[RaioX]:
-    return sorted(lista, key=lambda r: (ORDEM[r.avaliacao.prioridade], -indice(r)))
+    """Na ordem da fila; a linha repetida vem logo depois da primeira do mesmo parceiro."""
+    if any(r.posicao_na_fila is None and not r.mesmo_parceiro_que for r in lista):
+        numerar(lista)
+    sem_posicao = len(lista) + 1
+    return sorted(lista, key=lambda r: (r.posicao_na_fila or sem_posicao, bool(r.mesmo_parceiro_que), _chave_fila(r)))
 
 
 def nome_da_loja(r: RaioX) -> str:
@@ -35,7 +64,8 @@ def linha(r: RaioX) -> dict:
     a, c, e = r.avaliacao, r.coleta, r.enriquecimento
     medido = a.potencial or a.risco
     dados = {
-        "id": r.id, "prioridade": a.prioridade, "o que fazer": PRIORIDADES[a.prioridade], "loja": nome_da_loja(r),
+        "posição na fila": r.posicao_na_fila, "id": r.id, "mesmo parceiro que": r.mesmo_parceiro_que,
+        "prioridade": a.prioridade, "o que fazer": PRIORIDADES[a.prioridade], "loja": nome_da_loja(r),
         "url_bruta": r.entrada,
         "status": c.status, "motivo": c.motivo, "site analisado": c.url_final, "como chegou ao site": c.origem_do_site,
         "segmento": f"{a.segmento} - {NOMES_SEGMENTO[a.segmento]}" if medido else "",

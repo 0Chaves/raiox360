@@ -4,7 +4,9 @@ from fastapi.testclient import TestClient
 
 from app.api import app
 from app.entrada import ler_linhas, ler_urls
+from app.modelos import Alvo, Avaliacao, Coleta, RaioX
 from app.pipeline import analisar
+from app.relatorio import numerar, ordenar
 from scripts.lote import rodar, salvar
 
 
@@ -32,6 +34,20 @@ def test_lote_mantem_uma_linha_por_linha_da_planilha(loja, tmp_path):
     assert len(tabela) == len(linhas) and sorted(tabela["id"]) == ["10", "11", "12"]
 
 
+def _raio(ident, prioridade, potencial=50, risco=10, status="ok", parceiro=""):
+    return RaioX(entrada=ident, id=ident, mesmo_parceiro_que=parceiro,
+                 coleta=Coleta(alvo=Alvo(entrada=ident), status=status, motivo="" if status == "ok" else "HTTP 403"),
+                 avaliacao=Avaliacao(prioridade=prioridade, potencial=potencial, risco=risco))
+
+
+def test_posicao_na_fila():
+    lista = [_raio("1", "R"), _raio("2", "B"), _raio("3", "A", 60), _raio("4", "R", 0, 0, "bloqueada"),
+             _raio("5", "A", 90), _raio("6", "A", 90, parceiro="5"), _raio("7", "D"), _raio("8", "C")]
+    numerar(lista)
+    assert {r.id: r.posicao_na_fila for r in lista} == {"5": 1, "6": 1, "3": 2, "2": 3, "8": 4, "7": 5, "1": 6, "4": 7}
+    assert [r.id for r in ordenar(lista)] == ["5", "6", "3", "2", "8", "7", "1", "4"]
+
+
 def test_pipeline_e_cache(loja):
     primeiro = analisar(loja)
     assert primeiro.coleta.status == "ok" and not primeiro.erros
@@ -45,6 +61,7 @@ def test_lote_gera_evidencias(loja, tmp_path):
     salvar(resultados, tmp_path)
     tabela = pd.read_excel(tmp_path / "raiox.xlsx")
     assert len(tabela) == 5 and tabela.iloc[0]["prioridade"] == "A"
+    assert list(tabela["posição na fila"]) == [1, 2, 3, 4, 5] and sorted(tabela["id"]) == [1, 2, 3, 4, 5]
     assert "Entradas analisadas: **5**" in (tmp_path / "evidencias.md").read_text(encoding="utf-8")
 
 

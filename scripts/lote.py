@@ -13,7 +13,7 @@ import pandas as pd
 
 from app.entrada import ler_linhas
 from app.pipeline import analisar
-from app.relatorio import evidencias, linha, ordenar
+from app.relatorio import evidencias, linha, numerar, ordenar
 
 
 def rodar(entradas: list[str], paralelo: int = 6, usar_cache: bool = True, avisar=print, ids: list[str] | None = None) -> list:
@@ -28,7 +28,7 @@ def rodar(entradas: list[str], paralelo: int = 6, usar_cache: bool = True, avisa
             r.id = ids[i]
             a = r.avaliacao
             avisar(f"[{feitas}/{len(entradas)}] {a.prioridade} {r.coleta.status:9} {a.segmento} P{a.potencial:3} R{a.risco:3} {r.entrada[:70]}")
-    return resultados
+    return numerar(resultados)
 
 
 def salvar(resultados: list, pasta: Path) -> None:

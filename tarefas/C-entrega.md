@@ -18,8 +18,8 @@
 
 - [x] **C1.1** Leitor da planilha: manter `id` e `url_bruta`; linha vazia também sai, como "inválida". Hoje ela é descartada e o `id` se perde. Pronto quando: teste com linha vazia e saída com o mesmo número de linhas.
 - [x] **C1.2** Primeiro lote completo, mesmo sem IA. Pronto quando: v1 no repositório até 11:15 (`git add -f saida`).
-- [ ] **C1.3** Mesmo parceiro em mais de uma linha: analisar uma vez e preencher `mesmo_parceiro_que` (usa `chave_parceiro` do A).
-- [ ] **C1.4** `posicao_na_fila`: ordem A, B, C, D, R; repetido não ocupa posição nova; não analisável vai ao fim com o motivo.
+- [ ] **C1.3** (bloqueado: espera a chave_parceiro do A1.5) Mesmo parceiro em mais de uma linha: analisar uma vez e preencher `mesmo_parceiro_que` (usa `chave_parceiro` do A).
+- [x] **C1.4** `posicao_na_fila`: ordem A, B, C, D, R; repetido não ocupa posição nova; não analisável vai ao fim com o motivo.
 
 ## Etapa 2 · O que o kit exige (11:15 a 13:00)
 

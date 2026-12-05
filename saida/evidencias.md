@@ -1,34 +1,34 @@
 # Evidências do teste em lote
 
-Gerado em 05/12/2026 10:19.
+Gerado em 05/12/2026 10:26.
 
 - Entradas analisadas: **100**
-- Acesso: 70 ok, 19 bloqueada, 8 quebrada, 2 sem_site, 1 erro
+- Acesso: 68 ok, 21 bloqueada, 8 quebrada, 2 sem_site, 1 erro
 - Entradas corrigidas ou desembrulhadas: 8
 - Perfis e agregadores: 3, com site encontrado em 1
-- CNPJ achado no site: 45, confirmado na base pública: 45
+- CNPJ achado no site: 42, confirmado na base pública: 42
 - Reputação verificada com fontes: 0
 - Análise escrita por IA: 0
 - Entradas com algum erro interno: 0
-- Tempo médio por entrada: 3.2s
+- Tempo médio por entrada: 2.4s
 
 ## Segmentos (lojas analisadas)
 
 | segmento | lojas |
 |---|---|
-| Enterprise | 44 |
+| Enterprise | 41 |
 | Growth | 18 |
-| Long tail | 7 |
+| Long tail | 8 |
 | Digital | 1 |
 
 ## Prioridade
 
 | prioridade | entradas |
 |---|---|
-| A - ir atrás | 46 |
-| R - revisar à mão | 34 |
-| C - só com análise de risco | 11 |
-| D - não prospectar | 6 |
+| A - ir atrás | 43 |
+| R - revisar à mão | 37 |
+| C - só com análise de risco | 10 |
+| D - não prospectar | 7 |
 | B - vale em escala | 3 |
 
 ## Ir atrás primeiro
@@ -38,7 +38,6 @@ Gerado em 05/12/2026 10:19.
 - LUPO: potencial 100, risco 5 (https://www.lupo.com.br)
 - SUPLEY LABORATORIO DE ALIMENTOS E SUPLEMENTOS NUTRICIONAIS LTDA: potencial 100, risco 5 (https://www.maxtitanium.com.br:443/)
 - COBASI: potencial 100, risco 5 (https://www.cobasi.com.br/)
-- TERABYTE SHOP: potencial 100, risco 5 (https://www.terabyteshop.com.br/)
 - SUPER 25 COMERCIO ELETRONICO DE OCULOS E ACESSORIOS LTDA: potencial 100, risco 5 (https://loja.chillibeans.com.br/)
 - RI HAPPY: potencial 100, risco 5 (https://www.rihappy.com.br)
 - FILA BR: potencial 100, risco 5 (https://www.fila.com.br/)
@@ -48,6 +47,7 @@ Gerado em 05/12/2026 10:19.
 - SUPLEY LABORATORIO DE ALIMENTOS E SUPLEMENTOS NUTRICIONAIS LTDA: potencial 100, risco 15 (https://www.probiotica.com.br)
 - TOK & STOK: potencial 88, risco 5 (https://www.tokstok.com.br/)
 - AVENUE HOCHE COMERCIO VAREJISTA DE PRODUTOS LTDA: potencial 86, risco 5 (https://www.sephora.com.br)
+- SALLVE COMERCIO DE COSMETICOS LTDA.: potencial 86, risco 5 (https://www.sallve.com.br)
 
 ## Não analisadas, com o motivo
 
@@ -63,7 +63,9 @@ Gerado em 05/12/2026 10:19.
 | https://www.natura.com.br/ | bloqueada | acesso negado pelo site (HTTP 403) |
 | https://www.boticario.com.br/ | bloqueada | acesso negado pelo site (HTTP 403) |
 | https://www.quemdisseberenice.com.br/ | bloqueada | acesso negado pelo site (HTTP 403) |
+| https://www.leroymerlin.com.br/black-friday | bloqueada | acesso negado pelo site (HTTP 403) |
 | www.petz.com.br | bloqueada | acesso negado pelo site (HTTP 403) |
+| http://terabyteshop.com.br | bloqueada | acesso negado pelo site (HTTP 403) |
 | https://www.nike.com.br/?utm_source=instagram&utm_medium=bio&utm_campaign=bf26 | bloqueada | acesso negado pelo site (HTTP 403) |
 | http://drogasil.com.br | bloqueada | acesso negado pelo site (HTTP 403) |
 | https://www.drogaraia.com.br/?utm_source=instagram&utm_medium=bio&utm_campaign=bf26 | bloqueada | acesso negado pelo site (HTTP 403) |

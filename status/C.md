@@ -1,6 +1,6 @@
 # Status C · Alexandre
 
-Atualizado: 05/12 10:20, C1.2 feito (C0.3 pendente: perguntas ao mentor)
+Atualizado: 05/12, C1.4 feito; C1.3 bloqueado (A1.5); C0.3 pendente
 Feito:
 - C0.2: planilha do kit (pág. 18) em `dados/urls.csv`: 100 linhas, colunas `id,url_bruta`, ids 1 a 100.
   O link de exportação pede login do Google; li pela conta do Alexandre.
@@ -13,6 +13,9 @@ Feito:
   - prioridade: 46 A, 3 B, 11 C, 6 D, 34 R; segmentos das ok: 44 E, 18 G, 7 L, 1 D
   - CNPJ achado e confirmado: 45. Reputação verificada: 0 (busca desligada).
   - Para o B olhar: 44 de 70 lojas viraram Enterprise e muitas saem com potencial 100 e risco 5.
-Fazendo: C1.3 (mesmo parceiro), depende da `chave_parceiro` do A (A1.5).
-Preciso de (de quem): nada por enquanto.
+- C1.4: `posicao_na_fila` em `relatorio.numerar`: analisáveis (status ok) em A, B, C, D, R pelo índice; não
+  analisáveis no fim, com o motivo; linha com `mesmo_parceiro_que` herda a posição do parceiro. Saída refeita:
+  colunas "posição na fila", "id" e "mesmo parceiro que". Na segunda rodada: 68 ok, 21 bloqueada (sites oscilam).
+Fazendo: C2.1 (planilha final). C1.3 espera a `chave_parceiro` (A1.5).
+Preciso de (de quem): `chave_parceiro` preenchida (Marks, A1.5) para o C1.3.
 Mudei em arquivo compartilhado: nada.
