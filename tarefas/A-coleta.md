@@ -25,7 +25,7 @@
 ## Etapa 2 · O que o kit exige (11:15 a 13:00)
 
 - [x] **A2.1** O que a loja vende: preencher `categorias` e `produtos_amostra` (menu, coleções, sitemap, dados estruturados). O B depende disso para risco e fit.
-- [ ] **A2.2** Faixa de preço: preencher `preco_minimo` e `preco_maximo`, além do mediano.
+- [x] **A2.2** Faixa de preço: preencher `preco_minimo` e `preco_maximo`, além do mediano.
 - [ ] **A2.3** Prova: preencher `evidencias` (campo, valor, URL, trecho) para plataforma, pagamentos, CNPJ, políticas, preços e contatos.
 - [ ] **A2.4** Nota exibida pela própria loja em `avaliacao_no_site` (dados estruturados da página), para o B comparar com fontes de fora.
 - [ ] **A2.5** Wayback Machine em `checagens` (`app/inteligencia/fontes.py`, agora seu): primeira captura; em loja fora do ar, a última. Conferir limites e termos.

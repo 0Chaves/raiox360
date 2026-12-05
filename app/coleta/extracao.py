@@ -54,6 +54,11 @@ DIGITAIS = {
     "assinatura": r"\bassinatura (mensal|anual)\b|\bplano (mensal|anual)\b",
 }
 _PRECO = re.compile(r"R\$\s?(\d{1,3}(?:\.\d{3})+,\d{2}|\d+,\d{2})")
+# Valores em R$ que não são preço de produto: parcela ("3 x de R$ 26,66"), frete, cashback, economia.
+_NAO_PRECO = re.compile(
+    r"(?i)\d{1,2}\s?x\s?(?:de\s?)?R\$\s?[\d.,]+"
+    r"|(?:frete gr[aá]tis|compras|pedidos|acima)\s+(?:acima\s+)?de\s+R\$\s?[\d.,]+"
+    r"|(?:economize|ganhe|cashback(?: de)?|desconto de|cupom de|b[oô]nus de|faltam(?: apenas)?)\s+R\$\s?[\d.,]+")
 # Itens de menu que não dizem o que a loja vende: conta, ajuda, institucional, campanhas e promoções.
 _NAO_CATEGORIA = re.compile(
     r"(?i)\b(entr(ar|e)|login|cadastr|minha conta|conta\b|carrinho|sacola|ajuda|atendimento|pedidos?|cliente|"
@@ -230,7 +235,7 @@ def extrair(pagina: str, url: str) -> dict:
     for tag in sopa(["script", "style", "noscript", "svg", "template"]):
         tag.decompose()
     texto = re.sub(r"\s+", " ", sopa.get_text(" ")).strip()
-    precos += [_numero(p) for p in _PRECO.findall(texto)]
+    precos += [_numero(p) for p in _PRECO.findall(_NAO_PRECO.sub(" ", texto))]
 
     host = urlsplit(url).netloc
     redes, politicas, uteis, emails, telefones = {}, [], [], [], []
@@ -295,6 +300,16 @@ def juntar(base: dict, outra: dict) -> None:
 
 def preco_mediano(precos: list[float]) -> float | None:
     return round(statistics.median(precos), 2) if precos else None
+
+
+def faixa_de_preco(precos: list[float]) -> tuple[float | None, float | None]:
+    """Menor e maior preço vistos. Com 20 ou mais preços, descarta 5% de cada ponta (brinde, kit gigante, erro de leitura)."""
+    if not precos:
+        return None, None
+    ordem = sorted(precos)
+    corte = len(ordem) // 20 if len(ordem) >= 20 else 0
+    ordem = ordem[corte:len(ordem) - corte]
+    return round(ordem[0], 2), round(ordem[-1], 2)
 
 
 def _locs(xml: str) -> list[str]:

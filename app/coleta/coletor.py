@@ -3,7 +3,7 @@ from urllib.parse import urlsplit
 
 from ..modelos import Coleta
 from .acesso import abrir, baixar, diagnosticar, novo_cliente
-from .extracao import contar_produtos, extrair, juntar, nome_do_endereco, preco_mediano
+from .extracao import contar_produtos, extrair, faixa_de_preco, juntar, nome_do_endereco, preco_mediano
 from .limpeza import chave_parceiro, dominio_raiz, limpar, normalizar
 from .social import PERFIL_VAZIO, site_do_perfil
 
@@ -73,6 +73,7 @@ def _coletar(entrada: str) -> Coleta:
         avisos.append("loja dentro de marketplace: os sinais técnicos são do marketplace")
         dados["plataforma"], dados["marketing"], dados["cnpjs"], dados["politicas"] = "", [], [], []
     precos = dados.pop("precos")
+    dados["preco_minimo"], dados["preco_maximo"] = faixa_de_preco(precos)
     dados.pop("links_uteis")
     dados["redes"] = {**dados["redes"], **redes}
     dados["texto"] = dados["texto"][:7000]

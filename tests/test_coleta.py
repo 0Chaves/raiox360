@@ -118,6 +118,31 @@ def test_categorias_e_produtos_da_pagina():
     assert "Comprar" not in d["produtos_amostra"]
 
 
+def test_precos_sem_parcela_frete_ou_cashback():
+    from app.coleta.extracao import extrair
+    # trechos reais: beide (id 65), lojamaismu (71) e zissou (56)
+    pagina = """<p>CALÇA PRETA R$79,99 -20% Comprando 4 ou mais R$219,99 3 x de R$26,66 sem juros</p>
+    <p>De R$83,88 R$58,10 3% OFF NO PIX ou R$59,90 em 3 x de R$19,97</p>
+    <p>Colchão R$ 17.990,00 ou R$ 16.730,70 no PIX ou 10 x de R$ 1.799,00</p>
+    <p>Frete grátis acima de R$ 299,00. Ganhe R$ 20,00 de cashback.</p>
+    <p>MINHA SACOLA Faltam R$ 5,00 para você ganhar Frete grátis</p>"""  # sephora (23)
+    precos = sorted(extrair(pagina, "https://loja.com.br")["precos"])
+    assert precos == [58.1, 59.9, 79.99, 83.88, 219.99, 16730.7, 17990.0]
+
+
+def test_faixa_de_preco():
+    from app.coleta.extracao import faixa_de_preco
+    assert faixa_de_preco([]) == (None, None)
+    assert faixa_de_preco([79.99, 58.1, 219.99]) == (58.1, 219.99)
+    muitos = [2.0] + [float(p) for p in range(50, 88)] + [99999.0]  # 40 preços: corta 2 de cada ponta
+    assert faixa_de_preco(muitos) == (51.0, 86.0)
+
+
+def test_coleta_preenche_faixa(loja):
+    c = coletar(loja)  # a loja falsa mostra R$ 299,90 e R$ 189,90
+    assert (c.preco_minimo, c.preco_maximo) == (189.9, 299.9)
+
+
 @pytest.mark.parametrize("url,nome", [
     ("https://loja.com.br/products/camiseta-preta-basica", "camiseta preta basica"),
     ("https://loja.vtex.com.br/tenis-corrida-x-123/p", "tenis corrida x"),

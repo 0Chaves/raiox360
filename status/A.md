@@ -76,9 +76,16 @@ De onde vem: JSON-LD (`Product.name`, `Product.category`, `BreadcrumbList`), men
 nomes tirados dos endereços do sitemap. Itens de conta, ajuda, institucional e campanha são filtrados.
 Limite: é heurística; pode sobrar um item de menu que não é categoria (ex.: "Cartões Renner").
 
+**A2.2 pronto: `coleta.preco_minimo` e `coleta.preco_maximo`** (o `preco_mediano` também melhorou). Nas 59 ok,
+43 têm faixa. Antes, parcela entrava como preço ("3 x de R$26,66" virava o mínimo da beide); agora saem parcela,
+frete ("frete grátis acima de", "faltam R$ 5,00 para frete"), cashback e economia. Preço no PIX e preço antigo
+("De R$ 83,88") ficam: são preços da loja. Com 20 ou mais preços, corta 5% de cada ponta.
+Sem preço (16): lojas VTEX, Shopify e outras que montam o preço em JavaScript (americanas, kabum, insider,
+vivara, renner, dafiti...). Para essas, o B deve tratar faixa como "não verificado".
+
 ## Fazendo
 
-A2.2 (preco_minimo e preco_maximo).
+A2.3 (evidências com endereço, que o C pediu).
 
 ## Para conferir em A3.1
 
