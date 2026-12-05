@@ -1,30 +1,51 @@
-# Claude B: Inteligência
+# Claude B · Daniel · Inteligência e os dois desafios
 
 ## Texto de partida (colar no seu Claude)
 
-> Você é o Claude B (Inteligência) do time RaioX360. Leia CLAUDE.md, docs/DESAFIO.md, docs/PLANO.md e tarefas/B-inteligencia.md.
-> Edite só os arquivos do seu papel. Siga as tarefas na ordem, com os testes passando, e faça commit e push a cada avanço.
-> Registre o andamento em status/B.md. Nunca mostre nem grave a chave de API. Comece pela tarefa 1.
+> Você é o Claude B e trabalha com o Daniel (Inteligência e os dois desafios) no time RaioX360. Leia CLAUDE.md,
+> docs/ANALISE_KIT.md, docs/PLANO.md, o kit em docs/ e tarefas/B-inteligencia.md. Trabalhe pelo checklist, na ordem
+> das etapas, seguindo as regras de marcação do CLAUDE.md. Edite só os arquivos do seu papel. Nunca mostre nem grave
+> a chave de API. Comece pelo primeiro item aberto.
 
-## Tarefas, em ordem
+**Entrega que depende de você:** as quatro lentes, o squad justificado, os alertas com prova e os dois desafios.
 
-1. Ligar a IA: no `.env`, `LLM_PROVIDER` e a chave. Rodar `python -m scripts.testar_llm`. Se o modelo padrão não
-   existir, o script lista os que a chave enxerga: ajustar `*_MODEL`. Configurar também a reserva, se houver.
-2. Voz do cliente: `RAIOX_BUSCA=anthropic|openai|gemini` e `python -m scripts.testar_llm "Nome de loja conhecida"`.
-   Abrir as fontes e conferir que são reais e daquela loja. Essas integrações só viram respostas simuladas até agora.
-3. Exemplos da Appmax: colar em `conhecimento/exemplos.md` (fora do comentário) e ajustar
-   `conhecimento/produtos_appmax.json` (nomes oficiais, segmentos, gatilhos). O catálogo atual veio do site público.
-4. Gabarito: o time julga de 10 a 15 lojas em `dados/gabarito.csv` (`url;segmento;prioridade;produto`).
-   Rodar `python -m scripts.avaliar dados/gabarito.csv` e ajustar limites e pesos em `pontuacao.py`.
-5. Ler 10 raios-x inteiros: as quatro perguntas respondem de verdade? Alguma frase sem fato por trás?
-6. Plano B sem chave de API (confirmar antes se a regra do evento permite): um provedor `claude_code` em `llm.py`
-   que chama o Claude Code em modo não interativo (`claude -p`). Conferir as opções com `claude --help` e rodar sem
-   ferramentas liberadas, porque o texto dos sites entra no pedido.
-7. Plano B sem busca: `conhecimento/reputacao_manual.json`, por domínio, com nota, resumo e links consultados,
-   lido em `reputacao.py`. Sem link, não conta como verificada.
+## Etapa 0 · Preparar (até 10:15)
 
-## Pronto quando
+- [ ] **B0.1** Clonar, rodar os testes e configurar `git config user.name` e `user.email` do Daniel.
+- [ ] **B0.2** Chave OpenAI do time só no `.env`: `LLM_PROVIDER=openai`, `RAIOX_BUSCA=openai`. Rodar `python -m scripts.testar_llm "Nome de loja"`. Ajustar `OPENAI_MODEL` se o padrão não existir. Pronto quando: IA e busca respondem com fontes reais.
+- [ ] **B0.3** Perguntar o limite de uso da chave e se a busca na web está liberada.
 
-- IA e busca funcionando (ou o plano B escolhido e escrito em `status/B.md`).
-- Exemplos oficiais aplicados.
-- Acerto medido no gabarito, para citar no pitch.
+## Etapa 1 · As 100 rodando (10:15 a 11:15)
+
+- [ ] **B1.1** Proteger o limite: guardar a resposta da busca de reputação por consulta. Hoje todo o cache zera a cada mudança no código. (`app/db.py` é compartilhado: avisar.)
+- [ ] **B1.2** Medir 5 leads (tempo e uso da chave) e estimar as 100. Pronto quando: estimativa em `status/B.md` antes do lote com IA.
+- [ ] **B1.3** Trocar `conhecimento/produtos_appmax.json` pelos 10 produtos oficiais (kit, pág. 22), cada um com os sinais que o ligam à loja.
+- [ ] **B1.4** Política de risco (kit, págs. 23 e 24): proibidos, restritos e zona cinzenta em `conhecimento/`, preenchendo `alertas_politica` com trecho e endereço. Veículos: zona cinzenta. Pronto quando: há teste de acerto e de falso positivo.
+
+## Etapa 2 · O que o kit exige (11:15 a 13:00)
+
+- [ ] **B2.1** Desafio 01: `fit` com os 10 produtos em ordem, nota de 0 a 100, porquê e sinais, para cada lead. Pronto quando: toda nota se explica pelos sinais.
+- [ ] **B2.2** Regra de squad com pesos: categoria, porte e volume, plataforma, complexidade, físico ou digital; assinatura e recorrência vão para Digital; `squad_alternativo` quando ficar entre dois; justificativa em `segmento_motivo`; `oferecer_depois`.
+- [ ] **B2.3** Lentes Comercial (`comercial`: o que vende, para quem, faixa de preço, tamanho estimado, presença digital) e Suporte (`pontos_de_atencao`: integração, volume de pedidos, perfil do cliente final, dúvidas que vão chegar).
+- [ ] **B2.4** Prova: todo sinal que forma nota ou alerta com `fonte` preenchida (usa `evidencias` do A).
+- [ ] **B2.5** Desafio 02: `canais`, temas, `tendencia` com a base, `exemplos` curtos com data e endereço. Sem dado datado: "sem dados".
+- [ ] **B2.6** Opinião real x falsa em `alertas_autenticidade`: só nota máxima, rajada de elogios, texto repetido, reclamação sem resposta.
+- [ ] **B2.7** `divergencias`: nota no site x fora, nome ou idade declarados x CNPJ e domínio. Mostrar as duas versões.
+- [ ] **B2.8** Escrever `docs/metodologia/B-criterios-e-desafios.md`: hipóteses e de onde vieram, tabela de sinais e pesos, prioridade, squad, fit e percepção.
+
+## Etapa 3 · Qualidade e ao vivo (13:00 a 13:45)
+
+- [ ] **B3.1** Gabarito de 10 a 15 lojas julgadas pelo time (`dados/gabarito.csv`); rodar `scripts.avaliar` e ajustar pesos. Serve para calibrar, não entra na entrega.
+- [ ] **B3.2** Ler 10 raios-x inteiros. Pronto quando: nenhuma frase sem fato ou fonte por trás.
+- [ ] **B3.3** Tempo ao vivo: 3 URLs em paralelo em menos de 90 s, com IA e busca (ajustar limite de tempo e tentativas).
+- [ ] **B3.4** Anotar na metodologia o que testou e descartou e onde a regra erra.
+
+## Etapa 4 · Entregar (13:45 a 14:30)
+
+- [ ] **B4.1** Revisar os 10 primeiros da fila e todos os alertas de política.
+- [ ] **B4.2** Conferir que a chave não está em nenhum arquivo do repositório.
+
+## Etapa 5 · Pitch (depois das 14:30, sem mexer no código)
+
+- [ ] **B5.1** Justificar 2 roteamentos para a banca (um claro e um entre dois squads), com os sinais.
+- [ ] **B5.2** Preparar respostas: por que esses pesos, como separam avaliação falsa, onde o método erra.

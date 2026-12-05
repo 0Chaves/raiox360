@@ -1,7 +1,8 @@
 # RaioX360
 
 Raio-x de leads a partir de uma URL, mesmo suja: entende o negócio, mede potencial e risco, responde as quatro
-perguntas do desafio e indica o produto Appmax. Plano do time em [docs/PLANO.md](docs/PLANO.md).
+perguntas do desafio e indica o produto Appmax. [Plano do time](docs/PLANO.md) · [Análise do kit](docs/ANALISE_KIT.md) ·
+[Kit oficial](docs/Kit_dos_participantes_Raio-X_360.pdf) · checklists em [tarefas/](tarefas/).
 
 ## Rodar
 
@@ -13,6 +14,7 @@ Precisa de Python 3.10 ou mais novo.
 | Testes | `.\iniciar.bat testes` | `bash iniciar.sh testes` |
 | Lote | `.\iniciar.bat lote dados\urls.csv` | `bash iniciar.sh lote dados/urls.csv` |
 | API (`/docs`) | `.\iniciar.bat api` | `bash iniciar.sh api` |
+| Andamento do time | `.\iniciar.bat progresso` | `bash iniciar.sh progresso` |
 
 Sem chave nenhuma, roda só com regras. Para ligar a IA e a busca de reputação, preencha o `.env`.
 

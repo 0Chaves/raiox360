@@ -1,5 +1,7 @@
 # Desafio: Riox360 (texto como recebido pelo time, 05/12/2026)
 
+> O [kit oficial](Kit_dos_participantes_Raio-X_360.pdf) detalha o desafio e prevalece sobre este texto.
+
 Ferramenta de analise de URLs de clientes
 
 Receber URl -> passar pela pipeline -> entender o negocio -> medir potencial e risco (loja com potencial alto e risco alto talvez nao seja boa escolha, mas potencial baixo e risco baixo seja melhor) -> analise 360 (tudo que conseguir extrair das informações daquela loja)
