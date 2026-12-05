@@ -16,6 +16,26 @@ Atualizado: 05/12 12:50, etapa 3 concluída; A4.2 em prévia
    (ids 6, 21, 59, 64), ao Procon-SP (91 a 96) e ao Safe Browsing. Detalhes na seção abaixo.
 3. "CS: oferecer depois" está vazia nas 100: confira se é esperado.
 
+## Kit (PDF) contra o projeto, 13:15: o que ainda falta (Daniel e Alexandre)
+
+Conferi as 26 páginas do kit contra a planilha das 12:43, a `METODOLOGIA.md` e os checklists. A parte A cobre tudo o
+que é dela (ruídos da pág. 20, mesmo parceiro, as 7 fontes da pág. 25 com termos, fontes que discordam). Falta:
+
+1. **Chave da Anthropic no limite de gasto** (`status/B.md`: "regain access on 2027-01-01"). Sem ela, o lote final
+   sai sem narrativa e reputação novas e a demo ao vivo fica sem IA. Hoje só 17 das 100 têm fonte de reputação.
+   **Alguém pede ao mentor para subir o teto, agora.**
+2. **Lente CS (pág. 5), "o que oferecer depois da entrada":** coluna "CS: oferecer depois" vazia nas 100 (B ou C).
+3. **Desafio 02 (pág. 9), "separar opinião real de avaliação falsa":** coluna "opinião real ou falsa?" vazia nas 64
+   linhas da aba percepção. "nota exibida no site" também vazia: é esperado (nenhuma loja declara a nota), mas dá para
+   mostrar o serviço de avaliação que a loja usa; a coleta já guarda isso em evidências `selo_de_avaliacao`
+   (Trustvox, Ebit, Konfidency...) em 22 lojas.
+4. **`docs/METODOLOGIA.md` ainda tem `[pendente]`** (B2.2, B3.1, A3.4/B3.4). Vale 35 pontos. O A3.4 está pronto em
+   `docs/metodologia/A-fontes-e-coleta.md`, seções 6 e 7: Alexandre, pode tirar a marca do A.
+5. **Itens abertos que o kit cobra:** B2.2 (squad com pesos), **B5.1 (justificar 2 roteamentos, pedido explícito da
+   pág. 21)**, B3.4, C3.2 a C3.4 (pitch e ensaio), C4.1 a C4.3 (lote final e tag `entrega`).
+6. **33 linhas sem squad** (as não analisáveis). O kit diz "indica para onde cada lead iria": ter a frase pronta no
+   pitch (sem leitura do site, sem squad; vai para revisão) ou mostrar um squad provável marcado como "não verificado".
+
 ## Rascunho A5.1: respostas da coleta para o pitch (Alexandre, use à vontade)
 
 - **Link sujo:** limpamos sem rede: maiúsculas, `hxxps`, `[.]`, espaço no domínio, rastreio (utm, fbclid, gclid),
