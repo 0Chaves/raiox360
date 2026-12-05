@@ -49,8 +49,8 @@ Levantado pelo Claude B a partir do `status/A.md` em 05/12; o Claude A confirma 
 - **Problema:** a Cacau Show sai D, "não ofertar": o único CNPJ achado no site é de uma filial (ordem 0002) que consta
   como BAIXADA na BrasilAPI. A solução não conferia a matriz.
 - **Solução:** filial parada não barra sozinha. A solução consulta o estabelecimento 0001: ativa, vale a matriz e as duas
-  situações aparecem em divergências; também parada, barra; sem resposta, "revisar à mão". A situação da matriz da Cacau
-  Show só será conhecida na próxima rodada do lote (B2.4).
+  situações aparecem em divergências; também parada, barra; sem resposta, "revisar à mão". No lote rodado depois, a
+  matriz consta ATIVA e a Cacau Show sai A, com as duas situações à mostra (B2.4).
 
 ### Catálogo de produtos não era o oficial
 - **Problema:** o catálogo tinha sido suposto antes do evento. O kit (pág. 22) traz 10 produtos, e o C relatou
