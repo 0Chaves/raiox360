@@ -1,0 +1,85 @@
+# Evidências do teste em lote
+
+Gerado em 05/12/2026 10:19.
+
+- Entradas analisadas: **100**
+- Acesso: 70 ok, 19 bloqueada, 8 quebrada, 2 sem_site, 1 erro
+- Entradas corrigidas ou desembrulhadas: 8
+- Perfis e agregadores: 3, com site encontrado em 1
+- CNPJ achado no site: 45, confirmado na base pública: 45
+- Reputação verificada com fontes: 0
+- Análise escrita por IA: 0
+- Entradas com algum erro interno: 0
+- Tempo médio por entrada: 3.2s
+
+## Segmentos (lojas analisadas)
+
+| segmento | lojas |
+|---|---|
+| Enterprise | 44 |
+| Growth | 18 |
+| Long tail | 7 |
+| Digital | 1 |
+
+## Prioridade
+
+| prioridade | entradas |
+|---|---|
+| A - ir atrás | 46 |
+| R - revisar à mão | 34 |
+| C - só com análise de risco | 11 |
+| D - não prospectar | 6 |
+| B - vale em escala | 3 |
+
+## Ir atrás primeiro
+
+- CIA. HERING: potencial 100, risco 5 (https://www.hering.com.br/)
+- CIDADE MARAVILHOSA INDUSTRIA E COMERCIO DE ROUPAS SA: potencial 100, risco 5 (https://www.farmrio.com.br)
+- LUPO: potencial 100, risco 5 (https://www.lupo.com.br)
+- SUPLEY LABORATORIO DE ALIMENTOS E SUPLEMENTOS NUTRICIONAIS LTDA: potencial 100, risco 5 (https://www.maxtitanium.com.br:443/)
+- COBASI: potencial 100, risco 5 (https://www.cobasi.com.br/)
+- TERABYTE SHOP: potencial 100, risco 5 (https://www.terabyteshop.com.br/)
+- SUPER 25 COMERCIO ELETRONICO DE OCULOS E ACESSORIOS LTDA: potencial 100, risco 5 (https://loja.chillibeans.com.br/)
+- RI HAPPY: potencial 100, risco 5 (https://www.rihappy.com.br)
+- FILA BR: potencial 100, risco 5 (https://www.fila.com.br/)
+- INNOVAPHARMA: potencial 96, risco 5 (https://www.rennovaoficial.com)
+- FILIAL N. 1: potencial 91, risco 5 (https://www.melissa.com.br/)
+- BEIDE JEANS: potencial 90, risco 5 (https://www.beide.com.br)
+- SUPLEY LABORATORIO DE ALIMENTOS E SUPLEMENTOS NUTRICIONAIS LTDA: potencial 100, risco 15 (https://www.probiotica.com.br)
+- TOK & STOK: potencial 88, risco 5 (https://www.tokstok.com.br/)
+- AVENUE HOCHE COMERCIO VAREJISTA DE PRODUTOS LTDA: potencial 86, risco 5 (https://www.sephora.com.br)
+
+## Não analisadas, com o motivo
+
+| entrada | status | motivo |
+|---|---|---|
+| www.magazineluiza.com.br | bloqueada | acesso negado pelo site (HTTP 403) |
+| HTTPS://WWW.MARISA.COM.BR | bloqueada | acesso negado pelo site (HTTP 403) |
+| https://www.zattini.com.br/ | bloqueada | acesso negado pelo site (HTTP 403) |
+| https://www.netshoes.com.br/ | bloqueada | acesso negado pelo site (HTTP 403) |
+| usereserva.com | bloqueada | acesso negado pelo site (HTTP 403) |
+| centauro.com.br | bloqueada | acesso negado pelo site (HTTP 403) |
+| https://www.belezanaweb.com.br/ | bloqueada | acesso negado pelo site (HTTP 403) |
+| https://www.natura.com.br/ | bloqueada | acesso negado pelo site (HTTP 403) |
+| https://www.boticario.com.br/ | bloqueada | acesso negado pelo site (HTTP 403) |
+| https://www.quemdisseberenice.com.br/ | bloqueada | acesso negado pelo site (HTTP 403) |
+| www.petz.com.br | bloqueada | acesso negado pelo site (HTTP 403) |
+| https://www.nike.com.br/?utm_source=instagram&utm_medium=bio&utm_campaign=bf26 | bloqueada | acesso negado pelo site (HTTP 403) |
+| http://drogasil.com.br | bloqueada | acesso negado pelo site (HTTP 403) |
+| https://www.drogaraia.com.br/?utm_source=instagram&utm_medium=bio&utm_campaign=bf26 | bloqueada | acesso negado pelo site (HTTP 403) |
+| https://www.nuuvem.com/?utm_source=instagram&utm_medium=bio&utm_campaign=bf26 | bloqueada | acesso negado pelo site (HTTP 403) |
+| https://www.decolar.com/ | bloqueada | acesso negado pelo site (HTTP 403) |
+| HTTPS://WWW.BLACKLISTLOJA.COM.BR | quebrada | o domínio não existe ou não resolve (DNS) |
+| https://www.lustresgenesis.com.br/ | bloqueada | endereço de rede interna: não acessamos |
+| instagram.com/magazineluiza | sem_site | não achei um site próprio a partir deste perfil |
+| https://www.instagram.com/oboticario/ | sem_site | não achei um site próprio a partir deste perfil |
+| https://www.petz.com.br/cachorro/racao | bloqueada | acesso negado pelo site (HTTP 403) |
+| netshoes.com.br/ | bloqueada | acesso negado pelo site (HTTP 403) |
+| 123multiofertas.com.br | quebrada | o domínio não existe ou não resolve (DNS) |
+| https://acessivelmodasbras.com.br | quebrada | o domínio não existe ou não resolve (DNS) |
+| agachecomercial.net | quebrada | o domínio não existe ou não resolve (DNS) |
+| https://cintosbyhi.com.br | quebrada | o domínio não existe ou não resolve (DNS) |
+| gelniche.com.br | erro | certificado de segurança inválido |
+| https://maximaeletrodomesticos.com.br | quebrada | o domínio não existe ou não resolve (DNS) |
+| https://lojateste-inexistente.example | quebrada | o domínio não existe ou não resolve (DNS) |
+| minha-loja.invalid/produto?id=1&utm_source=fb | quebrada | o domínio não existe ou não resolve (DNS) |
