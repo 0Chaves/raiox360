@@ -36,6 +36,14 @@ Levantado pelo Claude B a partir do `status/A.md` em 05/12; o Claude A confirma 
 - **Solução:** a limpeza lê o endereço da loja escrito nesses links (no Cisco, hexadecimal de ROT13), sem acessar a
   VPN. Um teste por formato; as 100 não mudam.
 
+### Seis linhas das 100 estão na lista do Procon-SP
+- **Problema:** os ids 91 a 96 (123importados, 123multiofertas, acessivelmodasbras, agachecomercial, cintosbyhi,
+  gelniche) estão na lista "Evite esses sites" do Procon-SP, incluídos entre 2022 e 2023. Antes saíam só como
+  quebrada ou erro, sem dizer por quê. O servidor do Procon derrubava nossa conexão (aceita só uma cifra TLS antiga),
+  e no id 91 as fontes externas consultavam o site de apostas para onde o domínio redireciona.
+- **Solução:** A2.6. A lista entra em `checagens` com empresa, CNPJ e data, cruzada por domínio e por CNPJ; cifra
+  ajustada só para esse servidor, com certificado conferido; loja que não abriu é consultada pelo domínio da planilha.
+
 ### Wayback: termos de "estudo e pesquisa" e "consta" que vira alerta
 - **Problema:** os termos do Internet Archive dão acesso ao acervo "para estudo e pesquisa", sem limite publicado
   para a API. E a tela trata toda checagem "consta" como alerta, mas "consta no Wayback" só diz que o site foi

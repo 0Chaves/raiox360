@@ -169,9 +169,21 @@ se falhar, deixa aviso "falha" para o raio-x não ir ao cache (antes a falha fic
 **Alexandre, para a demo:** use 1 entrada de cada tipo como acima; a de VPN mostra a limpeza, mas escolha uma loja
 que abra (ex.: `https://gp.empresa.com/https-443/www.havaianas.com.br/`). Rode antes o lote de novo: a fila é das 11:46.
 
+## A2.6 pronto: Procon-SP "Evite esses sites" em `checagens` (bom para o pitch)
+
+**6 das 100 estão na lista do Procon: ids 91 a 96** (123importados, 123multiofertas, acessivelmodasbras,
+agachecomercial, cintosbyhi, gelniche). Checagem `fonte="Procon-SP (Evite esses sites)"`, resultado "consta", com
+detalhe "X está na lista desde 05/05/2023 (empresa, CNPJ; fora do ar na data da inclusão)" e o endereço da lista.
+Também casa pelo CNPJ: se o CNPJ achado num site é o responsável por um site da lista, sai "consta" dizendo isso.
+- Como "consta" aqui é ruim, **deve aparecer em `alertas()`**: Alexandre, mantenha o Procon no alerta (só o
+  Wayback sai, como pedi acima). Daniel: é um sinal de risco forte com fonte oficial, vale pesar na prioridade.
+- 1 pedido a cada 6 horas (a lista inteira, 83 sites, como a própria página carrega); "não verificado" se cair.
+- Corrigido junto: em loja que não abriu, as fontes externas (RDAP, Wayback, Procon, Safe Browsing) usavam o destino
+  do redirecionamento. No id 91 isso era o site de apostas; agora vale o domínio da planilha.
+
 ## Fazendo
 
-Nada; próximo é A2.6 (Procon-SP).
+Nada; próximo é A2.8 (consumidor.gov.br e Reclame Aqui).
 
 ## Para conferir em A3.1
 

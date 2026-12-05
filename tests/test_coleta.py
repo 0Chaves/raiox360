@@ -208,6 +208,37 @@ def test_wayback_sem_captura_e_falha():
     assert falha.resultado == "não verificado" and "HTTPStatusError" in falha.detalhe and falha.url
 
 
+LISTA_PROCON = [  # formato de lista_procon(), com linhas reais de 05/12/2026
+    {"site": "123importados.com", "empresa": "Online Intermediações e Comércio Ltda", "cnpj": "35912902000189",
+     "desde": "05/05/2023", "no_ar": False},
+    {"site": "gelniche.com.br", "empresa": "X", "cnpj": "11222333000181", "desde": "01/02/2024", "no_ar": True},
+]
+
+
+def test_procon_por_dominio_e_por_cnpj():
+    from app.inteligencia.fontes import consultar_procon
+    pelo_site = consultar_procon("123importados.com", [], LISTA_PROCON)
+    assert pelo_site.resultado == "consta" and "desde 05/05/2023" in pelo_site.detalhe and "fora do ar" in pelo_site.detalhe
+    pelo_dono = consultar_procon("outrosite.com.br", ["35912902000189"], LISTA_PROCON)
+    assert pelo_dono.resultado == "consta" and "responsável por 123importados.com" in pelo_dono.detalhe
+    assert consultar_procon("loja.com.br", ["00000000000191"], LISTA_PROCON).resultado == "não consta"
+    assert consultar_procon("loja.com.br", [], None).resultado == "não verificado"
+
+
+def test_procon_na_loja_que_redireciona_usa_a_entrada(monkeypatch):
+    """id 91: 123importados.com redireciona para site de outro dono; a consulta é do domínio da planilha."""
+    from app.inteligencia import fontes
+    from app.modelos import Alvo, Coleta
+    monkeypatch.setattr(fontes, "lista_procon", lambda: LISTA_PROCON)
+    monkeypatch.setattr(fontes, "consultar_wayback", lambda *a, **k: fontes.Checagem(fonte="Wayback Machine"))
+    monkeypatch.setattr(fontes, "consultar_dominio", lambda *a: None)
+    monkeypatch.setattr(fontes, "pesquisar", lambda *a: fontes.Reputacao())
+    c = Coleta(alvo=Alvo(entrada="123importados.com", url="https://123importados.com", tipo="site"), status="quebrada",
+               url_final="https://apostas-de-outro-dono.example/")
+    procon = next(x for x in fontes.enriquecer(c).checagens if x.fonte.startswith("Procon"))
+    assert procon.resultado == "consta"
+
+
 def test_safe_browsing_sem_chave_e_com_web_risk(monkeypatch):
     from app.inteligencia.fontes import consultar_safe_browsing
     pedidos = []

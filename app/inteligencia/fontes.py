@@ -1,6 +1,9 @@
 """Fontes públicas fora do site: base do CNPJ, registro do domínio, arquivo da web e reputação. (Dono: Claude A)"""
 import os
 import re
+import ssl
+import threading
+import time
 from datetime import date
 from urllib.parse import quote, urlsplit
 
@@ -91,6 +94,64 @@ def consultar_wayback(dominio: str, cliente: httpx.Client, fora_do_ar: bool = Fa
     return Checagem(fonte=WAYBACK, resultado="consta", detalhe=detalhe, url=url, consultado_em=hoje)
 
 
+PROCON = "Procon-SP (Evite esses sites)"
+PROCON_PAGINA = "https://sistemas.procon.sp.gov.br/evitesite/list/evitesites.php"
+PROCON_LISTA = "https://sistemas.procon.sp.gov.br/evitesite/list/evitesite.php"
+_procon: dict = {"quando": 0.0, "lista": None}
+_procon_trava = threading.Lock()
+
+
+def _cliente_procon() -> httpx.Client:
+    # O servidor do Procon só aceita uma cifra antiga (AES128-SHA) e corta a conexão no aperto de mão TLS, antes de
+    # qualquer pedido: é configuração do servidor, não proteção contra robôs. O certificado continua conferido.
+    contexto = ssl.create_default_context()
+    contexto.set_ciphers("DEFAULT:@SECLEVEL=1")
+    return httpx.Client(verify=contexto, timeout=15, headers={"User-Agent": "RaioX360/0.1"})
+
+
+def lista_procon() -> list[dict] | None:
+    """A lista inteira, como a própria página pública carrega: 1 pedido a cada 6 horas, guardado na memória."""
+    with _procon_trava:
+        if _procon["lista"] is not None and time.time() - _procon["quando"] < 6 * 3600:
+            return _procon["lista"]
+        try:
+            with _cliente_procon() as cliente:  # sem jtSorting o servidor responde vazio
+                resposta = cliente.post(PROCON_LISTA, params={"action": "list", "jtStartIndex": 0, "jtPageSize": 5000,
+                                                              "jtSorting": "strSite ASC"})
+                resposta.raise_for_status()
+                dados = resposta.json()
+        except (httpx.HTTPError, ValueError):
+            return None
+        if dados.get("Result") != "OK":
+            return None
+        _procon["lista"] = [{"site": (r.get("strSite") or "").strip().lower().removeprefix("www."),
+                             "empresa": (r.get("strEmpresa") or "").strip(), "cnpj": re.sub(r"\D", "", r.get("strCNPJ") or ""),
+                             "desde": r.get("dtInclusao") or "", "no_ar": r.get("strSituacao") == "1"}
+                            for r in dados.get("Records") or []]
+        _procon["quando"] = time.time()
+        return _procon["lista"]
+
+
+def consultar_procon(dominio: str, cnpjs: list[str], lista: list[dict] | None) -> Checagem:
+    """Site na lista do Procon-SP, pelo domínio ou pelo CNPJ do responsável (o mesmo dono com outro site)."""
+    hoje = date.today().isoformat()
+    if lista is None:
+        return Checagem(fonte=PROCON, detalhe="a lista não respondeu: não verificado", url=PROCON_PAGINA, consultado_em=hoje)
+    for item in lista:
+        if dominio and item["site"] and dominio_raiz(item["site"]) == dominio:
+            como = f"{item['site']} está na lista"
+        elif item["cnpj"] and item["cnpj"] in cnpjs:
+            como = f"o CNPJ {item['cnpj']}, achado neste site, é o responsável por {item['site']}, que está na lista"
+        else:
+            continue
+        situacao = "no ar" if item["no_ar"] else "fora do ar"
+        return Checagem(fonte=PROCON, resultado="consta", url=PROCON_PAGINA, consultado_em=hoje,
+                        detalhe=f"{como} desde {item['desde']} ({item['empresa']}, CNPJ {item['cnpj']}; "
+                                f"{situacao} na data da inclusão)")
+    return Checagem(fonte=PROCON, resultado="não consta", url=PROCON_PAGINA, consultado_em=hoje,
+                    detalhe=f"nem o domínio nem o CNPJ estão entre os {len(lista)} sites da lista")
+
+
 SAFE_BROWSING = "Google Safe Browsing"
 WEB_RISK_URL = "https://webrisk.googleapis.com/v1/uris:search"
 AMEACAS = {"MALWARE": "programa malicioso", "SOCIAL_ENGINEERING": "golpe ou phishing",
@@ -138,7 +199,8 @@ def enriquecer(coleta: Coleta) -> Enriquecimento:
     extra = Enriquecimento()
     if coleta.status == "invalida":
         return extra
-    host = urlsplit(coleta.url_final or coleta.alvo.url).hostname or ""
+    # Loja que não abriu: o url_final pode ser o site de outro dono (domínio que redireciona): vale a entrada.
+    host = urlsplit((coleta.url_final if coleta.status == "ok" else "") or coleta.alvo.url).hostname or ""
     raiz = dominio_raiz(host) if "." in host and not host.replace(".", "").isdigit() else ""
     proprio = raiz if raiz and not pertence(raiz, COMPARTILHADOS) else ""
     with httpx.Client(timeout=config.TIMEOUT_SITE, follow_redirects=True, headers={"User-Agent": "RaioX360/0.1"}) as cliente:
@@ -159,8 +221,13 @@ def enriquecer(coleta: Coleta) -> Enriquecimento:
             extra.checagens.append(arquivo)
             if arquivo.detalhe.startswith("consulta falhou"):  # aviso "falha": o raio-x não vai ao cache
                 extra.avisos.append(f"falha ao consultar o Wayback Machine: {arquivo.detalhe}")
-        if coleta.url_final or proprio:
-            extra.checagens.append(consultar_safe_browsing(coleta.url_final or f"https://{proprio}/", cliente))
+        if proprio or coleta.cnpjs:
+            procon = consultar_procon(proprio, coleta.cnpjs, lista_procon())
+            extra.checagens.append(procon)
+            if procon.resultado == "não verificado":
+                extra.avisos.append("falha ao consultar a lista do Procon-SP")
+        if site := (coleta.url_final if coleta.status == "ok" else "") or (f"https://{proprio}/" if proprio else ""):
+            extra.checagens.append(consultar_safe_browsing(site, cliente))
     if coleta.status != "quebrada":
         try:
             extra.reputacao = pesquisar(nome_para_busca(coleta, extra.empresa) or proprio, proprio, extra.empresa)

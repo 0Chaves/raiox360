@@ -12,7 +12,7 @@ Tudo aqui sai da solução (`app/coleta` e `app/inteligencia/fontes.py`). Termos
 | RDAP (Registro.br para `.br`, rdap.org para o resto) | data de registro do domínio | registro oficial do domínio | alta | rdap.org: até 10 consultas em 10 s (Cloudflare), 429 se passar. Registro.br: a página de política não carregou o texto, não conferida. 1 consulta por loja | domínio vazio + aviso |
 | Wayback Machine (Internet Archive) | primeira captura do site; em loja fora do ar, a última em que respondia | segunda fonte de idade do site e prova de até quando a loja existiu | alta para datas | termos do Archive: acesso "para estudo e pesquisa", sem sobrecarregar os servidores; a API não publica limite. 1 consulta por loja (2 se fora do ar), só datas, tempo limite de 8 s. **Uso em produção pela Appmax precisa de confirmação com o Archive** | checagem "não verificado" com o endereço |
 | Google Safe Browsing | site marcado como golpe, phishing ou programa malicioso | lista do Google usada pelos navegadores | alta quando consultada | a API Safe Browsing é **só para uso não comercial**; para uso comercial o Google indica o Web Risk (pago, com projeto no Google Cloud). Não temos chave: sai "não verificado" com o link do relatório público, que não automatizamos. Com `WEB_RISK_KEY` no `.env`, a consulta é feita | checagem "não verificado" com o endereço |
-| Procon-SP ("Evite esses sites") | site na lista de não recomendados | lista oficial de reclamação grave | alta | `[pendente: A2.6]` | |
+| Procon-SP ("Evite esses sites") | site na lista de sites a evitar, com empresa, CNPJ, data de inclusão e se estava no ar | lista oficial de sites com reclamação registrada no Procon | alta | página pública, sem login e sem robots.txt no servidor. Baixamos a lista inteira como a própria página faz (1 pedido a cada 6 horas, 83 sites em 05/12) e cruzamos por domínio e pelo CNPJ do responsável. O servidor só aceita uma cifra TLS antiga: ajustamos a cifra, com o certificado conferido (é configuração do servidor, não bloqueio) | checagem "não verificado" com o endereço |
 | Busca na web pela IA (B) | reputação | alcança sites de reclamação sem raspagem direta | a das fontes citadas | ver a metodologia do B | "não verificado" |
 
 "Não verificado" nunca é "não consta": quer dizer que a fonte não pôde ser consultada, e o endereço para conferir
@@ -71,12 +71,18 @@ quer dizer que o sinal está no HTML, não no texto visível.
 - Das 60 abertas: 57 com categorias, 46 com amostra de produtos, 43 com faixa de preço, 18 a 24 evidências por loja,
   0 com nota da loja declarada, 22 com serviço de avaliação.
 - 5 parceiros repetidos (kabum, netshoes, insiderstore, petz, sallve); 95 chaves.
+- **Procon-SP: 6 das 100 estão na lista "Evite esses sites"** (ids 91 a 96: 123importados, 123multiofertas,
+  acessivelmodasbras, agachecomercial, cintosbyhi, gelniche), incluídas entre 2022 e 2023. Cinco estão quebradas e o
+  gelniche oscila: a lista explica por que esses sites somem.
 
 ## 6. O que testamos e descartamos
 
 - **Abrir com navegador de verdade (JavaScript)** para lojas VTEX e Shopify sem preço no HTML: descartado no tempo do
   hackathon (lento, e contornaria proteções em parte das lojas). Essas lojas ficam com preço "não verificado".
 - **Consultar o relatório público do Safe Browsing pela página**: descartado; não é API e não automatizamos.
+- **Consultar o Procon loja por loja**: descartado; a lista inteira vem num pedido só, guardado por 6 horas.
+- **Consultar fontes externas pelo destino de um redirecionamento**: errado no id 91 (o destino é site de outro
+  dono). Loja que não abriu é consultada pelo domínio da planilha.
 - **Marcadores de texto soltos**: "pix" casava com `pixelId`, "ebit" com `"EbitIsEnabled":false` e "ebitda",
   "vindi" com "Reivindique". Trocados por palavra inteira ou pelo domínio do serviço, com teste.
 - **Tratar a página inicial de marketplace como vendedor**: apagava os dados do Magalu; marketplace só com vendedor.
