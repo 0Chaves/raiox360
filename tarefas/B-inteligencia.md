@@ -19,12 +19,12 @@
 
 - [ ] **B1.1** Proteger o limite: guardar a resposta da busca de reputação por consulta. Hoje todo o cache zera a cada mudança no código. (`app/db.py` é compartilhado: avisar.)
 - [ ] **B1.2** Medir 5 leads (tempo e uso da chave) e estimar as 100. Pronto quando: estimativa em `status/B.md` antes do lote com IA.
-- [ ] **B1.3** (fazendo: sessão na nuvem, junto com o B2.1) Trocar `conhecimento/produtos_appmax.json` pelos 10 produtos oficiais (kit, pág. 22), cada um com os sinais que o ligam à loja.
+- [x] **B1.3** Trocar `conhecimento/produtos_appmax.json` pelos 10 produtos oficiais (kit, pág. 22), cada um com os sinais que o ligam à loja.
 - [ ] **B1.4** Política de risco (kit, págs. 23 e 24): proibidos, restritos e zona cinzenta em `conhecimento/`, preenchendo `alertas_politica` com trecho e endereço. Veículos: zona cinzenta. Pronto quando: há teste de acerto e de falso positivo.
 
 ## Etapa 2 · O que o kit exige (11:15 a 13:00)
 
-- [ ] **B2.1** (fazendo: sessão na nuvem) Desafio 01: `fit` com os 10 produtos em ordem, nota de 0 a 100, porquê e sinais, para cada lead. Pronto quando: toda nota se explica pelos sinais.
+- [x] **B2.1** Desafio 01: `fit` com os 10 produtos em ordem, nota de 0 a 100, porquê e sinais, para cada lead. Pronto quando: toda nota se explica pelos sinais.
 - [ ] **B2.2** Regra de squad com pesos: categoria, porte e volume, plataforma, complexidade, físico ou digital; assinatura e recorrência vão para Digital; `squad_alternativo` quando ficar entre dois; justificativa em `segmento_motivo`; `oferecer_depois`.
 - [ ] **B2.3** Lentes Comercial (`comercial`: o que vende, para quem, faixa de preço, tamanho estimado, presença digital) e Suporte (`pontos_de_atencao`: integração, volume de pedidos, perfil do cliente final, dúvidas que vão chegar).
 - [ ] **B2.4** Prova: todo sinal que forma nota ou alerta com `fonte` preenchida (usa `evidencias` do A).

@@ -6,12 +6,16 @@ Feito:
   Pull antes de commitar: 9 commits do A e do C, nenhum em arquivo do B, sem conflito.
 - `.env` do B pronto (`LLM_PROVIDER=openai`, `RAIOX_BUSCA=openai`). O `scripts.testar_llm` deu 401 da OpenAI porque a
   chave colada não é de lá.
+- B1.3 e B2.1 (sessão na nuvem): catálogo com os 10 produtos oficiais e `fit` de 0 a 100 em todo lead analisável, com
+  porquê e sinais; lead com sinal crítico fica com zero; a IA só escreve a abordagem. Conferido sem rede sobre o lote
+  das 10:44. A outra sessão pula esses dois itens.
 Fazendo: nada em andamento. Próximo é B1.1 (guardar a busca de reputação por consulta), que mexe em `app/db.py`.
 Recebi do C: 44 de 70 lojas viraram Enterprise e muitas saem com potencial 100 e risco 5. Vou olhar na regra de
 squad e nos pesos (B2.2 e B3.1).
-Sessão na nuvem: fazendo B2.1 e o catálogo do B1.3 (`conhecimento/`, `produtos.py`, o `fit` em `pontuacao.py` e
-testes). A outra sessão segue em ordem crescente e pula esses dois.
 Preciso de (de quem):
+- Alexandre (C): o B2.1 está pronto; rodar o lote de novo para a planilha, a aba "fit por produto" e a tela usarem o
+  `fit` e os 10 produtos oficiais.
+- Marks (A): em `extracao.PAGAMENTOS`, o padrão " pix" também casa com "pixel" (Meta Pixel). Usar a palavra inteira.
 - Daniel: a chave da OpenAI do time no `.env` (B0.2). Se o time só tiver a da Anthropic, decidir se o produto usa
   ela (`LLM_PROVIDER=anthropic` e `RAIOX_BUSCA=anthropic`).
 - Daniel: perguntar ao mentor o limite de uso da chave e se a busca na web está liberada (B0.3).

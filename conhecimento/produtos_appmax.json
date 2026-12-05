@@ -1,19 +1,172 @@
 {
-  "fonte": "Site appmax.com.br e páginas dos apps Appmax na loja da Shopify, consultados em 05/12/2026. Substituir ou completar com o material oficial do desafio. Os segmentos e gatilhos são proposta nossa.",
-  "produtos": [
-    {"nome": "Integração nativa com Shopify", "o_que_faz": "Checkout, recorrência, store credits, split e desconto por método de pagamento dentro da Shopify", "segmentos": ["G", "L"], "gatilhos": ["shopify"], "abordagem": "Mostrar a conexão rápida e o que a loja ganha sem trocar de plataforma."},
-    {"nome": "Recuperação de vendas com IA no WhatsApp", "o_que_faz": "Aborda pelo WhatsApp vendas que falharam, Pix não pago e carrinho abandonado", "segmentos": ["G", "D"], "gatilhos": ["anuncios"], "abordagem": "Falar em receita recuperada sobre o tráfego que a loja já paga."},
-    {"nome": "Antifraude Appmax", "o_que_faz": "IA que bloqueia fraude e aprova venda legítima", "segmentos": ["G", "E", "D"], "gatilhos": ["risco", "ticket_alto"], "abordagem": "Falar em aprovar mais sem abrir a porta para chargeback."},
-    {"nome": "Parcelamento em até 21x", "o_que_faz": "Parcelas longas no cartão para aumentar ticket médio", "segmentos": ["G", "D"], "gatilhos": ["ticket_alto"], "abordagem": "Mostrar o efeito no ticket médio dos itens mais caros."},
-    {"nome": "Recorrência e assinaturas", "o_que_faz": "Cobrança recorrente com retentativa automática", "segmentos": ["D"], "gatilhos": ["recorrencia", "digital"], "abordagem": "Falar em reter assinante e reduzir cobrança que falha."},
-    {"nome": "Split de pagamentos", "o_que_faz": "Divide a venda entre parceiros, coprodutores ou vendedores", "segmentos": ["D", "E"], "gatilhos": ["digital"], "abordagem": "Mostrar o repasse automático para coprodutores e parceiros."},
-    {"nome": "Orquestração com retentativa e várias adquirentes", "o_que_faz": "Redireciona pagamento recusado para outra rota, sem ação manual", "segmentos": ["E", "G"], "gatilhos": ["grande"], "abordagem": "Conversa técnica sobre aprovação por rota e liquidação flexível."},
-    {"nome": "API Appmax", "o_que_faz": "Integração sob medida com e-commerce, ERP, área de membros e outros", "segmentos": ["E"], "gatilhos": ["grande", "sem_plataforma"], "abordagem": "Chamar o time técnico e mapear o fluxo atual antes de propor."},
-    {"nome": "Link de pagamentos", "o_que_faz": "Cria, compartilha e recebe sem integração, com link por vendedor", "segmentos": ["L"], "gatilhos": ["venda_social", "sem_plataforma"], "abordagem": "Primeira venda no mesmo dia, sem precisar de site."},
-    {"nome": "Apple Pay e Google Pay", "o_que_faz": "Carteiras digitais no checkout (a disponibilidade varia por plataforma)", "segmentos": ["G", "E"], "gatilhos": ["carteiras"], "abordagem": "Falar em checkout mais rápido no celular."},
-    {"nome": "Cashback Max", "o_que_faz": "Compra vira crédito para a próxima, pelo WhatsApp", "segmentos": ["G", "L"], "gatilhos": [], "abordagem": "Falar em recompra sem app nem plataforma externa."},
-    {"nome": "Conta Max", "o_que_faz": "Conta digital com antecipação automática de recebíveis e saque sem taxa", "segmentos": ["L", "G"], "gatilhos": [], "abordagem": "Falar em fluxo de caixa para quem está começando."},
-    {"nome": "Checkout com Pix, cartão e boleto", "o_que_faz": "Pagamentos com onboarding rápido", "segmentos": ["L"], "gatilhos": [], "base": 1, "abordagem": "Criar a conta, integrar e começar a vender."},
-    {"nome": "Vendas internacionais", "o_que_faz": "Receber de clientes de fora do Brasil", "segmentos": ["D", "E"], "gatilhos": ["internacional"], "abordagem": "Perguntar quanto do público está fora do país."}
-  ]
+ "fonte": "Kit dos participantes, pág. 22: Portfólio Appmax",
+ "regra": "nota de fit = soma dos pontos dos sinais que o lead tem, limitada a 0 e 100; cada sinal é [pontos, lógica]",
+ "ramos": {
+  "consumivel": {
+   "rotulo": "de produto que acaba e se recompra",
+   "padrao": "(?<!\\w)(?:caf[eé]s?|vinhos?|cervejas?|bebidas?|aliment\\w*|suplement\\w*|vitaminas?|ra[cç][aã]o|pet ?shop|animais de estima[cç][aã]o|cosm[eé]tic\\w*|dermocosm\\w*|higiene|perfumaria|fraldas?|doces|bombons)(?!\\w)"
+  },
+  "recompra": {
+   "rotulo": "de compra que se repete",
+   "padrao": "(?<!\\w)(?:vestu[aá]rio|moda|roupas?|cal[cç]ados?|t[eê]nis|lingerie|[ií]ntimas|meias|beleza|perfumes?|livros?|papelaria|brinquedos?)(?!\\w)"
+  },
+  "visado": {
+   "rotulo": "visado para fraude e revenda",
+   "padrao": "(?<!\\w)(?:celular(?:es)?|smartphones?|iphone|(?<!com[eé]rcio )eletr[oô]nic[oa]s?|eletrodom[eé]stic\\w*|(?<!treinamento em )inform[aá]tica|notebooks?|computador\\w*|games?|consoles?|c[aâ]meras?|drones?|rel[oó]gios?|pneus?|joias?|joalheria)(?!\\w)"
+  }
+ },
+ "produtos": [
+  {
+   "nome": "Pagamentos (cartão, Pix e boleto)",
+   "o_que_faz": "Processa as vendas da loja, com antifraude e integração às principais plataformas de e-commerce",
+   "segmentos": ["E", "G", "L", "D"],
+   "abordagem": "Comparar taxa e aprovação de hoje com as da Appmax, mostrando a integração com a plataforma que a loja já usa.",
+   "sinais": {
+    "loja": [30, "já vende on-line, e todo pagamento precisa ser processado"],
+    "plataforma": [20, "a integração com plataformas de e-commerce encurta a entrada"],
+    "gateway": [10, "já processa com outro fornecedor, então dá para comparar taxa e aprovação"],
+    "catalogo": [10, "catálogo grande tende a gerar mais pedidos"],
+    "grande": [15, "o volume pesa no custo por venda e abre negociação"],
+    "anuncios": [10, "investe para trazer comprador e precisa aprovar a venda"],
+    "digital": [15, "negócio digital também precisa cobrar on-line"],
+    "ja_appmax": [-30, "se já for parceiro, não é venda nova de pagamentos"]
+   }
+  },
+  {
+   "nome": "Antifraude com IA",
+   "o_que_faz": "Analisa cada pedido em três camadas para bloquear fraude sem barrar venda legítima",
+   "segmentos": ["E", "G", "D"],
+   "abordagem": "Perguntar quanto perde com fraude e quantas vendas boas são recusadas, e mostrar a análise em três camadas.",
+   "sinais": {
+    "loja": [15, "venda no cartão sem o cartão na mão está exposta a fraude"],
+    "ticket_alto": [30, "cada fraude custa caro, e recusar venda boa também"],
+    "ticket_medio": [15, "o valor por pedido justifica analisar um a um"],
+    "visado": [30, "produto fácil de revender é alvo de fraudador"],
+    "grande": [15, "com volume, a revisão manual não dá conta"],
+    "gateway": [10, "já recebe pagamento on-line"],
+    "digital": [15, "a entrega imediata não dá tempo de revisar à mão"]
+   }
+  },
+  {
+   "nome": "Recuperação de carrinho abandonado",
+   "o_que_faz": "Identifica compras abandonadas com chance de conversão e chama o cliente pelo WhatsApp",
+   "segmentos": ["G", "E", "D"],
+   "abordagem": "Pedir a taxa de abandono e propor um teste da recuperação pelo WhatsApp, ligado ao que a loja gasta para atrair comprador.",
+   "sinais": {
+    "loja": [20, "toda compra on-line pode parar no meio do caminho"],
+    "plataforma": [10, "há um carrinho de onde partir a recuperação"],
+    "anuncios": [35, "carrinho perdido é anúncio pago sem venda"],
+    "whatsapp": [15, "o produto chama o cliente pelo WhatsApp, canal que a loja já usa"],
+    "catalogo": [10, "muitos produtos, muitos carrinhos"],
+    "ticket_alto": [10, "cada carrinho recuperado vale mais"],
+    "ticket_medio": [5, "o valor do carrinho paga o contato"],
+    "digital": [10, "o checkout de produto digital também é abandonado"]
+   }
+  },
+  {
+   "nome": "Recuperação de negados no cartão",
+   "o_que_faz": "Avisa o cliente que o pagamento foi recusado pelo banco e envia um novo link de pagamento",
+   "segmentos": ["E", "G", "D"],
+   "abordagem": "Levantar quantas compras o banco recusa e mostrar o novo link de pagamento que chega ao cliente.",
+   "sinais": {
+    "loja": [15, "parte das compras no cartão é recusada pelo banco"],
+    "ticket_alto": [30, "compra alta pesa no limite do cartão e vale recuperar"],
+    "ticket_medio": [15, "o valor perdido na recusa compensa um novo link"],
+    "parcelamento": [15, "vende parcelado no cartão"],
+    "gateway": [10, "já recebe pagamento on-line"],
+    "assinatura": [15, "cobrança recorrente falha com o tempo"],
+    "grande": [10, "em volume, as recusas somam muito"],
+    "anuncios": [10, "venda recusada é anúncio pago sem retorno"],
+    "digital": [10, "sem um novo link, a compra por impulso se perde"]
+   }
+  },
+  {
+   "nome": "Recuperação de Pix",
+   "o_que_faz": "Reenvia um Pix atualizado para quem gerou o código e não pagou",
+   "segmentos": ["G", "L", "D"],
+   "abordagem": "Mostrar quanto fica parado em Pix gerado e não pago e como funciona o reenvio com um código atualizado.",
+   "sinais": {
+    "loja": [15, "pedido gerado e não pago é venda parada"],
+    "pix": [35, "oferece Pix, e um Pix gerado pode vencer sem pagamento"],
+    "pix_a_confirmar": [15, "se oferecer Pix, há Pix gerado e não pago a recuperar"],
+    "ticket_baixo": [15, "compra de valor baixo combina com Pix"],
+    "ticket_medio": [10, "o valor compensa reenviar o Pix"],
+    "anuncios": [20, "Pix não pago é anúncio pago sem venda"],
+    "whatsapp": [15, "há um canal para reenviar o Pix"],
+    "digital": [10, "a entrega do produto depende do Pix pago"]
+   }
+  },
+  {
+   "nome": "Store Credits (cashback)",
+   "o_que_faz": "Devolve parte da compra como crédito para a próxima compra na loja",
+   "segmentos": ["G", "E", "L"],
+   "abordagem": "Propor crédito para a próxima compra no lugar de parte do desconto, para trazer o cliente de volta.",
+   "sinais": {
+    "loja": [15, "o crédito precisa de uma loja para o cliente voltar"],
+    "recompra": [40, "o cliente compra de novo, e o crédito traz a próxima compra para a mesma loja"],
+    "desconto": [20, "já abre mão de margem com desconto; o crédito pede uma volta em troca"],
+    "catalogo": [10, "há o que comprar na volta"],
+    "plataforma": [10, "dá para ativar sobre a loja que já existe"]
+   }
+  },
+  {
+   "nome": "Assinaturas",
+   "o_que_faz": "Cobrança recorrente com novas tentativas automáticas quando o pagamento falha",
+   "segmentos": ["D", "G"],
+   "abordagem": "Perguntar como cobra quem compra todo mês e mostrar as novas tentativas automáticas quando a cobrança falha.",
+   "sinais": {
+    "loja": [5, "já cobra on-line"],
+    "assinatura": [60, "já vende de forma recorrente e perde assinante quando o pagamento falha"],
+    "digital": [25, "produto digital pode ser vendido como plano"],
+    "consumivel": [30, "produto que acaba e se recompra pode virar clube"]
+   }
+  },
+  {
+   "nome": "Recuperação de chargeback",
+   "o_que_faz": "Contata o consumidor que contestou uma compra entregue para recuperar o valor",
+   "segmentos": ["E", "D", "G"],
+   "abordagem": "Perguntar o volume de contestações de compras entregues e mostrar o contato com o consumidor para recuperar o valor.",
+   "sinais": {
+    "loja": [10, "venda no cartão pode ser contestada"],
+    "digital": [30, "produto digital tem outra lógica de risco, com contestação depois do acesso"],
+    "ticket_alto": [25, "cada contestação leva um valor alto"],
+    "ticket_medio": [10, "o valor compensa procurar o comprador"],
+    "visado": [20, "produto visado gera mais disputa"],
+    "assinatura": [15, "cobrança que se repete é contestada quando o cliente não a reconhece"],
+    "grande": [10, "em volume, as contestações somam muito"],
+    "gateway": [5, "já recebe pagamento on-line"],
+    "contestacao": [25, "já há reclamação de cobrança ou estorno"]
+   }
+  },
+  {
+   "nome": "Checkout e link de pagamento",
+   "o_que_faz": "Checkout próprio da Appmax e cobrança por link, inclusive em redes sociais",
+   "segmentos": ["L", "D", "G"],
+   "abordagem": "Oferecer link de pagamento para vender direto na rede social e no WhatsApp, sem projeto de integração.",
+   "sinais": {
+    "so_social": [55, "vende por conversa e rede social, e o link cobra sem precisar de loja"],
+    "so_marketplace": [40, "um link próprio abre venda fora do marketplace"],
+    "sem_plataforma": [30, "sem plataforma reconhecida, um checkout pronto resolve"],
+    "whatsapp": [15, "o link pode ir na própria conversa"],
+    "pequena": [10, "operação pequena entra rápido"],
+    "digital": [10, "vende por link de divulgação"],
+    "loja": [10, "já vende on-line e pode comparar o checkout"]
+   }
+  },
+  {
+   "nome": "Antecipação, split e Compra Protegida",
+   "o_que_faz": "Recebimento antecipado, divisão do pagamento entre recebedores e proteção da compra",
+   "segmentos": ["G", "E", "D", "L"],
+   "abordagem": "Entender o prazo de recebimento das parcelas, se há mais de um recebedor e o que gera desconfiança no comprador.",
+   "sinais": {
+    "loja": [10, "recebe pagamentos on-line"],
+    "parcelamento": [25, "venda parcelada demora a cair, e a antecipação adianta o caixa"],
+    "ticket_alto": [20, "valor alto prende caixa nas parcelas e pede proteção ao comprador"],
+    "varios_recebedores": [35, "com mais de um recebedor, o split divide o pagamento"],
+    "loja_nova": [20, "loja pouco conhecida ganha confiança com a compra protegida"],
+    "pequena": [10, "caixa curto sente o prazo do cartão"],
+    "digital": [10, "coprodução e afiliados pedem divisão do pagamento"]
+   }
+  }
+ ]
 }

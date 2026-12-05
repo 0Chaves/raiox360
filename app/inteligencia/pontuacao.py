@@ -6,7 +6,7 @@ import re
 from datetime import date
 
 from ..modelos import NOMES_SEGMENTO, Avaliacao, Coleta, Enriquecimento, Reputacao, Sinal
-from .produtos import ANUNCIOS, recomendar
+from .produtos import ANUNCIOS, calcular_fit, recomendar
 
 ENTERPRISE = {"VTEX", "Salesforce Commerce Cloud"}
 PRONTAS = {"Shopify", "Nuvemshop", "Tray", "Loja Integrada", "Wake", "Bagy", "WooCommerce", "Magento", "Yampi", "CartPanda", "Wix"}
@@ -253,11 +253,13 @@ def avaliar_por_regras(c: Coleta, e: Enriquecimento) -> Avaliacao:
     resumo = atividade.strip().rstrip(".") + "."
     if c.produtos_estimados:
         resumo += f" Cerca de {c.produtos_estimados} produtos."
+    tem_oferta = c.status in ("ok", "sem_site") or (c.status == "bloqueada" and not sem_dados)
+    fit = calcular_fit(c, e, lista, eh_digital(c)) if tem_oferta else []
     return Avaliacao(
         potencial=potencial, risco=risco, confianca=verificado, prioridade=prio, segmento=seg,
         segmento_motivo=motivo if not sem_dados else f"Sem dados: {NOMES_SEGMENTO[seg]} é só o padrão.",
         resumo=resumo, voz_do_cliente=voz_do_cliente(e.reputacao), vale_a_pena=vale,
         quem_cuida=QUEM[seg] if c.status == "ok" else "Ninguém ainda: primeiro confirmar o endereço e o acesso.",
         trabalho=_trabalho(c, seg, risco), confiavel=confiavel,
-        produtos=recomendar(c, seg, risco) if c.status in ("ok", "sem_site") or (c.status == "bloqueada" and not sem_dados) else [], sinais=lista,
+        produtos=recomendar(fit), fit=fit, sinais=lista,
     )

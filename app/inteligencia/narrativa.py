@@ -1,6 +1,7 @@
 """A IA lê a loja e escreve o raio-x em cima dos fatos. (Dono: Claude B)
 
-Travas: a prioridade e as notas não mudam; produto só do catálogo; sem reputação verificada, ela não opina sobre reputação.
+Travas: a prioridade, as notas e o fit não mudam (a IA só escreve a abordagem dos produtos que o código escolheu);
+sem reputação verificada, ela não opina sobre reputação.
 """
 import json
 import re
@@ -21,7 +22,7 @@ Regras:
 - Segmentos: E (Enterprise: quer algo personalizado, traz resultado, é difícil de manter), G (Growth: tem potencial ainda não atingido),
   D (Digital: produtos digitais, acompanhamento diferente), L (Long tail: entra rápido, vende rápido, ganha em volume).
 - A prioridade já foi calculada e não muda. Potencial baixo com risco baixo é melhor que potencial alto com risco alto.
-- Produtos: somente nomes exatos do catálogo recebido.
+- Produtos: o fit já foi calculado. Repita os nomes de "calculado.produtos", na mesma ordem, e escreva a abordagem de cada um para este cliente.
 - Português do Brasil, curto e direto."""
 
 
@@ -34,7 +35,7 @@ class Texto(BaseModel):
     quem_cuida: str = Field(description="Time e forma de atendimento, considerando o volume")
     trabalho: str = Field(description="O que vai dar mais trabalho: porte, integração, time especializado")
     motivo_confianca: str = Field(description="O que sustenta ou abala a confiança, em até 2 frases")
-    produtos: list[Recomendacao] = Field(description="1 a 3 produtos, com o porquê ligado a um fato e a abordagem para este cliente")
+    produtos: list[Recomendacao] = Field(description="Os produtos de calculado.produtos, com a abordagem escrita para este cliente")
 
 
 def refinar(c: Coleta, e: Enriquecimento, base: Avaliacao) -> Avaliacao:
@@ -50,7 +51,7 @@ def refinar(c: Coleta, e: Enriquecimento, base: Avaliacao) -> Avaliacao:
         "fontes_externas": e.model_dump(),
         "calculado": {"potencial": base.potencial, "risco": base.risco, "verificado_pct": base.confianca,
                       "prioridade": f"{base.prioridade}: {VEREDITOS[base.prioridade]}", "segmento_sugerido": base.segmento,
-                      "sinais": [s.model_dump() for s in base.sinais]},
+                      "sinais": [s.model_dump() for s in base.sinais], "produtos": [p.model_dump() for p in base.produtos]},
         "catalogo": [{k: p[k] for k in ("nome", "o_que_faz", "segmentos")} for p in catalogo()],
     }
     pagina = mascarar_texto(c.texto[:6000]).replace("</pagina>", "")
@@ -58,9 +59,8 @@ def refinar(c: Coleta, e: Enriquecimento, base: Avaliacao) -> Avaliacao:
     texto, quem = llm.com_reserva(sistema, usuario, Texto)
     if texto is None:
         return base.model_copy(update={"origem": f"contingência ({quem[:180]})"})
-    nomes = {p["nome"].casefold(): p["nome"] for p in catalogo()}
-    produtos = [r.model_copy(update={"produto": nomes[r.produto.casefold()]})
-                for r in texto.produtos if r.produto.casefold() in nomes][:3]
+    abordagens = {r.produto.casefold(): r.abordagem for r in texto.produtos if r.abordagem}
+    produtos = [p.model_copy(update={"abordagem": abordagens.get(p.produto.casefold(), p.abordagem)}) for p in base.produtos]
     critico = any(s.critico for s in base.sinais)
     return base.model_copy(update={
         "resumo": texto.resumo, "segmento": texto.segmento, "segmento_motivo": texto.segmento_motivo,
@@ -68,5 +68,5 @@ def refinar(c: Coleta, e: Enriquecimento, base: Avaliacao) -> Avaliacao:
         "vale_a_pena": f"{VEREDITOS[base.prioridade]} {texto.motivo_vale_a_pena}",
         "quem_cuida": texto.quem_cuida, "trabalho": texto.trabalho,
         "confiavel": f"{veredito_confianca(base.risco, critico, c.status, base.confianca)} {texto.motivo_confianca}",
-        "produtos": produtos or base.produtos, "origem": quem,
+        "produtos": produtos, "origem": quem,
     })

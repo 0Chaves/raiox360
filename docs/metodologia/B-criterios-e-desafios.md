@@ -30,6 +30,38 @@ partir de 55: A se pelo menos 50% verificado, senão R. Demais: B se pelo menos 
 
 ## Desafio 01: fit com o portfólio (B2.1)
 
+Cada produto tem uma lista de sinais observáveis, cada um com pontos e com a lógica que liga o sinal ao produto
+(`conhecimento/produtos_appmax.json`). A nota é a soma dos pontos dos sinais que o lead tem, limitada a 0 e 100;
+o raio-x mostra os sinais, os pontos e o porquê, então outra pessoa refaz a conta. A IA não muda nota nem ordem,
+só escreve a abordagem. A recomendação são os até 3 primeiros com nota 25 ou mais. Lead com sinal crítico fica com
+zero em todos ("não ofertar"). Linha sem loja analisável fica sem fit.
+
+| Produto (kit, pág. 22) | Sinais e pontos |
+|---|---|
+| Pagamentos (cartão, Pix e boleto) | vende on-line +30 · usa plataforma de loja +20 · operação grande +15 · produto digital +15 · cita meio de pagamento +10 · 200+ produtos +10 · pixel de anúncio +10 · já cita a Appmax -30 |
+| Antifraude com IA | ticket alto +30 · ramo visado +30 · vende on-line +15 · ticket médio +15 · operação grande +15 · produto digital +15 · cita meio de pagamento +10 |
+| Recuperação de carrinho abandonado | pixel de anúncio +35 · vende on-line +20 · WhatsApp +15 · usa plataforma de loja +10 · 200+ produtos +10 · ticket alto +10 · produto digital +10 · ticket médio +5 |
+| Recuperação de negados no cartão | ticket alto +30 · vende on-line +15 · ticket médio +15 · anuncia parcelamento +15 · sinal de assinatura +15 · cita meio de pagamento +10 · operação grande +10 · pixel de anúncio +10 · produto digital +10 |
+| Recuperação de Pix | cita Pix +35 · pixel de anúncio +20 · vende on-line +15 · Pix a confirmar +15 · ticket baixo +15 · WhatsApp +15 · ticket médio +10 · produto digital +10 |
+| Store Credits (cashback) | ramo de recompra +40 · desconto de 20%+ +20 · vende on-line +15 · 200+ produtos +10 · usa plataforma de loja +10 |
+| Assinaturas | sinal de assinatura +60 · ramo de consumo +30 · produto digital +25 · vende on-line +5 |
+| Recuperação de chargeback | produto digital +30 · ticket alto +25 · queixa de cobrança +25 · ramo visado +20 · sinal de assinatura +15 · vende on-line +10 · ticket médio +10 · operação grande +10 · cita meio de pagamento +5 |
+| Checkout e link de pagamento | só rede social +55 · só marketplace +40 · sem plataforma +30 · WhatsApp +15 · empresa pequena +10 · produto digital +10 · vende on-line +10 |
+| Antecipação, split e Compra Protegida | vários recebedores +35 · anuncia parcelamento +25 · ticket alto +20 · loja nova +20 · vende on-line +10 · empresa pequena +10 · produto digital +10 |
+
+Como os sinais são observados:
+
+- Ticket: preço típico das páginas lidas (alto a partir de R$ 300, médio de R$ 100 a 299, baixo abaixo disso).
+- Ramo (recompra, consumo, visado para fraude): atividade do CNPJ (BrasilAPI), categorias lidas, título e descrição.
+- Operação grande: VTEX ou Salesforce, porte "DEMAIS" com capital de R$ 10 milhões ou mais, ou 3.000+ produtos.
+- Loja nova: empresa com menos de 2 anos (BrasilAPI) ou domínio com menos de 1 ano (RDAP).
+- Pix só vale 35 pontos quando a palavra aparece no texto lido; marcado só no código, vale 15.
+- Sem plataforma: só vale para site lido que não é produto digital nem operação com porte ("DEMAIS" ou 1.000+ produtos).
+
+Limites: os pontos são hipótese do time, ainda sem calibração com o gabarito; o texto lido é cortado em 7.000
+caracteres; sinal de texto (parcelamento, marketplace, assinatura) pode vir de rodapé ou menu; página montada em
+JavaScript dá poucos sinais e notas baixas; reclamações só entram quando a busca de reputação funcionar.
+
 ## Desafio 02: percepção dos usuários (B2.5 a B2.7)
 
 ## O que testamos e descartamos
