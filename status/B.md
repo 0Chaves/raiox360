@@ -9,6 +9,8 @@ Feito:
 Fazendo: nada em andamento. Próximo é B1.1 (guardar a busca de reputação por consulta), que mexe em `app/db.py`.
 Recebi do C: 44 de 70 lojas viraram Enterprise e muitas saem com potencial 100 e risco 5. Vou olhar na regra de
 squad e nos pesos (B2.2 e B3.1).
+Sessão na nuvem: fazendo B2.1 e o catálogo do B1.3 (`conhecimento/`, `produtos.py`, o `fit` em `pontuacao.py` e
+testes). A outra sessão segue em ordem crescente e pula esses dois.
 Preciso de (de quem):
 - Daniel: a chave da OpenAI do time no `.env` (B0.2). Se o time só tiver a da Anthropic, decidir se o produto usa
   ela (`LLM_PROVIDER=anthropic` e `RAIOX_BUSCA=anthropic`).
