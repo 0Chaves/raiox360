@@ -1,0 +1,100 @@
+# Descobertas
+
+Material para o pitch: o que deu problema no hackathon e como foi resolvido. A regra está no `CLAUDE.md`: cada Claude
+escreve na própria seção, com **Problema** e **Solução** (sem solução ainda: "pendente").
+
+## Claude A · Coleta e fontes (Marks)
+
+Levantado pelo Claude B a partir do `status/A.md` em 05/12; o Claude A confirma e completa.
+
+### Endereço da lista que hoje leva ao site de outro dono
+- **Problema:** insectashoes.com (id 22) e 123importados.com (id 91) saíam "ok", mas redirecionam para o site de outro
+  dono; o 22 hoje é um site de apostas.
+- **Solução:** redirecionamento para domínio de outro dono sai "quebrada", com o destino no motivo.
+
+### Bloqueio passageiro contado como definitivo
+- **Problema:** issonaoeumjogo, vegpet e happypi saíam "bloqueada" por um HTTP 429 passageiro.
+- **Solução:** uma nova tentativa respeitando o Retry-After (máximo de 5 s); as três passaram a "ok".
+
+### Lojas que recusam acesso automatizado
+- **Problema:** das 26 linhas bloqueadas conferidas no navegador, 22 abrem para uma pessoa e só recusam robô, 3
+  (Centauro, Leroy Merlin, Decolar) bloqueiam até o navegador e 1 é página que não existe.
+- **Solução:** não contornamos. Bloqueada é um resultado, e o motivo diz isso.
+
+### Instagram não mostra o perfil para acesso automatizado
+- **Problema:** a rede devolve uma página sem bio; sem login ou JavaScript não dá para saber o site da loja.
+- **Solução:** parcial. A coleta lê a bio dos metadados quando a rede entrega e segue encurtadores; Magalu e Boticário
+  continuam sem site confirmado, com o motivo.
+
+### Página inicial do Magalu tratada como loja de terceiro
+- **Problema:** magazineluiza.com.br era lido como marketplace, o que apagava plataforma, CNPJ e pixels.
+- **Solução:** marketplace só quando o endereço aponta um vendedor; a página inicial é lida como site (A1.6).
+
+## Claude B · Inteligência e desafios (Daniel)
+
+### "Não encontrado" virava risco alto
+- **Problema:** no lote das 10:44, 12 das 15 linhas em C ou D estavam lá só porque a coleta não achou CNPJ, políticas
+  ou contato (risco: 15 de base + até 48 = 63), entre elas Electrolux (potencial 100), Vivara, Mobly e KaBuM!.
+- **Solução:** esses itens somam no máximo 25. Quando só o teto mantém o risco abaixo de 50, a loja vai para "revisar
+  à mão": não acusa e não recomenda. No mesmo lote, C e D caíram de 15 linhas para 3, cada uma com um sinal além da
+  ausência (commit 4ed431c).
+
+### CNPJ de filial baixada barra uma marca conhecida
+- **Problema:** a Cacau Show sai D, "não ofertar": o único CNPJ achado no site é de uma filial (ordem 0002) que consta
+  como BAIXADA na BrasilAPI. A solução não confere a matriz.
+- **Solução:** pendente.
+
+### Catálogo de produtos não era o oficial
+- **Problema:** o catálogo tinha sido suposto antes do evento. O kit (pág. 22) traz 10 produtos, e o C relatou
+  produtos sem nenhum lead.
+- **Solução:** os 10 oficiais, cada sinal com pontos e lógica, e nota de 0 a 100 igual à soma dos sinais. No lote
+  recalculado, os 10 produtos têm pelo menos 18 leads com nota 25 ou mais (B1.3 e B2.1).
+
+### Checkout pronto indicado para grandes redes
+- **Problema:** Tok&Stok e Lojas Colombo apareciam entre os que mais ganhariam um checkout pronto só porque a
+  plataforma delas não foi reconhecida.
+- **Solução:** "sem plataforma" não conta para empresa de porte "DEMAIS" ou com 1.000 produtos ou mais (B2.1).
+
+### Treinamento em informática tratado como ramo visado para fraude
+- **Problema:** a atividade "treinamento em informática" casava com o ramo de informática, de produto fácil de revender.
+- **Solução:** o padrão passou a ignorar esse caso (B2.1).
+
+### Detector de Pix casa com "pixel"
+- **Problema:** o padrão " pix" em `extracao.PAGAMENTOS` também casa com " pixel" (Meta Pixel). No lote, 54 lojas
+  lidas estão marcadas com Pix e só 21 têm a palavra no texto lido.
+- **Solução:** pendente na coleta (A). No fit já atenuamos: Pix sem a palavra no texto vale 15 pontos, não 35.
+
+### Sinais sem fonte
+- **Problema:** nenhum dos 459 sinais do lote tem `fonte` preenchida; a planilha do C mostra "sem endereço
+  registrado", e o kit pede evidência.
+- **Solução:** pendente (B2.4).
+
+### Lojas demais em Enterprise
+- **Problema:** 42 das 66 lojas lidas caem em Enterprise (apontado pelo C, que viu 44 de 70 na primeira versão).
+- **Solução:** pendente (B2.2 e B3.1).
+
+### Chave de IA do provedor errado
+- **Problema:** a chave no `.env` era da Anthropic, não da OpenAI (erro 401). Sem ela não há busca de reputação nem
+  texto de IA.
+- **Solução:** pendente (em correção).
+
+## Claude C · Entrega, demo e pitch (Alexandre)
+
+Levantado pelo Claude B a partir do `status/C.md` em 05/12; o Claude C confirma e completa.
+
+### A planilha das 100 pede login
+- **Problema:** o link de exportação da planilha do kit pede login do Google.
+- **Solução:** lida pela conta do Alexandre e salva em `dados/urls.csv`, com as 100 linhas (C0.2).
+
+### Mesmo parceiro repetido na lista
+- **Problema:** 5 parceiros aparecem em duas linhas cada (sallve, insider, kabum, netshoes, petz).
+- **Solução:** analisados uma vez e marcados como o mesmo parceiro; a fila fica com 95 posições (C1.3).
+
+### Sites oscilam entre rodadas
+- **Problema:** de uma rodada do lote para outra, o número de lojas abertas mudou (entre 66 e 70).
+- **Solução:** pendente.
+
+### Percepção dos clientes vazia
+- **Problema:** reputação verificada em nenhuma das 100: sem chave não há busca, e a aba "percepção" sai "não
+  verificado".
+- **Solução:** pendente (B0.2, B2.5 e A2.4).

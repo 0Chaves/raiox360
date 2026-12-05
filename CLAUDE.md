@@ -37,6 +37,18 @@ O contrato entre os módulos é `app/modelos.py`.
 | Compartilhado (avise antes) | `app/modelos.py`, `app/pipeline.py`, `app/config.py`, `app/db.py`, `app/seguranca.py`, `tests/conftest.py`, `requirements.txt`, `.env.example`, `.gitignore`, `.gitattributes`, `pytest.ini`, `CLAUDE.md`, `docs/PLANO.md`, `docs/ANALISE_KIT.md` |
 
 Precisa de mudança no arquivo de outro? Escreva o pedido em `status/<sua letra>.md`, em "Preciso de", e avise a pessoa.
+`docs/descobertas.md` é dos três: cada Claude escreve na própria seção, sem avisar antes.
+
+## Descobertas: registre sempre (material do pitch)
+
+Todo problema descoberto durante o trabalho entra em `docs/descobertas.md`, na seção do Claude que descobriu (A, B ou C):
+
+- **Problema:** o que foi visto, com o que o mostra (número, exemplo ou arquivo).
+- **Solução:** como foi resolvido, com o item ou commit. Se ainda não foi, escreva só o problema e `Solução: pendente`.
+
+Anote na hora e suba junto com o próximo commit. Cada um escreve só na própria seção; quem resolver um problema
+registrado por outro pode preencher a linha "Solução" daquele item. Só o que aconteceu de verdade, sem chave, senha
+ou dado pessoal. O C usa o arquivo no pitch.
 
 ## Regras do produto
 
