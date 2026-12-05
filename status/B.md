@@ -12,6 +12,10 @@ Feito:
 Fazendo: nada em andamento. Próximo é B1.1 (guardar a busca de reputação por consulta), que mexe em `app/db.py`.
 Recebi do C: 44 de 70 lojas viraram Enterprise e muitas saem com potencial 100 e risco 5. Vou olhar na regra de
 squad e nos pesos (B2.2 e B3.1).
+Achado da sessão na nuvem (para o B1.4/B3.1, ainda sem mudança no código): no lote das 10:44, 9 das 11 lojas lidas
+em C e 3 das 4 em D estão lá só porque a coleta não achou CNPJ, políticas ou contato (risco: base 15 + até 48 = 63),
+entre elas Electrolux, Vivara, Mobly e KaBuM! (644 caracteres lidos). Proposta: item não encontrado, sozinho, não
+levar o risco a 50.
 Preciso de (de quem):
 - Alexandre (C): o B2.1 está pronto; rodar o lote de novo para a planilha, a aba "fit por produto" e a tela usarem o
   `fit` e os 10 produtos oficiais.
