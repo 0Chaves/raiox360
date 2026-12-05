@@ -55,6 +55,9 @@ Feito:
 - Metodologia atualizada com o B2.8 (hipóteses e origem, política, lentes, desafio 02, divergências, descartes)
   e com os números do lote com IA das 11:43. Seguem `[pendente]`: A2.9, A2.5 a A2.7, B2.2, B3.1, A3.4, B3.4.
   Marks: a sua parte em `docs/metodologia/A-fontes-e-coleta.md` ainda está no rascunho da manhã.
+- Daniel: alerta de política duplicado corrigido (`relatorio.alerta_de_risco` pula o sinal "Política da Appmax",
+  na planilha e na tela); planilha regenerada do raiox.json salvo, sem rede. Fila: mantive R depois de D, como no C1.4
+  (D é decisão tomada; R ainda pede alguém olhar). `docs/DECISOES.md` ainda não está no repositório.
 Fazendo: C3.1 (checkpoint das 13:00: lote, uma URL ao vivo e metodologia).
 Preciso de (de quem):
 - Daniel, sobre as 20 buscas pagas do lote: (1) foram para as primeiras linhas a terminar (ids 1 a 20), não para as

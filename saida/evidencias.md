@@ -1,6 +1,6 @@
 # Evidências do teste em lote
 
-Gerado em 05/12/2026 12:06.
+Gerado em 05/12/2026 12:11.
 
 - Entradas analisadas: **100**
 - Acesso: 67 ok, 19 bloqueada, 11 quebrada, 2 sem_site, 1 erro

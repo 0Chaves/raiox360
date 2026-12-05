@@ -54,7 +54,9 @@ def test_linha_tem_o_formato_do_kit():
     r.avaliacao.sinais = [Sinal(eixo="risco", descricao="Domínio novo", peso=20, evidencia="registrado há 40 dias", fonte="https://registro.br/x"),
                           Sinal(eixo="risco", descricao="Sem CNPJ no site", peso=15)]
     r.avaliacao.alertas_politica = [AlertaPolitica(categoria="suplemento", situacao="restrito", fonte="https://loja/p")]
+    r.avaliacao.sinais.append(Sinal(eixo="risco", descricao="Política da Appmax pede análise, restrito: suplemento", peso=15))
     d = linha(r)
+    assert d["alertas (com fonte)"].count("suplemento") == 1  # o sinal da política não repete o alerta
     for coluna in ("id", "status", "motivo", "potencial", "risco", "squad", "squad: justificativa", "posição na fila",
                    "alertas (com fonte)", "comercial: o que vende", "CS: quem vai cuidar", "suporte: pontos de atenção",
                    "risco: dá para confiar?"):

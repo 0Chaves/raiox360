@@ -93,10 +93,17 @@ def _com_fonte(texto: str, evidencia: str, fonte: str) -> str:
     return f"{prova} [fonte: {fonte or 'sem endereço registrado'}]"
 
 
+POLITICA = "Política da Appmax"  # sinal que repete um alerta_politica: o alerta já sai com a categoria e a fonte
+
+
+def alerta_de_risco(s) -> bool:
+    return s.eixo == "risco" and s.peso > 0 and not s.descricao.startswith(POLITICA)
+
+
 def alertas(r: RaioX) -> list[str]:
     """O que pesa contra o lead, cada um com a fonte: sinais de risco, política da Appmax, checagens e divergências."""
     a, e = r.avaliacao, r.enriquecimento
-    saida = [_com_fonte(s.descricao, s.evidencia, s.fonte) for s in a.sinais if s.eixo == "risco" and s.peso > 0]
+    saida = [_com_fonte(s.descricao, s.evidencia, s.fonte) for s in a.sinais if alerta_de_risco(s)]
     saida += [_com_fonte(f"{p.situacao.upper()}: {p.categoria}", p.evidencia, p.fonte) for p in a.alertas_politica]
     saida += [_com_fonte(f"{c.fonte}: consta", c.detalhe, c.url) for c in e.checagens if c.resultado == "consta"]
     saida += [f"fontes discordam: {d}" for d in a.divergencias]

@@ -12,7 +12,7 @@ from app import config
 from app.entrada import ler_linhas
 from app.modelos import NOMES_SEGMENTO, RaioX
 from app.pipeline import analisar
-from app.relatorio import PRIORIDADES, evidencias, lente_comercial, linha, lugar_na_fila, nome_da_loja, ordenar
+from app.relatorio import PRIORIDADES, alerta_de_risco, evidencias, lente_comercial, linha, lugar_na_fila, nome_da_loja, ordenar
 from scripts.lote import rodar
 
 st.set_page_config(page_title="RaioX360", layout="wide")
@@ -105,7 +105,7 @@ def mostrar(r: RaioX) -> None:
     with risco:
         campo("Dá para confiar", a.confiavel)
         st.markdown("**Alertas, com a fonte**")
-        alertas = [com_fonte(s.descricao, s.evidencia, s.fonte) for s in a.sinais if s.eixo == "risco" and s.peso > 0]
+        alertas = [com_fonte(s.descricao, s.evidencia, s.fonte) for s in a.sinais if alerta_de_risco(s)]
         alertas += [com_fonte(f"{p.situacao.upper()}: {p.categoria}", p.evidencia, p.fonte) for p in a.alertas_politica]
         lista(alertas, "nenhum alerta")
         st.markdown("**Fontes que discordam**")
