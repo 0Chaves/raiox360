@@ -31,7 +31,7 @@
 - [x] **A2.5** Wayback Machine em `checagens` (`app/inteligencia/fontes.py`, agora seu): primeira captura; em loja fora do ar, a última. Conferir limites e termos.
 - [x] **A2.6** Procon-SP, lista "Evite esses Sites e Perfis Digitais", em `checagens`. Se não der para automatizar dentro dos termos: "não verificado" com o endereço.
 - [x] **A2.7** Google Safe Browsing em `checagens`: ver qual acesso é permitido. Sem acesso permitido: "não verificado" com o endereço.
-- [ ] **A2.8** Conferir se `consumidor.gov.br` e Reclame Aqui podem ser consultados direto; combinar com o B quem consulta o quê.
+- [x] **A2.8** Conferir se `consumidor.gov.br` e Reclame Aqui podem ser consultados direto; combinar com o B quem consulta o quê.
 - [x] **A2.9** Escrever `docs/metodologia/A-fontes-e-coleta.md`: cada fonte, por que foi escolhida, quanto confiam, limites e termos.
 
 ## Etapa 3 · Qualidade e ao vivo (13:00 a 13:45)

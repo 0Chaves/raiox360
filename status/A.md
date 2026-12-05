@@ -181,9 +181,20 @@ Também casa pelo CNPJ: se o CNPJ achado num site é o responsável por um site 
 - Corrigido junto: em loja que não abriu, as fontes externas (RDAP, Wayback, Procon, Safe Browsing) usavam o destino
   do redirecionamento. No id 91 isso era o site de apostas; agora vale o domínio da planilha.
 
+## A2.8: Reclame Aqui e consumidor.gov.br não dão para consultar direto (Daniel, confirma a divisão?)
+
+- **Reclame Aqui:** página de empresa e busca devolvem o desafio do Cloudflare ("Just a moment...", 403) para acesso
+  automatizado. Passar por ele é contornar proteção: não fazemos.
+- **consumidor.gov.br:** relatos e indicadores por empresa pedem login gov.br. Público só a lista de empresas
+  participantes e os dados abertos mensais (CSV grande): melhoria futura, não para hoje.
+- **Proposta de divisão:** as duas ficam com o B, pela busca da IA que já está no prompt de `reputacao.py` (com o
+  endereço de cada fonte em `fontes`/`canais`). O A fica com as fontes de lista e registro: CNPJ (BrasilAPI), RDAP,
+  Wayback, Procon-SP e Safe Browsing. Ninguém raspa o Reclame Aqui.
+- Anotado na metodologia (`docs/metodologia/A-fontes-e-coleta.md`).
+
 ## Fazendo
 
-Nada; próximo é A2.8 (consumidor.gov.br e Reclame Aqui).
+Etapa 2 concluída. Próximo é A3.1 (conferir 15 lojas "ok" contra o site).
 
 ## Para conferir em A3.1
 
