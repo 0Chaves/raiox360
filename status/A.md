@@ -1,6 +1,15 @@
 # Status A · Marks
 
-Atualizado: 05/12, etapa 1 concluída (A1.1 a A1.5)
+Atualizado: 05/12 12:50, etapa 3 concluída; A4.2 em prévia
+
+## ⚠ Alexandre, antes do lote final das 13:45 (leia primeiro)
+
+1. **Rode o lote final uma vez só, de uma rede que rodou pouco** (4G de alguém, por exemplo), com o cache ligado.
+   O Cloudflare já recusa o nosso IP: 7 lojas que saíram "ok" às 12:13 hoje dão 403 (ids 18, 32, 35, 38, 41, 44, 60).
+   Cada rodada a mais das 100 pela mesma rede tende a aumentar as "bloqueadas".
+2. **O lote precisa ser rodado de novo de qualquer jeito**: a `saida/` atual é anterior à plataforma corrigida
+   (ids 6, 21, 59, 64), ao Procon-SP (91 a 96) e ao Safe Browsing. Detalhes na seção abaixo.
+3. "CS: oferecer depois" está vazia nas 100: confira se é esperado.
 
 ## A4.2 (prévia, 12:45): conferi a `saida/raiox.xlsx` das 12:13 contra uma coleta nova
 
@@ -254,7 +263,8 @@ de 15 lojas mostrou). Pode juntar o `[pendente: A3.4]` da `docs/METODOLOGIA.md`.
 
 ## Fazendo
 
-Etapa 3 concluída. Etapa 4 (13:45): só corrigir erro do lote final (A4.1) e conferir 10 linhas da planilha (A4.2).
+A4.2: prévia feita na planilha das 12:13; refaço as 10 linhas quando o lote final subir. A4.1: só corrigir erro
+que aparecer nele.
 
 ## Para conferir em A3.1
 
