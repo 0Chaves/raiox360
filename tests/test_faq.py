@@ -25,6 +25,11 @@ def test_faq_ordena_por_fit_marca_revisao_e_nao_deixa_texto_de_site_virar_codigo
     assert "[a.com.br](https://reclameaqui.com.br/x)" in faq.tabela_de_percepcao(faq.exemplos(lista))
 
 
+def test_faq_nao_mostra_frase_cortada():
+    assert faq.frases_inteiras("Nota 6,7 e depois 5,7. Os períodos se sob") == "Nota 6,7 e depois 5,7."
+    assert faq.frases_inteiras("Nota estável.") == "Nota estável." and faq.frases_inteiras("sem ponto") == "sem ponto…"
+
+
 def test_faq_sem_leads_nao_quebra():
     assert faq.verificadas([]) == [] and all(not x["leads"] for x in faq.ranking([]))
     r = _lead("9", "d.com.br", 50, verificada=True)

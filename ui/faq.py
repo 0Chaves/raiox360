@@ -127,6 +127,15 @@ def carregar() -> list[RaioX]:
     return [RaioX.model_validate(x) for x in _ler(str(caminho), caminho.stat().st_mtime)] if caminho else []
 
 
+def frases_inteiras(texto: str) -> str:
+    """O texto guardado pode vir cortado no meio: mostra até a última frase completa."""
+    texto = " ".join(texto.split())
+    if texto.endswith((".", "!", "?")):
+        return texto
+    fim = texto.rfind(". ")
+    return texto[: fim + 1] if fim > 0 else texto + "…"
+
+
 def tendencias(lojas: list[RaioX]) -> str:
     grupos = []
     for valor in ("piorando", "melhorando", "estável", "sem dados"):
@@ -206,7 +215,7 @@ def mostrar() -> None:
         for r in mostrados:
             p = r.enriquecimento.reputacao
             if p.tendencia != "sem dados" and p.tendencia_base:
-                st.caption(seguro(f"{dominio(r)}, base da tendência: {p.tendencia_base}"))
+                st.caption(seguro(f"{dominio(r)}, base da tendência: {frases_inteiras(p.tendencia_base)}"))
         st.markdown(f"**Tendência nas {len(ver)} lojas verificadas:** {seguro(tendencias(ver))}.")
         with st.expander(f"Todas as {len(ver)} lojas com reputação verificada"):
             st.markdown(tabela_de_percepcao(sorted(ver, key=lambda r: -(r.enriquecimento.reputacao.nota or 0))))
