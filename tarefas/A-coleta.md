@@ -28,7 +28,7 @@
 - [x] **A2.2** Faixa de preço: preencher `preco_minimo` e `preco_maximo`, além do mediano.
 - [x] **A2.3** Prova: preencher `evidencias` (campo, valor, URL, trecho) para plataforma, pagamentos, CNPJ, políticas, preços e contatos.
 - [x] **A2.4** Nota exibida pela própria loja em `avaliacao_no_site` (dados estruturados da página), para o B comparar com fontes de fora.
-- [ ] **A2.5** Wayback Machine em `checagens` (`app/inteligencia/fontes.py`, agora seu): primeira captura; em loja fora do ar, a última. Conferir limites e termos.
+- [x] **A2.5** Wayback Machine em `checagens` (`app/inteligencia/fontes.py`, agora seu): primeira captura; em loja fora do ar, a última. Conferir limites e termos.
 - [ ] **A2.6** Procon-SP, lista "Evite esses Sites e Perfis Digitais", em `checagens`. Se não der para automatizar dentro dos termos: "não verificado" com o endereço.
 - [ ] **A2.7** Google Safe Browsing em `checagens`: ver qual acesso é permitido. Sem acesso permitido: "não verificado" com o endereço.
 - [ ] **A2.8** Conferir se `consumidor.gov.br` e Reclame Aqui podem ser consultados direto; combinar com o B quem consulta o quê.

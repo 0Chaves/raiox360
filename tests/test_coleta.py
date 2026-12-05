@@ -167,6 +167,38 @@ def test_caminho_comum_nao_vira_vpn():
     assert limpar("https://loja.com.br/produto,azul+grande").url == "https://loja.com.br/produto,azul+grande"
 
 
+def _wayback(respostas: dict):
+    """Cliente falso do CDX: limit=1 dá a primeira captura, limit=-1 a última."""
+    pedidos = []
+
+    def responder(req):
+        pedidos.append(dict(req.url.params))
+        item = respostas.get(req.url.params.get("limit"))
+        return item if isinstance(item, httpx.Response) else httpx.Response(200, json=item or [])
+    return httpx.Client(transport=httpx.MockTransport(responder)), pedidos
+
+
+def test_wayback_primeira_e_ultima_captura():
+    from app.inteligencia.fontes import consultar_wayback
+    cab = ["timestamp", "statuscode"]
+    cliente, pedidos = _wayback({"1": [cab, ["20140127031902", "200"]], "-1": [cab, ["20230510120000", "200"]]})
+    no_ar = consultar_wayback("loja.com.br", cliente)
+    assert no_ar.resultado == "consta" and no_ar.detalhe.startswith("primeira captura em 27/01/2014 (há ")
+    assert no_ar.url == "https://web.archive.org/web/20140127031902/loja.com.br" and len(pedidos) == 1
+    fora = consultar_wayback("loja.com.br", cliente, fora_do_ar=True)
+    assert "última com o site respondendo em 10/05/2023" in fora.detalhe
+    assert fora.url.endswith("/20230510120000/loja.com.br") and pedidos[-1]["filter"] == "statuscode:200"
+
+
+def test_wayback_sem_captura_e_falha():
+    from app.inteligencia.fontes import consultar_wayback
+    vazio, _ = _wayback({"1": []})
+    assert consultar_wayback("nova.com.br", vazio).resultado == "não consta"
+    caiu, _ = _wayback({"1": httpx.Response(503)})
+    falha = consultar_wayback("loja.com.br", caiu)
+    assert falha.resultado == "não verificado" and "HTTPStatusError" in falha.detalhe and falha.url
+
+
 def test_nota_exibida_pela_loja():
     from app.coleta.extracao import extrair
     loja = ('<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"X",'

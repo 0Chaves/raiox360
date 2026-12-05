@@ -119,9 +119,29 @@ a VPN. As 100 não mudam. Bom exemplo para o pitch (Alexandre): "link sujo de VP
   Google Avaliações do Consumidor 2. Serve de pista de onde a loja coleta opinião (ex.: Trustvox tem página pública
   da loja), não de nota.
 
+## A2.5 pronto: Wayback Machine em `enriquecimento.checagens`
+
+Uma checagem `fonte="Wayback Machine"` por loja com domínio próprio (também nas quebradas):
+- "consta": `detalhe` = "primeira captura em 27/01/2014 (há 12 anos)"; na loja quebrada, também "última com o site
+  respondendo em 07/03/2026". `url` aponta a captura no web.archive.org.
+- "não consta": nenhuma captura (domínio nunca arquivado; vale como sinal de site novo, junto com o RDAP).
+- "não verificado": a consulta falhou (tempo limite de 8 s), com o endereço para conferir à mão.
+- Menos de 1 s por loja. Exemplos: maperia desde 2008; beide desde 2022; lustresgenesis (quebrada) respondia até
+  13/10/2026; gelniche até 09/11/2025.
+- **Termos:** o Internet Archive dá acesso "para estudo e pesquisa" e pede para não sobrecarregar os servidores; a
+  documentação da API não traz limite. Usamos 1 consulta por loja (2 se fora do ar), só datas. Para uso em produção a
+  Appmax deve confirmar com o Archive. Vai para a metodologia (A2.9).
+
+**Preciso de (Alexandre, `app/relatorio.py:101`):** `alertas()` trata toda checagem "consta" como alerta. Para
+Procon e Safe Browsing (A2.6, A2.7) "consta" é ruim, mas "consta no Wayback" só quer dizer que o site foi arquivado.
+Sugestão: `... for c in e.checagens if c.resultado == "consta" and c.fonte != "Wayback Machine"`.
+Até lá, cada loja aberta ganha um alerta falso "Wayback Machine: consta".
+
+**Daniel:** a primeira captura é uma segunda fonte de idade do site (além do RDAP), boa para divergência.
+
 ## Fazendo
 
-Nada; próximo é A2.5 (Wayback Machine).
+Nada; próximo é A2.6 (Procon-SP).
 
 ## Para conferir em A3.1
 

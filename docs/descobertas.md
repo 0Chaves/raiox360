@@ -36,6 +36,13 @@ Levantado pelo Claude B a partir do `status/A.md` em 05/12; o Claude A confirma 
 - **Solução:** a limpeza lê o endereço da loja escrito nesses links (no Cisco, hexadecimal de ROT13), sem acessar a
   VPN. Um teste por formato; as 100 não mudam.
 
+### Wayback: termos de "estudo e pesquisa" e "consta" que vira alerta
+- **Problema:** os termos do Internet Archive dão acesso ao acervo "para estudo e pesquisa", sem limite publicado
+  para a API. E a tela trata toda checagem "consta" como alerta, mas "consta no Wayback" só diz que o site foi
+  arquivado.
+- **Solução:** parcial (A2.5). 1 consulta por loja (2 se fora do ar), só datas, tempo limite de 8 s; uso em produção
+  fica para a Appmax confirmar. Filtro do alerta pedido ao C (`relatorio.py:101`): pendente.
+
 ### Nenhuma loja declara a própria nota nos dados da página
 - **Problema:** das 60 lojas abertas, nenhuma traz a nota da loja em dados estruturados; só Granado e Tok&Stok têm
   nota, e de produto. 22 mostram nota por um serviço (Trustvox, Ebit, Konfidency, Judge.me...) que carrega por

@@ -1,4 +1,5 @@
-"""Fontes públicas fora do site: base do CNPJ, registro do domínio e reputação. (Dono: Claude B)"""
+"""Fontes públicas fora do site: base do CNPJ, registro do domínio, arquivo da web e reputação. (Dono: Claude A)"""
+import os
 import re
 from datetime import date
 from urllib.parse import urlsplit
@@ -7,7 +8,7 @@ import httpx
 
 from .. import config
 from ..coleta.limpeza import dominio_raiz, pertence
-from ..modelos import Coleta, Dominio, Empresa, Enriquecimento, Reputacao
+from ..modelos import Checagem, Coleta, Dominio, Empresa, Enriquecimento, Reputacao
 from .reputacao import pesquisar
 
 # Domínios de plataforma: a idade e a reputação deles não são as da loja.
@@ -42,6 +43,51 @@ def consultar_dominio(dominio: str, cliente: httpx.Client) -> Dominio | None:
     return Dominio(dominio=dominio, registrado_em=data, idade_dias=(date.today() - date.fromisoformat(data)).days, fonte="RDAP")
 
 
+WAYBACK = "Wayback Machine"
+WAYBACK_CDX = os.getenv("WAYBACK_CDX_URL") or "https://web.archive.org/cdx/search/cdx"
+TIMEOUT_WAYBACK = 8.0
+
+
+def _data(ts: str) -> str:
+    return f"{ts[6:8]}/{ts[4:6]}/{ts[:4]}"
+
+
+def consultar_wayback(dominio: str, cliente: httpx.Client, fora_do_ar: bool = False) -> Checagem:
+    """Primeira captura do domínio no Internet Archive; em loja fora do ar, também a última com o site respondendo.
+
+    Termos do Internet Archive: acesso "para estudo e pesquisa", sem sobrecarregar os servidores. Por isso 1 consulta
+    por loja (2 se fora do ar), só datas de captura, com tempo limite. Uso em produção pede confirmação com o Archive.
+    """
+    hoje = date.today().isoformat()
+    lista = f"https://web.archive.org/web/*/{dominio}"
+
+    def pedir(**extra) -> list[list[str]]:
+        resposta = cliente.get(WAYBACK_CDX, params={"url": dominio, "output": "json", "fl": "timestamp,statuscode", **extra},
+                               timeout=TIMEOUT_WAYBACK)
+        resposta.raise_for_status()
+        return (resposta.json() or [])[1:]  # a primeira linha é o cabeçalho
+
+    try:
+        primeira = pedir(limit=1)
+        ultima = pedir(limit=-1, filter="statuscode:200") if primeira and fora_do_ar else []
+    except (httpx.HTTPError, ValueError) as erro:
+        return Checagem(fonte=WAYBACK, detalhe=f"consulta falhou ({type(erro).__name__}): não verificado", url=lista,
+                        consultado_em=hoje)
+    if not primeira:
+        return Checagem(fonte=WAYBACK, resultado="não consta", detalhe="nenhuma captura do domínio no arquivo da web",
+                        url=lista, consultado_em=hoje)
+    ts = primeira[0][0]
+    anos = (date.today() - date(int(ts[:4]), int(ts[4:6]), int(ts[6:8]))).days // 365
+    detalhe = f"primeira captura em {_data(ts)}" + (f" (há {anos} ano{'s' if anos != 1 else ''})" if anos else " (há menos de 1 ano)")
+    url = f"https://web.archive.org/web/{ts}/{dominio}"
+    if ultima:
+        detalhe += f"; última com o site respondendo em {_data(ultima[0][0])}"
+        url = f"https://web.archive.org/web/{ultima[0][0]}/{dominio}"
+    elif fora_do_ar:
+        detalhe += "; nenhuma captura com o site respondendo"
+    return Checagem(fonte=WAYBACK, resultado="consta", detalhe=detalhe, url=url, consultado_em=hoje)
+
+
 def nome_para_busca(coleta: Coleta, empresa: Empresa | None) -> str:
     if empresa and (empresa.nome_fantasia or empresa.razao_social):
         return empresa.nome_fantasia or empresa.razao_social
@@ -71,6 +117,8 @@ def enriquecer(coleta: Coleta) -> Enriquecimento:
                 extra.dominio = consultar_dominio(proprio, cliente)
             except Exception as erro:
                 extra.avisos.append(f"falha ao consultar o domínio: {type(erro).__name__}")
+        if proprio:  # também na loja fora do ar: a última captura diz até quando ela existiu
+            extra.checagens.append(consultar_wayback(proprio, cliente, fora_do_ar=coleta.status == "quebrada"))
     if coleta.status != "quebrada":
         try:
             extra.reputacao = pesquisar(nome_para_busca(coleta, extra.empresa) or proprio, proprio, extra.empresa)
