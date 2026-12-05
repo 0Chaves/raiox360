@@ -249,8 +249,27 @@ def test_wayback_primeira_e_ultima_captura():
     assert fora.url.endswith("/20230510120000/loja.com.br") and pedidos[-1]["filter"] == "statuscode:200"
 
 
-def test_wayback_sem_captura_e_falha():
+def test_wayback_pausa_depois_de_recusas_seguidas(monkeypatch):
+    from app.inteligencia import fontes
+    monkeypatch.setattr(fontes, "_wayback", {"falhas": 0, "pausa_ate": 0.0})
+    pedidos = []
+
+    def recusa(req):
+        pedidos.append(req)
+        raise httpx.ConnectError("recusou")
+    cliente = httpx.Client(transport=httpx.MockTransport(recusa))
+    for _ in range(3):
+        assert fontes.consultar_wayback("loja.com.br", cliente).resultado == "não verificado"
+    assert len(pedidos) == 6  # 3 lojas, 2 tentativas cada
+    pausada = fontes.consultar_wayback("outra.com.br", cliente)
+    assert len(pedidos) == 6 and "pausa de 10 min" in pausada.detalhe  # na pausa, nem tenta
+    assert pausada.detalhe.startswith("consulta falhou")  # vira aviso "falha": não vai ao cache
+
+
+def test_wayback_sem_captura_e_falha(monkeypatch):
+    from app.inteligencia import fontes
     from app.inteligencia.fontes import consultar_wayback
+    monkeypatch.setattr(fontes, "_wayback", {"falhas": 0, "pausa_ate": 0.0})
     vazio, _ = _wayback({"1": []})
     assert consultar_wayback("nova.com.br", vazio).resultado == "não consta"
     tentativas = iter([httpx.ConnectError("recusou"), httpx.Response(200, json=[["timestamp"], ["20200101000000"]])])

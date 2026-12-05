@@ -49,6 +49,11 @@ def consultar_dominio(dominio: str, cliente: httpx.Client) -> Dominio | None:
 WAYBACK = "Wayback Machine"
 WAYBACK_CDX = os.getenv("WAYBACK_CDX_URL") or "https://web.archive.org/cdx/search/cdx"
 TIMEOUT_WAYBACK = 8.0
+# Disjuntor: o Archive recusa conexões quando acha que consultamos demais. Depois de 3 falhas seguidas, paramos de
+# consultar por 10 minutos (respeita o limite deles e poupa ~6 s por loja no lote).
+_WAYBACK_FALHAS_PARA_PAUSAR, _WAYBACK_PAUSA_S = 3, 600
+_wayback = {"falhas": 0, "pausa_ate": 0.0}
+_wayback_trava = threading.Lock()
 
 
 def _data(ts: str) -> str:
@@ -63,6 +68,11 @@ def consultar_wayback(dominio: str, cliente: httpx.Client, fora_do_ar: bool = Fa
     """
     hoje = date.today().isoformat()
     lista = f"https://web.archive.org/web/*/{dominio}"
+    with _wayback_trava:
+        pausado = time.time() < _wayback["pausa_ate"]
+    if pausado:
+        return Checagem(fonte=WAYBACK, detalhe="consulta falhou (o Archive recusou conexões seguidas; pausa de 10 min "
+                        "para respeitar o limite dele): não verificado", url=lista, consultado_em=hoje)
 
     def pedir(**extra) -> list[list[str]]:
         params = {"url": dominio, "output": "json", "fl": "timestamp,statuscode", **extra}
@@ -77,8 +87,17 @@ def consultar_wayback(dominio: str, cliente: httpx.Client, fora_do_ar: bool = Fa
         primeira = pedir(limit=1)
         ultima = pedir(limit=-1, filter="statuscode:200") if primeira and fora_do_ar else []
     except (httpx.HTTPError, ValueError) as erro:
+        recusado = isinstance(erro, httpx.TransportError) or (
+            isinstance(erro, httpx.HTTPStatusError) and erro.response.status_code in (429, 503))
+        if recusado:
+            with _wayback_trava:
+                _wayback["falhas"] += 1
+                if _wayback["falhas"] >= _WAYBACK_FALHAS_PARA_PAUSAR:
+                    _wayback["pausa_ate"], _wayback["falhas"] = time.time() + _WAYBACK_PAUSA_S, 0
         return Checagem(fonte=WAYBACK, detalhe=f"consulta falhou ({type(erro).__name__}): não verificado", url=lista,
                         consultado_em=hoje)
+    with _wayback_trava:
+        _wayback["falhas"] = 0
     if not primeira:
         return Checagem(fonte=WAYBACK, resultado="não consta", detalhe="nenhuma captura do domínio no arquivo da web",
                         url=lista, consultado_em=hoje)

@@ -36,6 +36,12 @@ Levantado pelo Claude B a partir do `status/A.md` em 05/12; o Claude A confirma 
 - **Solução:** a limpeza lê o endereço da loja escrito nesses links (no Cisco, hexadecimal de ROT13), sem acessar a
   VPN. Um teste por formato; as 100 não mudam.
 
+### O Wayback limitou nosso IP e deixava o lote lento
+- **Problema:** na medição de tempo (A3.2), o Archive recusou conexão em 77 das 100 lojas, depois das rodadas do dia;
+  cada recusa custava ~6,5 s, e as 100 levavam 212 s só de coleta e fontes.
+- **Solução:** disjuntor: 3 recusas seguidas param as consultas por 10 minutos ("não verificado" com o motivo). As 100
+  caíram para 87 s, nenhuma linha acima de 15 s. Respeita o limite do Archive em vez de insistir.
+
 ### Conferência de 15 lojas: plataforma, pagamento e preço errados
 - **Problema:** Lupo saía VTEX (é Shopify; 1 banner no VTEX de outra loja); Vivara com Cielo ("Coleção Cielo" é
   joia); Growth com preço R$ 200 a 250 (eram limites de frete grátis); Colcci sem plataforma (Linx Commerce); nomes de

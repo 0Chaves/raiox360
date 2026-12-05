@@ -68,6 +68,8 @@ quer dizer que o sinal está no HTML, não no texto visível.
 
 - Acesso: **ok 60 · bloqueada 26 · quebrada 11 · sem_site 2 · erro 0 a 1** (gelniche oscila), zero erro interno,
   cerca de 50 s para as 100.
+- Tempo (A3.2, sem IA, 4 em paralelo): coleta com mediana de 1,8 s e máximo de 8,6 s por linha; com as fontes
+  externas, nenhuma linha passa de 15 s (meta: 30 s); as 100 em 87 s.
 - 26 bloqueadas conferidas no navegador: 22 abrem para uma pessoa e só recusam robô; 3 (Centauro, Leroy Merlin,
   Decolar) bloqueiam até o navegador; 1 é página que não existe. 11 quebradas conferidas: nenhuma abre.
 - Das 60 abertas: 57 com categorias, 46 com amostra de produtos, 43 com faixa de preço, 18 a 24 evidências por loja,

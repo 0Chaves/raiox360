@@ -218,9 +218,19 @@ Conferido e certo: Mercado Pago da Sallve (plugin instalado), R$ 20 da Olicafes 
 achados. Sem CNPJ em granado, creamy, dezoitok e happypi: o número não está no HTML (loja em JavaScript), não é erro.
 **Alexandre/Daniel:** o lote precisa rodar de novo para pegar isso (Lupo vira Shopify, o que muda o fit).
 
+## A3.2: tempo por linha (coleta + fontes externas, sem IA), 4 em paralelo
+
+- Meta de 30 s cumprida: nenhuma linha passa de 15 s. Coleta: mediana 1,8 s, máximo 8,6 s (integralmedica, colcci,
+  insectashoes: 5 páginas ou várias tentativas). Fontes: mediana 0,5 s.
+- O lento eram as fontes: o **Wayback recusou conexão em 77 das 100** (o Archive limitou nosso IP depois das rodadas
+  do dia) e cada falha custava ~6,5 s (2 tentativas). Agora há um disjuntor: 3 recusas seguidas = 10 min sem consultar
+  (checagem "não verificado" com o motivo, sem ir ao cache). As 100 sem IA: **212 s -> 87 s**.
+- **Alexandre:** no lote final o Wayback pode sair "não verificado" em quase todas se o Archive ainda estiver
+  limitando; é esperado e honesto. Evitem rodar lotes seguidos antes do final.
+
 ## Fazendo
 
-Próximo é A3.2 (tempo das lojas mais lentas).
+Próximo é A3.4 (anotar na metodologia o que testamos, descartamos e onde a coleta erra).
 
 ## Para conferir em A3.1
 
