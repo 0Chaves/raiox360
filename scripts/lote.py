@@ -11,24 +11,79 @@ from pathlib import Path
 
 import pandas as pd
 
+from app.coleta import chave_da_entrada
 from app.entrada import ler_linhas
 from app.pipeline import analisar
 from app.relatorio import evidencias, fit_por_produto, linha, numerar, ordenar
 
 
+def _chave_previa(entrada: str) -> str:
+    try:
+        return chave_da_entrada(entrada)
+    except Exception:  # sem chave, a linha só não é agrupada
+        return ""
+
+
+def marcar_parceiros(resultados: list) -> list:
+    """Depois da coleta: linhas com a mesma chave_parceiro apontam para a primeira (de preferência a analisável)."""
+    grupos: dict[str, list] = {}
+    for r in resultados:
+        if r.coleta.chave_parceiro:
+            grupos.setdefault(r.coleta.chave_parceiro, []).append(r)
+    for linhas in grupos.values():
+        if len(linhas) > 1:
+            primeira = next((r for r in linhas if r.coleta.status == "ok"), linhas[0])
+            for r in linhas:
+                if r is not primeira and not r.mesmo_parceiro_que:
+                    r.mesmo_parceiro_que = primeira.id
+    return resultados
+
+
 def rodar(entradas: list[str], paralelo: int = 6, usar_cache: bool = True, avisar=print, ids: list[str] | None = None) -> list:
-    """Analisa na mesma ordem e quantidade recebidas. ids: o id de cada linha da planilha (padrão: 1, 2, 3...)."""
+    """Uma saída por entrada, na mesma ordem. ids: o id de cada linha da planilha (padrão: 1, 2, 3...).
+
+    O mesmo parceiro em mais de uma linha (chave da entrada, sem rede) é analisado uma vez; as outras linhas copiam o
+    raio-x e apontam para a primeira em mesmo_parceiro_que. Se a primeira não abriu, as outras são analisadas também. Depois da coleta, a chave com o site confirmado junta o
+    que a entrada não mostrava (um perfil que leva ao site de outra linha).
+    """
     ids = ids or [str(n) for n in range(1, len(entradas) + 1)]
     resultados = [None] * len(entradas)
-    with ThreadPoolExecutor(max_workers=max(1, paralelo)) as grupo:
-        tarefas = {grupo.submit(analisar, entrada, usar_cache): i for i, entrada in enumerate(entradas)}
-        for feitas, tarefa in enumerate(as_completed(tarefas), 1):
-            i = tarefas[tarefa]
-            r = resultados[i] = tarefa.result()
-            r.id = ids[i]
-            a = r.avaliacao
-            avisar(f"[{feitas}/{len(entradas)}] {a.prioridade} {r.coleta.status:9} {a.segmento} P{a.potencial:3} R{a.risco:3} {r.entrada[:70]}")
-    return numerar(resultados)
+    primeira_da_chave: dict[str, int] = {}
+    copias: dict[int, int] = {}
+    for i, entrada in enumerate(entradas):
+        chave = _chave_previa(entrada)
+        if chave and chave in primeira_da_chave:
+            copias[i] = primeira_da_chave[chave]
+        elif chave:
+            primeira_da_chave[chave] = i
+    feitas = 0
+
+    def contar(r) -> None:
+        nonlocal feitas
+        feitas += 1
+        a = r.avaliacao
+        repetida = f" (= linha {r.mesmo_parceiro_que})" if r.mesmo_parceiro_que else ""
+        avisar(f"[{feitas}/{len(entradas)}] {a.prioridade} {r.coleta.status:9} {a.segmento} P{a.potencial:3} R{a.risco:3} {r.entrada[:70]}{repetida}")
+
+    def analisar_todas(indices) -> None:
+        with ThreadPoolExecutor(max_workers=max(1, paralelo)) as grupo:
+            tarefas = {grupo.submit(analisar, entradas[i], usar_cache): i for i in indices}
+            for tarefa in as_completed(tarefas):
+                i = tarefas[tarefa]
+                r = resultados[i] = tarefa.result()
+                r.id = ids[i]
+                contar(r)
+
+    analisar_todas([i for i in range(len(entradas)) if i not in copias])
+    # se a primeira linha não abriu (página interna quebrada, bloqueio), as outras do grupo têm a sua chance
+    falhas = [i for i, origem in copias.items() if resultados[origem].coleta.status != "ok"]
+    analisar_todas(falhas)
+    copias = {i: origem for i, origem in copias.items() if i not in falhas}
+    for i, origem in copias.items():
+        r = resultados[i] = resultados[origem].model_copy(deep=True)
+        r.entrada, r.id, r.mesmo_parceiro_que = entradas[i], ids[i], ids[origem]
+        contar(r)
+    return numerar(marcar_parceiros(resultados))
 
 
 def salvar(resultados: list, pasta: Path) -> None:

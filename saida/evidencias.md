@@ -1,22 +1,23 @@
 # Evidências do teste em lote
 
-Gerado em 05/12/2026 10:39.
+Gerado em 05/12/2026 10:41.
 
 - Entradas analisadas: **100**
-- Acesso: 67 ok, 19 bloqueada, 11 quebrada, 2 sem_site, 1 erro
-- Entradas corrigidas ou desembrulhadas: 8
+- Acesso: 68 ok, 18 bloqueada, 12 quebrada, 2 sem_site
+- Linhas do mesmo parceiro de outra linha (analisadas uma vez): 5
+- Entradas corrigidas ou desembrulhadas: 7
 - Perfis e agregadores: 3, com site encontrado em 1
-- CNPJ achado no site: 44, confirmado na base pública: 44
+- CNPJ achado no site: 45, confirmado na base pública: 45
 - Reputação verificada com fontes: 0
 - Análise escrita por IA: 0
 - Entradas com algum erro interno: 0
-- Tempo médio por entrada: 2.2s
+- Tempo médio por entrada: 2.3s
 
 ## Segmentos (lojas analisadas)
 
 | segmento | lojas |
 |---|---|
-| Enterprise | 43 |
+| Enterprise | 44 |
 | Growth | 18 |
 | Long tail | 5 |
 | Digital | 1 |
@@ -25,9 +26,9 @@ Gerado em 05/12/2026 10:39.
 
 | prioridade | entradas |
 |---|---|
-| A - ir atrás | 45 |
+| A - ir atrás | 46 |
 | R - revisar à mão | 37 |
-| C - só com análise de risco | 11 |
+| C - só com análise de risco | 10 |
 | D - não prospectar | 4 |
 | B - vale em escala | 3 |
 
@@ -65,7 +66,6 @@ Gerado em 05/12/2026 10:39.
 | https://www.quemdisseberenice.com.br/ | bloqueada | o site recusou acesso automatizado (HTTP 403): proteção contra robôs, não contornamos |
 | https://www.leroymerlin.com.br/black-friday | bloqueada | o site recusou acesso automatizado (HTTP 403): proteção contra robôs, não contornamos |
 | www.petz.com.br | bloqueada | o site recusou acesso automatizado (HTTP 403): proteção contra robôs, não contornamos |
-| https://www.pichau.com.br/ | bloqueada | o site recusou acesso automatizado (HTTP 403): proteção contra robôs, não contornamos |
 | https://www.nike.com.br/?utm_source=instagram&utm_medium=bio&utm_campaign=bf26 | bloqueada | o site recusou acesso automatizado (HTTP 403): proteção contra robôs, não contornamos |
 | http://drogasil.com.br | bloqueada | o site recusou acesso automatizado (HTTP 403): proteção contra robôs, não contornamos |
 | https://www.drogaraia.com.br/?utm_source=instagram&utm_medium=bio&utm_campaign=bf26 | bloqueada | o site recusou acesso automatizado (HTTP 403): proteção contra robôs, não contornamos |
@@ -82,7 +82,7 @@ Gerado em 05/12/2026 10:39.
 | https://acessivelmodasbras.com.br | quebrada | o domínio não existe ou não resolve (DNS) |
 | agachecomercial.net | quebrada | o domínio não existe ou não resolve (DNS) |
 | https://cintosbyhi.com.br | quebrada | o domínio não existe ou não resolve (DNS) |
-| gelniche.com.br | erro | certificado de segurança inválido |
+| gelniche.com.br | quebrada | o servidor recusou ou derrubou a conexão |
 | https://maximaeletrodomesticos.com.br | quebrada | o domínio não existe ou não resolve (DNS) |
 | https://lojateste-inexistente.example | quebrada | o domínio não existe ou não resolve (DNS) |
 | minha-loja.invalid/produto?id=1&utm_source=fb | quebrada | o domínio não existe ou não resolve (DNS) |

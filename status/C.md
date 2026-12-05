@@ -1,6 +1,6 @@
 # Status C · Alexandre
 
-Atualizado: 05/12, C2.2 feito; C1.3 bloqueado (A1.5); C0.3 pendente
+Atualizado: 05/12, etapa 1 completa (C1.3 feito); C2.2 feito; C0.3 pendente
 Feito:
 - C0.2: planilha do kit (pág. 18) em `dados/urls.csv`: 100 linhas, colunas `id,url_bruta`, ids 1 a 100.
   O link de exportação pede login do Google; li pela conta do Alexandre.
@@ -25,9 +25,12 @@ Feito:
   não analisáveis, prioridade D e repetidos (o mesmo site conta uma vez). Produto sem lead aparece com o aviso.
   Hoje 6 produtos ficam sem lead (Split, Cashback, Conta Max, Checkout, Internacional): só o fit do B vai mostrá-los.
   Lote refeito com o A1.2 completo: 67 ok, 19 bloqueada, 11 quebrada, 2 sem_site, 1 erro.
+- C1.3: no lote, `chave_da_entrada` agrupa antes de analisar (analisa a primeira, as outras copiam); se a primeira
+  não abriu, as outras são analisadas. Depois, `coleta.chave_parceiro` junta o perfil ao site. Nas 100: 5 grupos
+  (sallve 28/86, insider 15/87, kabum 3/88, netshoes 11/90, petz 39/89); fila com 95 posições.
+  Lote refeito: 68 ok, 18 bloqueada, 12 quebrada, 2 sem_site.
 Fazendo: C2.3 (aba "percepção"), sobre o contrato; enche quando o B2.5 e a chave chegarem.
 Preciso de (de quem):
-- Marks (A1.5): `chave_parceiro` preenchida, para o C1.3.
 - Marks e Daniel: `fonte` (endereço) nos sinais e alertas. Hoje todos saem "[fonte: sem endereço registrado]".
 - Daniel: estes campos chegam vazios à planilha: `comercial`, `oferecer_depois`, `pontos_de_atencao`,
   `alertas_politica`, `divergencias` e `fit`. As colunas já existem; é só preencher.

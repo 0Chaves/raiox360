@@ -205,6 +205,7 @@ def evidencias(lista: list[RaioX]) -> str:
         "# Evidências do teste em lote", "", f"Gerado em {datetime.now():%d/%m/%Y %H:%M}.", "",
         f"- Entradas analisadas: **{len(lista)}**",
         "- Acesso: " + ", ".join(f"{v} {k}" for k, v in status.most_common()),
+        f"- Linhas do mesmo parceiro de outra linha (analisadas uma vez): {sum(bool(r.mesmo_parceiro_que) for r in lista)}",
         f"- Entradas corrigidas ou desembrulhadas: {sum(bool(r.coleta.alvo.limpezas) for r in lista)}",
         f"- Perfis e agregadores: {len(perfis)}, com site encontrado em {sum(r.coleta.status == 'ok' for r in perfis)}",
         f"- CNPJ achado no site: {sum(bool(r.coleta.cnpjs) for r in lista)}, confirmado na base pública: {sum(bool(r.enriquecimento.empresa) for r in lista)}",

@@ -7,7 +7,7 @@ from app.entrada import ler_linhas, ler_urls
 from app.modelos import AlertaPolitica, Alvo, Avaliacao, Coleta, Fit, RaioX, Recomendacao, Sinal
 from app.pipeline import analisar
 from app.relatorio import fit_por_produto, linha, numerar, ordenar
-from scripts.lote import rodar, salvar
+from scripts.lote import marcar_parceiros, rodar, salvar
 
 
 def test_leitura_das_urls():
@@ -83,6 +83,27 @@ def test_fit_por_produto():
     assert vazios and all(l["por quê"].startswith("nenhum lead") for l in vazios)
 
 
+def test_mesmo_parceiro_analisado_uma_vez(loja, monkeypatch):
+    import scripts.lote as lote
+
+    chamadas = []
+    original = lote.analisar
+    monkeypatch.setattr(lote, "analisar", lambda e, c=True: chamadas.append(e) or original(e, c))
+    entradas = [f"{loja}/?utm_source=ig", "sem url", loja.upper()]
+    resultados = rodar(entradas, 2, False, lambda t: None, ["7", "8", "9"])
+    assert len(chamadas) == 2 and loja.upper() not in chamadas
+    assert [(r.id, r.mesmo_parceiro_que) for r in resultados] == [("7", ""), ("8", ""), ("9", "7")]
+    assert resultados[2].entrada == loja.upper() and resultados[2].posicao_na_fila == resultados[0].posicao_na_fila
+
+
+def test_parceiro_achado_depois_da_coleta():
+    site, perfil, outro = _raio("28", "A"), _raio("86", "A"), _raio("5", "B")
+    site.coleta.chave_parceiro = perfil.coleta.chave_parceiro = "sallve.com.br"
+    outro.coleta.chave_parceiro = "outra.com.br"
+    marcar_parceiros([perfil, outro, site])
+    assert (perfil.mesmo_parceiro_que, site.mesmo_parceiro_que, outro.mesmo_parceiro_que) == ("", "86", "")
+
+
 def test_pipeline_e_cache(loja):
     primeiro = analisar(loja)
     assert primeiro.coleta.status == "ok" and not primeiro.erros
@@ -90,13 +111,15 @@ def test_pipeline_e_cache(loja):
 
 
 def test_lote_gera_evidencias(loja, tmp_path):
-    entradas = [loja, "https://nao-existe.invalid", "sem url", "https://wa.me/5551999999999", f"{loja}/bloqueada"]
+    entradas = [f"{loja}/bloqueada", loja, "https://nao-existe.invalid", "sem url", "https://wa.me/5551999999999"]
     resultados = rodar(entradas, 4, False, lambda t: None)
-    assert [r.coleta.status for r in resultados] == ["ok", "quebrada", "invalida", "sem_site", "bloqueada"]
+    # a primeira linha da loja não abriu, então a segunda foi analisada; as duas são o mesmo parceiro
+    assert [r.coleta.status for r in resultados] == ["bloqueada", "ok", "quebrada", "invalida", "sem_site"]
+    assert resultados[0].mesmo_parceiro_que == "2"
     salvar(resultados, tmp_path)
     tabela = pd.read_excel(tmp_path / "raiox.xlsx")
     assert len(tabela) == 5 and tabela.iloc[0]["prioridade"] == "A"
-    assert list(tabela["posição na fila"]) == [1, 2, 3, 4, 5] and sorted(tabela["id"]) == [1, 2, 3, 4, 5]
+    assert list(tabela["posição na fila"]) == [1, 1, 2, 3, 4] and list(tabela["id"])[:2] == [2, 1]
     assert "fit por produto" in pd.ExcelFile(tmp_path / "raiox.xlsx").sheet_names
     assert "Entradas analisadas: **5**" in (tmp_path / "evidencias.md").read_text(encoding="utf-8")
 
