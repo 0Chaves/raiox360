@@ -36,6 +36,13 @@ Levantado pelo Claude B a partir do `status/A.md` em 05/12; o Claude A confirma 
 - **Solução:** a limpeza lê o endereço da loja escrito nesses links (no Cisco, hexadecimal de ROT13), sem acessar a
   VPN. Um teste por formato; as 100 não mudam.
 
+### Nenhuma loja declara a própria nota nos dados da página
+- **Problema:** das 60 lojas abertas, nenhuma traz a nota da loja em dados estruturados; só Granado e Tok&Stok têm
+  nota, e de produto. 22 mostram nota por um serviço (Trustvox, Ebit, Konfidency, Judge.me...) que carrega por
+  JavaScript. Marcador solto engana: "ebit" casou com `"EbitIsEnabled":false` e com um ícone "ebitda".
+- **Solução:** a nota da loja é lida quando existe (A2.4); o serviço de avaliação vira evidência, pelo domínio dele,
+  sem nota. Para comparar com fontes de fora, a nota exibida fica "não verificado".
+
 ### Pagamento detectado em texto que não é pagamento
 - **Problema:** ao mostrar o trecho de cada pagamento (A2.3), apareceram falsos: Pix vinha de `pixelId`, PayPal de
   uma chave interna de toda loja Shopify, Vindi de "Reivindique" (insiderstore, lupo).

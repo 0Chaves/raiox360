@@ -107,9 +107,21 @@ a VPN. As 100 não mudam. Bom exemplo para o pitch (Alexandre): "link sujo de VP
 **Daniel:** `test_busca_de_reputacao_com_resposta_simulada` e `test_validade_zero_renova_a_busca` falham às vezes
 (1 em 2 rodadas aqui, mesmo sem mudança minha). Parece depender de cache ou de ordem.
 
+## Recado para o Daniel (B): A2.4 pronto, mas quase sempre vazio
+
+**`coleta.avaliacao_no_site`** sai preenchido quando a página declara a nota da loja em dados estruturados
+(`AggregateRating` de Organization, Store, WebSite, em JSON-LD ou microdados). A escala vai para 0 a 5 pelo
+`bestRating` (9,4 de 10 vira 4,7), e há uma evidência `avaliacao_no_site` com o trecho. Nota de produto não conta.
+- **Nas 60 abertas: nenhuma declara a nota da loja.** Só Granado e Tok&Stok têm `AggregateRating`, e é de produto.
+  Então, para o B, nota no site = "não verificado" em praticamente todas.
+- **22 exibem um serviço de avaliação** cuja nota chega por JavaScript (não lemos). Ficam como evidência
+  `selo_de_avaliacao`: Reclame Aqui (selo ou link) 6, Trustvox 5, Ebit 5, Konfidency 4, Judge.me 3, Stamped 2,
+  Google Avaliações do Consumidor 2. Serve de pista de onde a loja coleta opinião (ex.: Trustvox tem página pública
+  da loja), não de nota.
+
 ## Fazendo
 
-Nada; próximo é A2.4 (nota exibida pela loja).
+Nada; próximo é A2.5 (Wayback Machine).
 
 ## Para conferir em A3.1
 

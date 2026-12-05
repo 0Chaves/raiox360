@@ -167,6 +167,33 @@ def test_caminho_comum_nao_vira_vpn():
     assert limpar("https://loja.com.br/produto,azul+grande").url == "https://loja.com.br/produto,azul+grande"
 
 
+def test_nota_exibida_pela_loja():
+    from app.coleta.extracao import extrair
+    loja = ('<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"X",'
+            '"aggregateRating":{"@type":"AggregateRating","ratingValue":"9,4","bestRating":"10","reviewCount":"1532"}}'
+            '</script>')
+    dados = extrair(loja, "https://loja.com.br/")
+    assert dados["avaliacao_no_site"] == {"nota": 4.7, "quantidade": 1532, "url": "https://loja.com.br/"}
+    prova = [e for e in dados["evidencias"] if e["campo"] == "avaliacao_no_site"][0]
+    assert prova["valor"] == "4.7/5" and "Organization" in prova["trecho"] and "1532" in prova["trecho"]
+    # Nota de produto não é nota da loja, nem em JSON-LD nem em microdados
+    produto = ('<script type="application/ld+json">{"@type":"Product","name":"Perfume","aggregateRating":'
+               '{"ratingValue":4.9,"reviewCount":80}}</script><div itemscope itemtype="https://schema.org/Product">'
+               '<div itemprop="aggregateRating" itemscope><meta itemprop="ratingValue" content="5"></div></div>')
+    assert extrair(produto, "https://loja.com.br/")["avaliacao_no_site"] is None
+    micro = ('<div itemscope itemtype="https://schema.org/Store"><div itemprop="aggregateRating" itemscope>'
+             '<span itemprop="ratingValue">4.6</span><span itemprop="ratingCount">210</span></div></div>')
+    assert extrair(micro, "https://loja.com.br/")["avaliacao_no_site"]["nota"] == 4.6
+    assert extrair('<script type="application/ld+json">{"@type":"Store","aggregateRating":{"ratingValue":"7"}}'
+                   '</script>', "https://loja.com.br/")["avaliacao_no_site"] is None  # 7 de 5: inválida
+    # Serviço de avaliação por JavaScript: vira prova do serviço, sem nota (trechos reais: fastshop, colcci, hering)
+    selos = ('<link rel="preconnect" href="https://rate.trustvox.com.br"/>'
+             '<script>{"EbitStoreID":"","EbitIsEnabled":false}</script><svg data-icon="ebitda"></svg>')
+    dados = extrair(selos, "https://loja.com.br/")
+    assert dados["avaliacao_no_site"] is None
+    assert [e["valor"] for e in dados["evidencias"] if e["campo"] == "selo_de_avaliacao"] == ["Trustvox"]
+
+
 def test_pagamento_sem_falso_positivo():
     """Trechos reais (insiderstore, lupo, beide) que listavam Pix, PayPal e Vindi sem a loja usar."""
     from app.coleta.extracao import extrair

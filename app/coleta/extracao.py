@@ -230,6 +230,67 @@ def _precos_json(sopa) -> list[float]:
     return precos
 
 
+# Serviço de avaliação que a loja exibe. A nota deles chega por JavaScript: registramos o serviço, não a nota.
+# Só o domínio: "ebit" solto casa com "EbitIsEnabled":false e com "ebitda".
+SELOS_DE_AVALIACAO = {
+    "Trustvox": ("trustvox.com.br",), "Konfidency": ("konfidency.com.br",), "Judge.me": ("judge.me/", "cdn.judge.me"),
+    "Stamped": ("stamped.io",), "Trustpilot": ("trustpilot.com",), "Yotpo": ("yotpo.com",), "Ebit": ("ebit.com.br",),
+    "Reclame Aqui (selo ou link)": ("reclameaqui.com.br",), "Google Avaliações do Consumidor": ("merchantwidget", "surveyoptin"),
+}
+_DONO_PRODUTO = {"product", "productgroup", "offer", "aggregateoffer", "itemlist", "listitem", "review"}
+
+
+def _numero_solto(valor) -> float | None:
+    try:
+        return float(str(valor).replace(",", ".").strip())
+    except ValueError:
+        return None
+
+
+def nota_da_loja(sopa: BeautifulSoup) -> dict | None:
+    """Nota da própria loja (AggregateRating de Organization, Store, WebSite...) nos dados estruturados.
+
+    Nota de produto não conta: um perfume com 4,9 não diz nada da loja. Escala levada para 0 a 5 pelo bestRating.
+    """
+    achadas: list[tuple[str, dict]] = []
+
+    def andar(no, dono: str) -> None:
+        if isinstance(no, dict):
+            tipo = no.get("@type", "")
+            tipo = (tipo[0] if isinstance(tipo, list) and tipo else tipo) or dono
+            nota = no.get("aggregateRating")
+            if isinstance(nota, dict):
+                achadas.append((str(tipo), nota))
+            for chave, v in no.items():
+                if chave != "aggregateRating":
+                    andar(v, str(tipo))
+        elif isinstance(no, list):
+            for v in no:
+                andar(v, dono)
+
+    for bloco in sopa.find_all("script", type="application/ld+json"):
+        try:
+            andar(json.loads(bloco.string or ""), "")
+        except (ValueError, RecursionError):
+            pass
+    for item in sopa.find_all(attrs={"itemprop": "aggregateRating"}):  # microdados
+        dono = item.find_parent(attrs={"itemscope": True})
+        tipo = (dono.get("itemtype", "") if dono else "").rstrip("/").rsplit("/", 1)[-1]
+        campos = {p["itemprop"]: p.get("content") or p.get_text(strip=True) for p in item.find_all(attrs={"itemprop": True})}
+        achadas.append((tipo, campos))
+    for tipo, nota in achadas:
+        if tipo.lower() in _DONO_PRODUTO:
+            continue
+        valor, melhor = _numero_solto(nota.get("ratingValue")), _numero_solto(nota.get("bestRating", 5)) or 5
+        if valor is None or not 0 < valor <= melhor:
+            continue
+        quantidade = _numero_solto(nota.get("ratingCount") or nota.get("reviewCount") or "")
+        return {"nota": round(valor * 5 / melhor, 2), "quantidade": int(quantidade) if quantidade else None,
+                "trecho": f"dados estruturados da página: {tipo or 'sem tipo'} com ratingValue {nota.get('ratingValue')}"
+                          f" de {melhor:g}" + (f", {int(quantidade)} avaliações" if quantidade else "")}
+    return None
+
+
 def extrair(pagina: str, url: str) -> dict:
     bruto = pagina.lower()
     sopa = BeautifulSoup(pagina, "html.parser")
@@ -237,6 +298,9 @@ def extrair(pagina: str, url: str) -> dict:
     meta = sopa.find("meta", attrs={"name": "description"}) or sopa.find("meta", attrs={"property": "og:description"})
     precos = _precos_json(sopa)
     categorias, produtos_amostra = categorias_e_produtos(sopa, url)  # antes de tirar os <script> (JSON-LD)
+    avaliacao = nota_da_loja(sopa)
+    if avaliacao:
+        avaliacao["url"] = url
     links = []
     for a in sopa.find_all("a", href=True):
         try:
@@ -320,6 +384,10 @@ def extrair(pagina: str, url: str) -> dict:
         evidencias.append(_evidencia("telefone", telefone, url, _recorte(texto, i, i + len(telefone)) if i >= 0 else f"tel:{telefone}"))
     for rede, endereco in redes.items():
         evidencias.append(_evidencia("rede", rede, endereco, "link na página da loja"))
+    if avaliacao:
+        evidencias.append(_evidencia("avaliacao_no_site", f"{avaliacao['nota']:g}/5", url, avaliacao.pop("trecho")))
+    for nome, marcas in SELOS_DE_AVALIACAO.items():
+        no_codigo("selo_de_avaliacao", nome, marcas)
     return {
         "titulo": titulo[:200],
         "descricao": (meta.get("content", "") if meta else "").strip()[:500],
@@ -339,6 +407,7 @@ def extrair(pagina: str, url: str) -> dict:
         "links_uteis": list(dict.fromkeys(uteis))[:4],
         "categorias": categorias,
         "produtos_amostra": produtos_amostra,
+        "avaliacao_no_site": avaliacao,
         "evidencias": evidencias,
         "trechos_de_preco": {v: (url, t) for v, t in trechos_de_preco.items()},
     }
@@ -367,6 +436,7 @@ def juntar(base: dict, outra: dict) -> None:
     base["evidencias"] += [e for e in outra["evidencias"] if (e["campo"], e["valor"]) not in vistas
                            and (e["campo"] != "plataforma" or not base["plataforma"])]
     base["trechos_de_preco"] = {**outra["trechos_de_preco"], **base["trechos_de_preco"]}
+    base["avaliacao_no_site"] = base["avaliacao_no_site"] or outra["avaliacao_no_site"]
     base["whatsapp"] = base["whatsapp"] or outra["whatsapp"]
     base["plataforma"] = base["plataforma"] or outra["plataforma"]
     base["maior_desconto"] = max(filter(None, [base["maior_desconto"], outra["maior_desconto"]]), default=None)
