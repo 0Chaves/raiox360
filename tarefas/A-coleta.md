@@ -39,7 +39,7 @@
 - [x] **A3.1** Conferir 15 lojas "ok" contra o site e corrigir padrões. É conferência: a análise continua saindo só da solução.
 - [x] **A3.2** Medir o tempo de coleta das lojas mais lentas. Meta: menos de 30 s; ajustar limites.
 - [x] **A3.3** Simular o pitch: 3 URLs novas ao mesmo tempo, com link sujo, rede social e site fora do ar. Pronto quando: as três respondem sem erro.
-- [ ] **A3.4** Anotar na metodologia o que testou e descartou e onde a coleta erra.
+- [x] **A3.4** Anotar na metodologia o que testou e descartou e onde a coleta erra.
 
 ## Etapa 4 · Entregar (13:45 a 14:30)
 

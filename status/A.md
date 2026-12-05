@@ -228,9 +228,15 @@ achados. Sem CNPJ em granado, creamy, dezoitok e happypi: o número não está n
 - **Alexandre:** no lote final o Wayback pode sair "não verificado" em quase todas se o Archive ainda estiver
   limitando; é esperado e honesto. Evitem rodar lotes seguidos antes do final.
 
+## A3.4 pronto: metodologia do A completa
+
+**Alexandre:** `docs/metodologia/A-fontes-e-coleta.md` não tem mais `[pendente]`. Seções 6 (testado e descartado,
+com A3.1, A3.2, entrada com dois sites, VPN e bateria de entradas) e 7 (onde a coleta erra, com o que a conferência
+de 15 lojas mostrou). Pode juntar o `[pendente: A3.4]` da `docs/METODOLOGIA.md`.
+
 ## Fazendo
 
-Próximo é A3.4 (anotar na metodologia o que testamos, descartamos e onde a coleta erra).
+Etapa 3 concluída. Etapa 4 (13:45): só corrigir erro do lote final (A4.1) e conferir 10 linhas da planilha (A4.2).
 
 ## Para conferir em A3.1
 

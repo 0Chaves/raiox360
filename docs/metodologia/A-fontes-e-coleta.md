@@ -91,13 +91,36 @@ quer dizer que o sinal está no HTML, não no texto visível.
   "vindi" com "Reivindique". Trocados por palavra inteira ou pelo domínio do serviço, com teste.
 - **Tratar a página inicial de marketplace como vendedor**: apagava os dados do Magalu; marketplace só com vendedor.
 - **Contar 429 como bloqueio**: três lojas abriram na segunda tentativa.
+- **Primeira plataforma encontrada vence**: a Lupo saía VTEX por 1 banner hospedado no VTEX de outra loja, mas é
+  Shopify (32 marcas). Agora vence a plataforma com mais marcas.
+- **"Cielo" solto**: casava com "Coleção Cielo" (joias da Vivara). Agora só domínio, gateway (Braspag) ou antifraude.
+- **Valor em R$ como preço**: limites de frete ("frete grátis a partir de R$ 200", "adicione R$ 250 ao carrinho"),
+  parcelas, cashback e economia viravam preço (Growth, beide). Todos filtrados, com teste.
+- **Usar outro site da mesma entrada como reserva**: "magazineluiza.com.br fastshop.com.br" saía com o nome de um e
+  os dados do outro. Agora só endereço da mesma loja é reserva; outro site vira aviso para colar um por linha.
+- **Insistir no Wayback quando ele recusa**: cada recusa custava ~6,5 s; com o Archive limitando nosso IP, as 100
+  levavam 212 s. Agora 3 recusas seguidas pausam a fonte por 10 min (87 s nas 100).
+- **Testado e mantido**: 10 formatos de link de VPN e proxy de empresa e uma bateria de 30 entradas difíceis
+  (separadores, URLs coladas, encurtador, perfil, e-mail, embalagem); ensaio de ponta a ponta na tela com 4 URLs
+  novas ao mesmo tempo (link sujo, Instagram, site inexistente, link de VPN), todas sem erro em ~15 s.
 
 ## 7. Onde a coleta erra
 
-- Loja montada em JavaScript: texto, preço e produtos podem faltar (16 das 60 sem preço).
-- Categorias são heurística: pode sobrar item de menu que não é categoria (ex.: "Cartões Renner").
-- Pagamentos vistos no código podem ser de um parceiro ou de um selo, não do checkout (Insider: PayPal na lista de
-  cookies, Cielo como antifraude). O trecho mostra de onde veio.
-- Instagram não mostra o perfil sem login: Magalu e Boticário ficam sem site confirmado.
-- Sites oscilam entre rodadas (gelniche; o número de lojas abertas variou entre 60 e 70 nos lotes do dia).
-- `[pendente: A3.4]` o que a conferência de 15 lojas (A3.1) encontrar.
+Conferido em 15 lojas abertas contra o próprio site (A3.1) e no ensaio de ponta a ponta (A3.3).
+
+- **Loja montada em JavaScript**: texto, preço, produtos, CNPJ e políticas podem faltar porque não estão no HTML.
+  16 das 60 abertas ficam sem preço; na conferência, Granado, Creamy, Dezoitok e Happy Pi não mostram CNPJ no código.
+  Sai "não verificado", nunca um valor inventado.
+- **Categorias são heurística**: pode sobrar item de menu que não é categoria (ex.: "Cartões Renner"); na Alura as
+  "categorias" são nomes de curso.
+- **Pagamento visto no código pode não ser do checkout**: pode vir de um parceiro, selo ou lista de cookies (Insider:
+  PayPal na lista de cookies, Cielo como antifraude). O trecho em `evidencias` mostra de onde veio.
+- **Nome de produto tirado do endereço**: alguns códigos ficam (Fast Shop: "jblunderarmourflex").
+- **Plataforma desconhecida sai vazia**: reconhecemos 19 (VTEX, Shopify, Nuvemshop, Tray, Wake, Linx...); outras
+  ficam sem nome.
+- **Instagram não mostra o perfil sem login**: Magalu e Boticário ficam sem site confirmado. Perfil que leva ao site
+  só é ligado com prova (site na bio ou site que aponta de volta para o perfil).
+- **Sites oscilam entre rodadas**: gelniche alterna entre erro e quebrada; o número de lojas abertas variou entre 60
+  e 70 nos lotes do dia, conforme as proteções contra robôs respondem.
+- **Fontes externas também falham**: Wayback limita consultas (sai "não verificado"); Safe Browsing não tem acesso
+  comercial sem Web Risk; Reclame Aqui e consumidor.gov.br não são consultados direto (ficam com a busca do B).
