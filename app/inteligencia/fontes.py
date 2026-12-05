@@ -113,6 +113,50 @@ def consultar_wayback(dominio: str, cliente: httpx.Client, fora_do_ar: bool = Fa
     return Checagem(fonte=WAYBACK, resultado="consta", detalhe=detalhe, url=url, consultado_em=hoje)
 
 
+WAYBACK_COPIA = "Wayback Machine (cópia arquivada)"
+
+
+def copia_arquivada(dominio: str, cliente: httpx.Client) -> tuple[Checagem, list[str]] | None:
+    """Loja que recusa robôs: lê a última cópia da página inicial no Internet Archive, sem tocar no site.
+
+    Os dados são de uma data passada e não do site ao vivo: saem como "não verificado", com a data e o endereço da
+    cópia. Respeita a pausa do Archive (mesmo disjuntor da consulta de datas). Devolve a checagem e os CNPJs da cópia.
+    """
+    from ..coleta.extracao import extrair  # aqui dentro: a coleta não depende da inteligência
+
+    with _wayback_trava:
+        if time.time() < _wayback["pausa_ate"]:
+            return None
+    try:
+        linhas = []
+        for host in (dominio, f"www.{dominio}"):  # a cópia costuma estar no endereço com www (petlove, probiotica)
+            params = {"url": host, "output": "json", "fl": "timestamp,original", "filter": "statuscode:200", "limit": "-1"}
+            if linhas := (cliente.get(WAYBACK_CDX, params=params, timeout=TIMEOUT_WAYBACK).json() or [])[1:]:
+                break
+        if not linhas:
+            return None
+        ts, original = linhas[0][0], linhas[0][1]
+        endereco = f"https://web.archive.org/web/{ts}/{original}"
+        resposta = cliente.get(f"https://web.archive.org/web/{ts}id_/{original}", timeout=12)
+        resposta.raise_for_status()
+    except (httpx.HTTPError, ValueError, IndexError):
+        return None
+    dados = extrair(resposta.text, original)
+    partes = []
+    if dados["plataforma"]:
+        partes.append(f"plataforma {dados['plataforma']}")
+    if dados["categorias"]:
+        partes.append("vendia: " + ", ".join(dados["categorias"][:6]))
+    if dados["pagamentos"]:
+        partes.append("pagamentos: " + ", ".join(dados["pagamentos"][:5]))
+    if dados["cnpjs"]:
+        partes.append("CNPJ " + ", ".join(dados["cnpjs"][:2]))
+    if not partes:
+        return None
+    detalhe = (f"o site recusa robôs; na cópia de {_data(ts)} (não é o site ao vivo): " + "; ".join(partes))
+    return Checagem(fonte=WAYBACK_COPIA, detalhe=detalhe, url=endereco, consultado_em=date.today().isoformat()), dados["cnpjs"]
+
+
 PROCON = "Procon-SP (Evite esses sites)"
 PROCON_PAGINA = "https://sistemas.procon.sp.gov.br/evitesite/list/evitesites.php"
 PROCON_LISTA = "https://sistemas.procon.sp.gov.br/evitesite/list/evitesite.php"
@@ -240,8 +284,23 @@ def enriquecer(coleta: Coleta) -> Enriquecimento:
             extra.checagens.append(arquivo)
             if arquivo.detalhe.startswith("consulta falhou"):  # aviso "falha": o raio-x não vai ao cache
                 extra.avisos.append(f"falha ao consultar o Wayback Machine: {arquivo.detalhe}")
-        if proprio or coleta.cnpjs:
-            procon = consultar_procon(proprio, coleta.cnpjs, lista_procon())
+        cnpjs = list(coleta.cnpjs)
+        arquivo_ok = proprio and extra.checagens and extra.checagens[-1].resultado == "consta"  # o Archive respondeu
+        if arquivo_ok and coleta.status == "bloqueada" and (copia := copia_arquivada(proprio, cliente)):
+            checagem, cnpjs_da_copia = copia
+            extra.checagens.append(checagem)
+            extra.avisos.append(f"dados da cópia arquivada no Wayback ({checagem.url}), não do site ao vivo")
+            for cnpj in cnpjs_da_copia[:2]:  # o CNPJ da cópia vai à base pública; a fonte diz de onde ele veio
+                try:
+                    if empresa := consultar_cnpj(cnpj, cliente):
+                        empresa.fonte = f"BrasilAPI (CNPJ achado na cópia do Wayback: {checagem.url})"
+                        extra.empresa = extra.empresa or empresa
+                        cnpjs.append(cnpj)
+                        break
+                except Exception as erro:
+                    extra.avisos.append(f"falha ao consultar o CNPJ: {type(erro).__name__}")
+        if proprio or cnpjs:
+            procon = consultar_procon(proprio, cnpjs, lista_procon())
             extra.checagens.append(procon)
             if procon.resultado == "não verificado":
                 extra.avisos.append("falha ao consultar a lista do Procon-SP")

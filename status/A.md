@@ -16,6 +16,16 @@ Atualizado: 05/12 12:50, etapa 3 concluída; A4.2 em prévia
    (ids 6, 21, 59, 64), ao Procon-SP (91 a 96) e ao Safe Browsing. Detalhes na seção abaixo.
 3. "CS: oferecer depois" está vazia nas 100: confira se é esperado.
 
+## Atualização 13:35: loja bloqueada ganha a cópia do Wayback (pedido do Marks)
+
+Em `enriquecimento.checagens`, fonte "Wayback Machine (cópia arquivada)", resultado "não verificado": plataforma,
+categorias, pagamentos e CNPJ da última cópia da página inicial, com a data e o endereço da cópia. Se a cópia traz
+CNPJ, a BrasilAPI preenche `empresa` (a `fonte` diz que o CNPJ veio da cópia). Ex.: Terabyte (44) sai com
+"TERABYTE ATACADO E VAREJO..." e CNPJ 07.993.973/0001-18. Sem tocar no site da loja. Se o Archive recusar (hoje ele
+está recusando o nosso IP às vezes), nada é acrescentado e o lote segue. Daniel: `empresa` pode vir preenchida em
+loja bloqueada; confira se a pontuação lida bem com isso. Busca pelo nome, marketplaces e DNS ficaram de fora (chave
+no limite e sem tempo).
+
 ## Decisão do time sobre as lojas bloqueadas (13:25)
 
 O mentor disse que há outras formas de buscar essas informações, mas, pelo tempo, ficamos só no que já existe: lote

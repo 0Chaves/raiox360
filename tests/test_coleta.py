@@ -249,6 +249,29 @@ def test_wayback_primeira_e_ultima_captura():
     assert fora.url.endswith("/20230510120000/loja.com.br") and pedidos[-1]["filter"] == "statuscode:200"
 
 
+def test_copia_arquivada_da_loja_que_recusa_robos(monkeypatch):
+    from app.inteligencia import fontes
+    monkeypatch.setattr(fontes, "_wayback", {"falhas": 0, "pausa_ate": 0.0})
+    html = ('<html><body><nav><a href="/hardware">Hardware</a><a href="/monitores">Monitores</a></nav>'
+            "<footer>Pix e boleto. Terabyte LTDA CNPJ: 07.993.973/0001-18</footer></body></html>")
+
+    def responder(req):
+        if "cdx" in req.url.path:
+            if req.url.params["url"] == "loja.com.br":
+                return httpx.Response(200, json=[])
+            return httpx.Response(200, json=[["timestamp", "original"], ["20261202185750", "https://www.loja.com.br/"]])
+        assert "20261202185750id_" in req.url.path  # a página arquivada crua, nunca o site da loja
+        return httpx.Response(200, text=html)
+
+    cliente = httpx.Client(transport=httpx.MockTransport(responder))
+    checagem, cnpjs = fontes.copia_arquivada("loja.com.br", cliente)
+    assert checagem.resultado == "não verificado" and "cópia de 02/12/2026 (não é o site ao vivo)" in checagem.detalhe
+    assert checagem.url == "https://web.archive.org/web/20261202185750/https://www.loja.com.br/"
+    assert cnpjs == ["07993973000118"]
+    vazio = httpx.Client(transport=httpx.MockTransport(lambda req: httpx.Response(200, json=[])))
+    assert fontes.copia_arquivada("loja.com.br", vazio) is None
+
+
 def test_wayback_pausa_depois_de_recusas_seguidas(monkeypatch):
     from app.inteligencia import fontes
     monkeypatch.setattr(fontes, "_wayback", {"falhas": 0, "pausa_ate": 0.0})
