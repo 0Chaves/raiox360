@@ -2,7 +2,7 @@
 import os
 import re
 from datetime import date
-from urllib.parse import urlsplit
+from urllib.parse import quote, urlsplit
 
 import httpx
 
@@ -88,6 +88,40 @@ def consultar_wayback(dominio: str, cliente: httpx.Client, fora_do_ar: bool = Fa
     return Checagem(fonte=WAYBACK, resultado="consta", detalhe=detalhe, url=url, consultado_em=hoje)
 
 
+SAFE_BROWSING = "Google Safe Browsing"
+WEB_RISK_URL = "https://webrisk.googleapis.com/v1/uris:search"
+AMEACAS = {"MALWARE": "programa malicioso", "SOCIAL_ENGINEERING": "golpe ou phishing",
+           "UNWANTED_SOFTWARE": "programa indesejado", "SOCIAL_ENGINEERING_EXTENDED_COVERAGE": "golpe (cobertura ampliada)"}
+
+
+def consultar_safe_browsing(url_site: str, cliente: httpx.Client) -> Checagem:
+    """Lista de sites perigosos do Google.
+
+    A API Safe Browsing é só para uso não comercial; para uso comercial o Google indica o Web Risk (pago, com projeto
+    no Google Cloud). Sem chave do Web Risk (WEB_RISK_KEY): "não verificado" com o endereço do relatório público,
+    que não automatizamos.
+    """
+    hoje = date.today().isoformat()
+    relatorio = f"https://transparencyreport.google.com/safe-browsing/search?url={quote(url_site, safe='')}"
+    chave = os.getenv("WEB_RISK_KEY", "").strip()
+    if not chave:
+        return Checagem(fonte=SAFE_BROWSING, detalhe="sem acesso permitido para uso comercial (Web Risk sem chave): "
+                        "conferir à mão no relatório público", url=relatorio, consultado_em=hoje)
+    try:
+        resposta = cliente.get(WEB_RISK_URL, params=[("uri", url_site), ("key", chave)] +
+                               [("threatTypes", t) for t in list(AMEACAS)[:3]], timeout=TIMEOUT_WAYBACK)
+        resposta.raise_for_status()
+        ameacas = (resposta.json().get("threat") or {}).get("threatTypes") or []
+    except (httpx.HTTPError, ValueError) as erro:
+        detalhe = f"consulta ao Web Risk falhou ({type(erro).__name__}): não verificado"
+        return Checagem(fonte=SAFE_BROWSING, detalhe=detalhe.replace(chave, "***"), url=relatorio, consultado_em=hoje)
+    if ameacas:
+        return Checagem(fonte=SAFE_BROWSING, resultado="consta", consultado_em=hoje, url=relatorio,
+                        detalhe="marcado como " + ", ".join(AMEACAS.get(a, a) for a in ameacas) + " (Web Risk)")
+    return Checagem(fonte=SAFE_BROWSING, resultado="não consta", detalhe="nenhuma ameaça na lista (Web Risk)",
+                    url=relatorio, consultado_em=hoje)
+
+
 def nome_para_busca(coleta: Coleta, empresa: Empresa | None) -> str:
     if empresa and (empresa.nome_fantasia or empresa.razao_social):
         return empresa.nome_fantasia or empresa.razao_social
@@ -119,6 +153,8 @@ def enriquecer(coleta: Coleta) -> Enriquecimento:
                 extra.avisos.append(f"falha ao consultar o domínio: {type(erro).__name__}")
         if proprio:  # também na loja fora do ar: a última captura diz até quando ela existiu
             extra.checagens.append(consultar_wayback(proprio, cliente, fora_do_ar=coleta.status == "quebrada"))
+        if coleta.url_final or proprio:
+            extra.checagens.append(consultar_safe_browsing(coleta.url_final or f"https://{proprio}/", cliente))
     if coleta.status != "quebrada":
         try:
             extra.reputacao = pesquisar(nome_para_busca(coleta, extra.empresa) or proprio, proprio, extra.empresa)

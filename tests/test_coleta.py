@@ -199,6 +199,27 @@ def test_wayback_sem_captura_e_falha():
     assert falha.resultado == "não verificado" and "HTTPStatusError" in falha.detalhe and falha.url
 
 
+def test_safe_browsing_sem_chave_e_com_web_risk(monkeypatch):
+    from app.inteligencia.fontes import consultar_safe_browsing
+    pedidos = []
+
+    def responder(req):
+        pedidos.append(req.url)
+        perigoso = "golpe" in req.url.params["uri"]
+        return httpx.Response(200, json={"threat": {"threatTypes": ["SOCIAL_ENGINEERING"]}} if perigoso else {})
+    cliente = httpx.Client(transport=httpx.MockTransport(responder))
+    monkeypatch.delenv("WEB_RISK_KEY", raising=False)
+    sem = consultar_safe_browsing("https://loja.com.br/", cliente)
+    assert sem.resultado == "não verificado" and not pedidos  # sem acesso comercial permitido: não consulta
+    assert sem.url == "https://transparencyreport.google.com/safe-browsing/search?url=https%3A%2F%2Floja.com.br%2F"
+    monkeypatch.setenv("WEB_RISK_KEY", "chave-de-teste")
+    assert consultar_safe_browsing("https://loja.com.br/", cliente).resultado == "não consta"
+    golpe = consultar_safe_browsing("https://golpe.com.br/", cliente)
+    assert golpe.resultado == "consta" and "golpe ou phishing" in golpe.detalhe
+    falhou = consultar_safe_browsing("https://x.com.br/", httpx.Client(transport=httpx.MockTransport(lambda r: httpx.Response(403))))
+    assert falhou.resultado == "não verificado" and "chave-de-teste" not in falhou.detalhe
+
+
 def test_nota_exibida_pela_loja():
     from app.coleta.extracao import extrair
     loja = ('<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"X",'

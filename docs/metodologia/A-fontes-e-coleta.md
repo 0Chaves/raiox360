@@ -1,22 +1,93 @@
 # Fontes e coleta (Marks, itens A2.9 e A3.4)
 
-## Fontes
+Tudo aqui sai da solução (`app/coleta` e `app/inteligencia/fontes.py`). Termos conferidos em 05/12/2026.
 
-| Fonte | O que dá | Por que usamos | Confiança | Limites e termos |
-|---|---|---|---|---|
-| Site da loja | oferta, preços, plataforma, políticas, contatos, CNPJ | mostra e deixa de mostrar | média: é a loja falando de si | até 5 páginas por loja |
-| BrasilAPI | situação, abertura, porte e capital do CNPJ | base pública do CNPJ | alta | [conferir] |
-| RDAP (Registro.br e rdap.org) | data de registro do domínio | registro do próprio domínio | alta | [conferir] |
-| Busca na web pela IA | reputação | alcança sites de reclamação sem raspagem direta | depende das fontes citadas | consome a chave; [conferir] |
-| Wayback Machine | [a implementar] | | | |
-| Procon-SP | [a implementar] | | | |
-| Google Safe Browsing | [a implementar] | | | |
+## 1. Fontes
 
-## Como a entrada é tratada
+| Fonte | O que dá | Por que usamos | Confiança | Limites e termos | Quando não dá |
+|---|---|---|---|---|---|
+| Site da loja | oferta, categorias, preços, plataforma, pagamentos, pixels, políticas, contatos, CNPJ, redes, nota exibida | é o que o cliente vê; mostra e deixa de mostrar | média: é a loja falando de si | até 5 páginas por loja, tempo limite de 12 s, sem login e sem contornar proteção contra robôs | status `bloqueada` ou `quebrada`, com o motivo |
+| Sitemap da loja | tamanho do catálogo, nomes de produto | conta produtos sem abrir página por página | média | só o `sitemap.xml` público | `produtos_estimados` vazio |
+| BrasilAPI | situação, abertura, porte, atividade e capital do CNPJ | base pública do CNPJ, sem chave | alta | serviço gratuito em beta: pede "não abuse", proíbe varredura em massa (requisições em loop) e volume "de uma pessoa real"; sem limite numérico publicado. Consultamos só os CNPJs achados nos sites (no máximo 2 por loja) | empresa vazia + aviso |
+| RDAP (Registro.br para `.br`, rdap.org para o resto) | data de registro do domínio | registro oficial do domínio | alta | rdap.org: até 10 consultas em 10 s (Cloudflare), 429 se passar. Registro.br: a página de política não carregou o texto, não conferida. 1 consulta por loja | domínio vazio + aviso |
+| Wayback Machine (Internet Archive) | primeira captura do site; em loja fora do ar, a última em que respondia | segunda fonte de idade do site e prova de até quando a loja existiu | alta para datas | termos do Archive: acesso "para estudo e pesquisa", sem sobrecarregar os servidores; a API não publica limite. 1 consulta por loja (2 se fora do ar), só datas, tempo limite de 8 s. **Uso em produção pela Appmax precisa de confirmação com o Archive** | checagem "não verificado" com o endereço |
+| Google Safe Browsing | site marcado como golpe, phishing ou programa malicioso | lista do Google usada pelos navegadores | alta quando consultada | a API Safe Browsing é **só para uso não comercial**; para uso comercial o Google indica o Web Risk (pago, com projeto no Google Cloud). Não temos chave: sai "não verificado" com o link do relatório público, que não automatizamos. Com `WEB_RISK_KEY` no `.env`, a consulta é feita | checagem "não verificado" com o endereço |
+| Procon-SP ("Evite esses sites") | site na lista de não recomendados | lista oficial de reclamação grave | alta | `[pendente: A2.6]` | |
+| Busca na web pela IA (B) | reputação | alcança sites de reclamação sem raspagem direta | a das fontes citadas | ver a metodologia do B | "não verificado" |
 
-Limpeza do texto, desembrulho de redirecionamento ou proxy no link, diagnóstico de acesso com motivo e, em rede
-social, busca do site ligado ao perfil. Não há login nem contorno de proteção.
+"Não verificado" nunca é "não consta": quer dizer que a fonte não pôde ser consultada, e o endereço para conferir
+vai junto.
 
-## O que testamos e descartamos
+## 2. Como a entrada é tratada
 
-## Onde a coleta erra
+1. **Limpeza** (`limpeza.py`): tira espaço, texto em volta, maiúsculas, `hxxps`, `[.]`, `https//`, parâmetros de
+   rastreio e de afiliado (`utm_`, `fbclid`, `gclid`, `awc`...) e trechos `#`. Cada mudança fica em `limpezas`.
+2. **Desembrulho**: link dentro de outro link vira a loja. Redirecionadores (Google, Instagram, Facebook, Outlook Safe
+   Links, Proofpoint), Google Tradutor, encurtadores e **links copiados de dentro de VPN ou proxy de empresa**:
+   proxy com a URL dentro, Fortinet, Palo Alto GlobalProtect (`/https-443/loja...`), Pulse/Ivanti (`DanaInfo=`),
+   Cisco WebVPN (endereço em hexadecimal de ROT13 depois de `+CSCO+`) e Zscaler (`origurl=`). Só lemos o endereço
+   escrito no link; não acessamos a VPN.
+3. **Tipo**: site, rede social, agregador (linktr.ee), marketplace (só quando aponta um vendedor, como `/loja/x`;
+   a página inicial do marketplace é a própria empresa), WhatsApp ou inválida.
+4. **Acesso** (`acesso.py`): segue redirecionamentos um a um, conferindo cada destino (não acessa rede interna). Uma
+   nova tentativa em HTTP 429, respeitando o Retry-After (até 5 s).
+5. **Rede social**: lê a bio dos metadados públicos, segue encurtadores e testa o site provável pelo nome do perfil;
+   só liga perfil e site com prova (site escrito na bio, ou página do site que aponta de volta para o perfil).
+6. **Chave do parceiro**: domínio raiz, `rede:usuario` ou `whatsapp:numero`, para juntar linhas da mesma loja.
+
+## 3. Status e motivo
+
+| Status | Quando | Exemplo de motivo |
+|---|---|---|
+| ok | o site abriu e foi lido | |
+| bloqueada | recusou acesso automatizado (403, CAPTCHA) ou endereço de rede interna | "o site recusou acesso automatizado (HTTP 403): proteção contra robôs, não contornamos" |
+| quebrada | domínio não existe, página não existe, IP fora da internet pública, ou domínio que leva ao site de outro dono | "o domínio redireciona para outro site sem relação com a loja (...)" |
+| sem_site | perfil sem site confirmado, link de WhatsApp | "a rede social não mostra este perfil sem login, e não achei site ligado a ele" |
+| erro | falha de conexão ou certificado fora dos casos acima | |
+| invalida | não há endereço na entrada | |
+
+## 4. O que é lido do site, e a prova
+
+Cada dado vai para `evidencias` com campo, valor, endereço e o trecho que o mostra. `[código da página]` no trecho
+quer dizer que o sinal está no HTML, não no texto visível.
+
+- **Plataforma, pagamentos, pixels, WhatsApp**: marcas no código (ex.: `cdn.shopify.com`, `connect.facebook.net`).
+  Pix, PayPal e Vindi só como palavra inteira.
+- **CNPJ**: com dígito verificador válido.
+- **Políticas**: links de troca, privacidade, termos, entrega, contato; o endereço é o do link.
+- **Categorias e produtos**: dados estruturados (JSON-LD), menu, links de coleção; sem produto na página, nomes do
+  sitemap.
+- **Preços**: dados estruturados e texto, sem parcela, frete, cashback e "economize"; com 20 ou mais preços, corta 5%
+  de cada ponta.
+- **Nota exibida pela loja**: só `AggregateRating` da loja (Organization, Store...), nunca de produto. Serviços de
+  avaliação por JavaScript (Trustvox, Ebit, Konfidency, Judge.me...) viram evidência `selo_de_avaliacao`, sem nota.
+
+## 5. Resultado nas 100 (coleta de 05/12)
+
+- Acesso: **ok 60 · bloqueada 26 · quebrada 11 · sem_site 2 · erro 0 a 1** (gelniche oscila), zero erro interno,
+  cerca de 50 s para as 100.
+- 26 bloqueadas conferidas no navegador: 22 abrem para uma pessoa e só recusam robô; 3 (Centauro, Leroy Merlin,
+  Decolar) bloqueiam até o navegador; 1 é página que não existe. 11 quebradas conferidas: nenhuma abre.
+- Das 60 abertas: 57 com categorias, 46 com amostra de produtos, 43 com faixa de preço, 18 a 24 evidências por loja,
+  0 com nota da loja declarada, 22 com serviço de avaliação.
+- 5 parceiros repetidos (kabum, netshoes, insiderstore, petz, sallve); 95 chaves.
+
+## 6. O que testamos e descartamos
+
+- **Abrir com navegador de verdade (JavaScript)** para lojas VTEX e Shopify sem preço no HTML: descartado no tempo do
+  hackathon (lento, e contornaria proteções em parte das lojas). Essas lojas ficam com preço "não verificado".
+- **Consultar o relatório público do Safe Browsing pela página**: descartado; não é API e não automatizamos.
+- **Marcadores de texto soltos**: "pix" casava com `pixelId`, "ebit" com `"EbitIsEnabled":false` e "ebitda",
+  "vindi" com "Reivindique". Trocados por palavra inteira ou pelo domínio do serviço, com teste.
+- **Tratar a página inicial de marketplace como vendedor**: apagava os dados do Magalu; marketplace só com vendedor.
+- **Contar 429 como bloqueio**: três lojas abriram na segunda tentativa.
+
+## 7. Onde a coleta erra
+
+- Loja montada em JavaScript: texto, preço e produtos podem faltar (16 das 60 sem preço).
+- Categorias são heurística: pode sobrar item de menu que não é categoria (ex.: "Cartões Renner").
+- Pagamentos vistos no código podem ser de um parceiro ou de um selo, não do checkout (Insider: PayPal na lista de
+  cookies, Cielo como antifraude). O trecho mostra de onde veio.
+- Instagram não mostra o perfil sem login: Magalu e Boticário ficam sem site confirmado.
+- Sites oscilam entre rodadas (gelniche; o número de lojas abertas variou entre 60 e 70 nos lotes do dia).
+- `[pendente: A3.4]` o que a conferência de 15 lojas (A3.1) encontrar.

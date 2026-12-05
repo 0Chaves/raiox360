@@ -139,6 +139,20 @@ Até lá, cada loja aberta ganha um alerta falso "Wayback Machine: consta".
 
 **Daniel:** a primeira captura é uma segunda fonte de idade do site (além do RDAP), boa para divergência.
 
+## Recado para o Alexandre (C): A2.7 e A2.9 prontos (eram `[pendente]` na sua metodologia)
+
+- **A2.7 Google Safe Browsing**: checagem `fonte="Google Safe Browsing"` em toda loja com endereço. A API do Safe
+  Browsing é só para uso não comercial; para uso comercial o Google indica o Web Risk (pago). Sem chave, sai
+  "não verificado" com o link do relatório público (`transparencyreport.google.com/...`) para conferir à mão. Com
+  `WEB_RISK_KEY` no `.env`, consulta de verdade e sai "consta" (golpe, phishing, programa malicioso) ou "não consta".
+  "Não verificado" não entra em `alertas()`, então não precisa mudar nada aí.
+- **A2.9**: `docs/metodologia/A-fontes-e-coleta.md` completo: tabela de fontes com o que dá, confiança, limites e
+  termos (BrasilAPI, RDAP, Wayback, Safe Browsing, site e sitemap), tratamento da entrada (inclusive VPN), status e
+  motivo, o que é lido e a prova, números das 100, o que descartamos e onde a coleta erra. Pode juntar na
+  `docs/METODOLOGIA.md` (seção 2, linha do `[pendente: A2.5 a A2.7]`). Segue pendente só o Procon-SP (A2.6) e o A3.4.
+- Termos que valem para o pitch: BrasilAPI pede volume "de uma pessoa real" e proíbe varredura; rdap.org aceita até
+  10 consultas em 10 s (o lote com 6 em paralelo pode bater nisso: o aviso de falha no domínio vem daí).
+
 ## Fazendo
 
 Nada; próximo é A2.6 (Procon-SP).
