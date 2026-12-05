@@ -158,8 +158,41 @@ def test_perfil_sem_bio_e_candidato_bloqueado(monkeypatch):
     monkeypatch.setattr(social, "baixar", falso)
     site, _, avisos = social.site_do_perfil(limpar("https://www.instagram.com/oboticario/"), None)
     assert site == ""
-    assert any("bio pode exigir login" in a for a in avisos)
+    assert social.PERFIL_VAZIO in avisos
     assert any(a.startswith("candidato pelo nome bloqueia") and "oboticario.com.br" in a for a in avisos)
+
+
+def _perfil(descricao):
+    return f'<html><head><meta property="og:title" content="Loja X (@lojax)"><meta property="og:description" content="{descricao}"></head></html>'
+
+
+def test_site_declarado_na_bio_publica(monkeypatch):
+    from app.coleta import social
+    paginas = {"https://www.tiktok.com/@lojax": Baixado("https://www.tiktok.com/@lojax", 200,
+                                                       _perfil("Moda feminina 👗 Compre em www.modaxyz.com.br ✨"))}
+    monkeypatch.setattr(social, "baixar", lambda url, c: paginas.get(url, Baixado(url, erro="dns")))
+    site, origem, _ = social.site_do_perfil(limpar("https://www.tiktok.com/@lojax"), None)
+    assert site == "https://www.modaxyz.com.br" and "bio" in origem  # nome diferente do perfil: vale porque a bio declara
+
+
+def test_encurtador_na_bio_e_whatsapp_ignorado(monkeypatch):
+    from app.coleta import social
+    paginas = {
+        "https://www.tiktok.com/@lojax": Baixado("https://www.tiktok.com/@lojax", 200,
+                                                 _perfil("Compre comigo: wa.link/abc ou curt.link/promo")),
+        "https://curt.link/promo": Baixado("https://www.lojax.com.br/promo", 200, "<p>loja</p>", cadeia=["https://curt.link/promo"]),
+    }
+    monkeypatch.setattr(social, "baixar", lambda url, c: paginas.get(url, Baixado(url, erro="dns")))
+    site, _, _ = social.site_do_perfil(limpar("https://www.tiktok.com/@lojax"), None)
+    assert site == "https://www.lojax.com.br/promo"
+
+
+def test_bio_sem_site_e_perfil_vazio_no_motivo(monkeypatch):
+    from app.coleta import coletor, social
+    vazio = lambda url, c: Baixado(url, 200, "<html><body>erro</body></html>") if "instagram" in url else Baixado(url, erro="dns")
+    monkeypatch.setattr(social, "baixar", vazio)
+    c = coletor.coletar("instagram.com/magazineluiza")  # (84): o Instagram devolve página de erro sem a bio
+    assert c.status == "sem_site" and "sem login" in c.motivo
 
 
 @pytest.mark.parametrize("grupo", [

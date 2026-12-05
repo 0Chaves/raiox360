@@ -5,7 +5,7 @@ from ..modelos import Coleta
 from .acesso import abrir, baixar, diagnosticar, novo_cliente
 from .extracao import contar_produtos, extrair, juntar, preco_mediano
 from .limpeza import chave_parceiro, dominio_raiz, limpar, normalizar
-from .social import site_do_perfil
+from .social import PERFIL_VAZIO, site_do_perfil
 
 
 def coletar(entrada: str) -> Coleta:
@@ -35,6 +35,8 @@ def _coletar(entrada: str) -> Coleta:
             site, origem, avisos = site_do_perfil(alvo, cliente)
             if not site:
                 motivo = "não achei um site próprio a partir deste perfil"
+                if PERFIL_VAZIO in avisos:
+                    motivo = "a rede social não mostra este perfil sem login, e não achei site ligado a ele"
                 if bloqueados := [a.rsplit(": ", 1)[-1] for a in avisos if a.startswith("candidato pelo nome bloqueia")]:
                     motivo += f" (o provável, {bloqueados[0]}, bloqueia robôs e não deu para confirmar a ligação)"
                 return Coleta(alvo=alvo, status="sem_site", motivo=motivo, redes=redes, avisos=avisos)

@@ -1,6 +1,6 @@
 # Status A · Marks
 
-Atualizado: 05/12, A1.2, A1.3 e A1.5 concluídos
+Atualizado: 05/12, etapa 1 concluída (A1.1 a A1.5)
 
 ## Recado para o Alexandre (C)
 
@@ -50,9 +50,19 @@ Atualizado: 05/12, A1.2, A1.3 e A1.5 concluídos
   - Página interna que não existe cai na página inicial da loja (teste com a loja falsa).
   - 100 de novo: ok 60 · bloqueada 26 · quebrada 11 · sem_site 2 · erro 1 (gelniche oscila entre erro e quebrada).
 
+- A1.4: redes sociais. O Instagram devolve para acesso automatizado uma página de erro (status 200, sem bio nem
+  metadados `og:`); só mostra o perfil com JavaScript ou login, que não contornamos. Mudanças em `social.py`:
+  - Lê a bio dos metadados públicos (og:description etc.) quando a rede entrega (TikTok, X, Facebook costumam).
+    Site escrito na bio vale como ligação (o próprio perfil declara); encurtador (curt.link, bit.ly) é seguido até o
+    site; WhatsApp (wa.link) é ignorado. Testado com páginas falsas.
+  - Página do perfil vazia vira motivo claro: "a rede social não mostra este perfil sem login, e não achei site
+    ligado a ele (o provável, X, bloqueia robôs...)".
+  - Nas 100: Magalu (84) e Boticário (85) seguem sem_site com esse motivo; @sallve (86) chega ao sallve.com.br
+    pelo palpite confirmado. instagram.com/insiderstore também chega ao site.
+
 ## Fazendo
 
-A1.4: redes sociais sem site.
+Etapa 2: A2.1 (categorias e produtos_amostra).
 
 ## Para conferir em A3.1
 

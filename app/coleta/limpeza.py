@@ -21,7 +21,7 @@ RASTREIO = {"fbclid", "gclid", "ttclid", "msclkid", "igsh", "igshid", "mc_cid", 
 PARAMETROS_DESTINO = {"url", "u", "q", "target", "redirect", "redirect_url", "redirect_uri", "dest", "destination",
                       "link", "to", "next", "continue", "out", "r"}
 ENCURTADORES = ("bit.ly", "tinyurl.com", "cutt.ly", "goo.gl", "t.co", "encurtador.com.br", "rebrand.ly", "is.gd",
-                "ow.ly", "shorturl.at", "s.id", "abre.ai", "l.ead.me", "tiny.cc", "rb.gy")
+                "ow.ly", "shorturl.at", "s.id", "abre.ai", "l.ead.me", "tiny.cc", "rb.gy", "curt.link", "lnkd.in")
 REDIRECIONADORES = ("google.", "l.instagram.com", "l.facebook.com", "lm.facebook.com", "safelinks", "urldefense",
                     "vpn", "proxy", "gateway", "redirect", "away.", "out.", "/url", "/l.php")
 
