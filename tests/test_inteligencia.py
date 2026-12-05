@@ -485,3 +485,36 @@ def test_pontos_de_atencao_de_loja_pequena_e_produto_digital():
     assert "Trocas e devoluções" not in pequena
     digital = " | ".join(avaliar_por_regras(_loja_lente(plataforma="Hotmart"), Enriquecimento()).pontos_de_atencao)
     assert "produto digital" in digital and "reembolso" in digital
+
+# --- B2.5: canais, exemplos e tendência só com prova ---------------------------------------------------------------
+def _achado_b25(**mudar):
+    base = {"verificada": True, "nota": 6.1, "resumo": "r", "fontes": [],
+            "canais": [{"nome": "Reclame Aqui", "url": "https://www.reclameaqui.com.br/empresa/x/", "periodo": "últimos 6 meses"},
+                       {"nome": "Inventado", "url": "https://inventado.example/x"}],
+            "exemplos": [{"texto": "Entrega   atrasou 15 dias", "sentimento": "negativo", "data": "2026-10-02",
+                          "url": "https://www.reclameaqui.com.br/empresa/x/#r1"},
+                         {"texto": "Prova inventada", "sentimento": "positivo", "data": "2026-11-01", "url": "https://falso.example/a"},
+                         {"texto": "Sem endereço", "sentimento": "neutro", "data": "2026-11-01", "url": ""}],
+            "tendencia": "piorando", "tendencia_base": "nota 7,1 no 1º semestre e 6,1 nos últimos 6 meses"}
+    base.update(mudar)
+    return json.dumps(base)
+
+
+LIDAS = ["https://www.reclameaqui.com.br/empresa/x"]
+
+
+def test_canais_e_exemplos_sem_pagina_lida_sao_descartados():
+    r = reputacao._reputacao_de(_achado_b25(), LIDAS)
+    assert [c.nome for c in r.canais] == ["Reclame Aqui"]
+    assert [e.texto for e in r.exemplos] == ["Entrega atrasou 15 dias"]  # espaços limpos; falso e sem endereço fora
+
+
+def test_tendencia_exige_base_e_dois_pontos_datados():
+    um_ponto = reputacao._reputacao_de(_achado_b25(), LIDAS)  # 1 exemplo datado + 1 canal com período = 2
+    assert um_ponto.tendencia == "piorando" and "6,1" in um_ponto.tendencia_base
+    sem_base = reputacao._reputacao_de(_achado_b25(tendencia_base=""), LIDAS)
+    assert sem_base.tendencia == "sem dados" and sem_base.tendencia_base == ""
+    pouco = reputacao._reputacao_de(_achado_b25(canais=[]), LIDAS)  # só 1 ponto datado
+    assert pouco.tendencia == "sem dados"
+    sem_nada = reputacao._reputacao_de(json.dumps({"verificada": True, "resumo": "r"}), LIDAS)
+    assert sem_nada.tendencia == "sem dados" and sem_nada.canais == [] and sem_nada.exemplos == []

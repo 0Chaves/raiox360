@@ -28,8 +28,12 @@ Feito:
   `pontos_de_atencao` (integração, volume de pedidos, cliente final, dúvidas, trocas, temas de reclamação) por regra, sem IA.
   O que é leitura do dado e não medição diz "estimado" ou "inferido"; sem dado o campo fica vazio ("não verificado" na tela).
   **Alexandre: rodar o lote de novo para a planilha e a tela trazerem as duas lentes.**
-Fazendo: nada em andamento. Próximo: B2.5 (desafio 02: canais, tendência e exemplos), que mexe em `reputacao.py`; B1.4 e B2.2
-ficam com a sessão na nuvem. O B1.2 (medir 5 leads) espera o limite da chave.
+- B2.5: a busca agora pede `canais`, `exemplos` (trecho, data e endereço) e `tendencia` com `tendencia_base`. Canal e exemplo só
+  ficam se o endereço é de uma página que a busca leu; tendência só vale com base e dois pontos datados, senão "sem dados".
+  **Mudei o texto do pedido: as buscas guardadas (24 h) deixam de valer e a próxima rodada paga de novo. Ainda não testado com
+  a chave real, só com respostas simuladas.**
+Fazendo: nada em andamento. Próximo: B2.6 (opinião real x falsa); B1.4 e B2.2 ficam com a sessão na nuvem. O B1.2 (medir 5
+leads) espera o limite da chave.
 Recebi do C: 44 de 70 lojas viraram Enterprise e muitas saem com potencial 100 e risco 5. A regra de squad é o B2.2 (sessão
 na nuvem); os pesos eu confiro depois, no B3.1.
 Sessão na nuvem, fora do checklist: item não encontrado, sozinho, não leva mais uma loja a C nem D; vai para "revisar à
